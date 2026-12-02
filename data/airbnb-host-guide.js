@@ -18,7 +18,7 @@ const H1 = 'Airbnb host guide: more bookings, better reviews and a higher nightl
 const META_DESCRIPTION = 'Airbnb host guide by Silvia at SN Cleaning Services: the cleaning, linen, smell, welcome book and basics that win reviews. Free PDF template included.';
 
 const PATH = '/airbnb-host-guide/';
-const PDF_PATH = '/downloads/sn-cleaning-airbnb-host-checklist-and-welcome-book.pdf';
+const PDF_PATH = '/downloads/sn-cleaning-services-airbnb-host-guide.pdf';
 const CALCULATOR_PATH = '/airbnb-bad-review-cost-calculator/';
 const BLOG_PATH = '/blog/why-we-said-no-to-cheap-airbnb-changeovers/';
 
