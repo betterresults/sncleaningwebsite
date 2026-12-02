@@ -71,6 +71,97 @@
 .ahg .ahg-callout a:not(.h-btn) { color: #d7ead2; }
 .ahg-download { font-weight: 600; }
 .ahg .author-box { margin-top: 28px; }
+/* Poor cleaning cost calculator and chart (top of the guide). */
+.ahg-wrap--wide { max-width: 1080px; }
+.ahg-calc-intro { max-width: 70ch; }
+.ahg-tool { display: grid; gap: 16px; align-items: start; margin-top: 18px; }
+.ahg-summary {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  position: sticky; top: 80px; z-index: 4;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
+  box-shadow: 0 10px 24px rgba(20, 48, 44, .08); color: var(--muted); font-size: .92rem;
+}
+.ahg-summary strong { color: var(--ink); font-family: var(--serif); font-weight: 500; font-size: 1.35rem; }
+.ahg-calc-card, .ahg-results {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+  padding: clamp(16px, 2vw, 22px); min-width: 0;
+}
+.ahg-calc-card { background: var(--sand); }
+.ahg-results { box-shadow: 0 16px 36px rgba(20, 48, 44, .07); }
+.ahg-fields { display: grid; gap: 14px; }
+.ahg-field label { display: block; margin: 0 0 6px; font-weight: 600; color: var(--ink); }
+.ahg-input {
+  display: flex; align-items: center; gap: 8px; max-width: 260px;
+  border: 1px solid var(--line); border-radius: 14px; padding: 0 12px; background: #fff;
+}
+.ahg-input:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.ahg-input input {
+  flex: 1 1 auto; min-width: 0; border: 0; padding: 11px 0; background: transparent;
+  font: inherit; font-weight: 600; color: var(--ink); outline: none;
+}
+.ahg-unit { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.ahg-hint { margin: 6px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5 !important; }
+.ahg-levels { border: 0; margin: 20px 0 0; padding: 0; min-width: 0; }
+.ahg-levels legend { padding: 0; font-weight: 600; color: var(--ink); font-size: 1.02rem; }
+.ahg-levels > .ahg-hint { margin: 4px 0 10px; }
+.ahg-level {
+  display: flex; gap: 10px; align-items: flex-start; margin: 0 0 8px; padding: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; cursor: pointer;
+}
+.ahg-level:has(input:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.ahg-level input { accent-color: var(--primary); width: 1.1rem; height: 1.1rem; margin: 3px 0 0; flex: none; }
+.ahg-level-body { display: grid; gap: 2px; min-width: 0; }
+.ahg-level-name { font-weight: 600; color: var(--ink); }
+.ahg-level-text { color: var(--text); line-height: 1.45; }
+.ahg-level-effect { color: var(--muted); font-size: .88rem; }
+.ahg-suggest {
+  display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+  background: #e7f0e4; color: var(--primary-dark); font-size: .78rem; font-weight: 600; vertical-align: 1px;
+}
+.ahg-results h3 { margin: 0 0 2px; font-size: 1.05rem; font-family: inherit; font-weight: 600; color: var(--muted); }
+.ahg-total {
+  margin: 0 0 10px !important; color: var(--ink); font-family: var(--serif); font-weight: 500;
+  font-size: clamp(2.5rem, 6vw, 3.3rem); line-height: 1.05 !important; letter-spacing: -0.03em;
+}
+.ahg-lines { list-style: none; margin: 0 0 14px; padding: 0; }
+.ahg-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.ahg-lines span:last-child { color: var(--ink); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ahg-chart { margin: 0; }
+.ahg-chart-cap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 6px; font-size: .86rem; color: var(--muted); }
+.ahg-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.ahg-key--income { background: var(--primary); }
+.ahg-key--lost { background: #dcebd7; margin-left: 8px; }
+.ahg-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ahg-chart-income { fill: var(--primary); }
+.ahg-chart-lost { fill: #dcebd7; }
+.ahg-chart-bar:hover .ahg-chart-income { fill: var(--primary-dark); }
+.ahg-chart-axis { stroke: var(--line); stroke-width: 1; }
+.ahg-chart-now { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ahg-chart-month { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.ahg-chart-note { fill: var(--ink); font-size: 11.5px; font-weight: 600; font-family: inherit; }
+.ahg-chart-axis-label { margin: 0 !important; text-align: center; color: var(--muted); font-size: .8rem; }
+.ahg-sr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.ahg-worked { margin: 12px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.55 !important; }
+.ahg-worked-label { font-weight: 600; color: var(--ink); }
+.ahg-results .h-btn { display: block; width: 100%; margin-top: 16px; white-space: normal; text-align: center; }
+.ahg-explain { display: grid; gap: 12px; margin: 22px 0 14px; }
+.ahg-explain article { background: var(--sand); border-radius: 16px; padding: 16px 16px 4px; }
+.ahg-explain h3 { margin-top: 0; }
+.ahg-explain p { margin: 0 0 12px; }
+.ahg [hidden] { display: none !important; }
+@media (min-width: 640px) {
+  .ahg-fields { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 800px) {
+  .ahg-explain { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .ahg-tool { grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr); gap: 22px; }
+  .ahg-summary { display: none; }
+}
 @media (min-width: 720px) {
   .ahg-basics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ahg-two { grid-template-columns: 1fr 1fr; }

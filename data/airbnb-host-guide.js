@@ -1,6 +1,8 @@
 // Airbnb host guide (public page, /airbnb-host-guide/).
-// Silvia's own advice for hosts: cleaning, linen, smell, basics, the welcome,
-// the welcome book, presentation and choosing a cleaning partner.
+// How hosts grow the business: the poor cleaning cost calculator at the top
+// (maths in public/js/airbnb-host-guide-calculator.js, shared with the server),
+// then Silvia's advice on cleaning, linen, smell, basics, the welcome, the
+// welcome book, presentation and choosing a cleaning partner.
 // Prose lives in views/airbnb-host-guide.ejs. FAQs live here so the page and
 // the FAQPage schema share one copy. The only price is the Airbnb from price,
 // read from data/prices.js at render. Never put a price in the title, meta
@@ -12,19 +14,18 @@ const { servicePrice } = require('./prices');
 const PUBLISHED = '2026-12-02';
 const PUBLISHED_LABEL = '2 December 2026';
 
-// Layout appends " | SN Cleaning Services" when the result is 60 characters or under.
-const TITLE = 'Airbnb Host Guide for Better Reviews';
-const H1 = 'Airbnb host guide: more bookings, better reviews and a higher nightly rate';
-const META_DESCRIPTION = 'Airbnb host guide by Silvia at SN Cleaning Services: the cleaning, linen, smell, welcome book and basics that win reviews. Free PDF template included.';
+// Rendered as is (over 37 characters, so the layout adds no brand suffix). 50 to 60 characters.
+const TITLE = 'How to Get More Airbnb Bookings and Higher Nightly Rates';
+const H1 = 'How to get more Airbnb bookings and a higher nightly rate';
+const META_DESCRIPTION = 'How to get more Airbnb bookings and a higher nightly rate: see what poor cleaning costs you, then get the linen, smell and welcome right. Free PDF guide.';
 
 const PATH = '/airbnb-host-guide/';
 const PDF_PATH = '/downloads/sn-cleaning-services-airbnb-host-guide.pdf';
-const CALCULATOR_PATH = '/airbnb-bad-review-cost-calculator/';
+const CALCULATOR_PATH = '/airbnb-host-guide/#calculator';
 const BLOG_PATH = '/blog/why-we-said-no-to-cheap-airbnb-changeovers/';
 
-const RENDERED_TITLE = TITLE + ' | SN Cleaning Services';
-if (RENDERED_TITLE.length > 60 || RENDERED_TITLE.length < 38) {
-  throw new Error('Airbnb host guide title renders at ' + RENDERED_TITLE.length + ' characters');
+if (TITLE.length > 60 || TITLE.length < 50) {
+  throw new Error('Airbnb host guide title is ' + TITLE.length + ' characters');
 }
 if (META_DESCRIPTION.length > 155 || META_DESCRIPTION.length < 140) {
   throw new Error('Airbnb host guide meta description is ' + META_DESCRIPTION.length + ' characters');
@@ -32,6 +33,24 @@ if (META_DESCRIPTION.length > 155 || META_DESCRIPTION.length < 140) {
 if (/£/.test(TITLE + META_DESCRIPTION + H1)) {
   throw new Error('Airbnb host guide title, H1 and meta description must not contain a price');
 }
+
+// Calculator (Silvia, 2 Dec 2026). Defaults are example figures for the host to change.
+const CALC_DEFAULTS = { nightly: 120, turnovers: 5, stay: 3, badReviews: 1, refund: 45, level: '' };
+
+const CALC_FIELDS = [
+  { name: 'nightly', label: 'Price per night', unit: '£', min: 0, max: 5000, step: 1, hint: 'Your average nightly rate.' },
+  { name: 'turnovers', label: 'Turnovers per month', unit: 'stays', min: 0, max: 100, step: 1, hint: 'How many guests check out in a typical month.' },
+  { name: 'stay', label: 'Average stay length', unit: 'nights', min: 1, max: 31, step: 0.5, hint: 'Nights per booking, on average.' },
+  { name: 'badReviews', label: 'Bad cleaning reviews per month', unit: 'reviews', min: 0, max: 100, step: 0.5, hint: 'Reviews or messages that complain about the cleaning.' },
+  { name: 'refund', label: 'Refund or discount per complaint', unit: '£', min: 0, max: 5000, step: 1, hint: 'Hosts often give around £40 to £50.' }
+];
+
+// The drop for each level lives in the calculator engine (DROPS). Wording here.
+const CALC_LEVELS = [
+  { key: 'low', name: 'Low', text: 'Lots of good reviews, and just the odd bad one about cleaning', effect: 'bookings 10% lower by month 12' },
+  { key: 'medium', name: 'Medium', text: 'Plenty of good cleaning reviews, but a couple of bad ones', effect: 'bookings 20% lower by month 12' },
+  { key: 'high', name: 'High', text: 'Around 40 to 50% of guests say the cleaning wasn\'t good', effect: 'bookings 40% lower by month 12' }
+];
 
 // "From £26/hour" in data/prices.js becomes "£26 an hour". Null if the label changes shape.
 function airbnbHourly() {
@@ -74,73 +93,20 @@ const redFlags = [
   'No way to put things right if a guest complains.'
 ];
 
-// Host checklist for the PDF (pages 1 and 2). Basics and partner questions are shared with the page.
-function hostChecklist() {
-  return [
-    {
-      name: 'The cleaning standard',
-      items: [
-        'Every turnover treated like a full clean: check everything and move everything',
-        'Shower, bath, sink and taps free of hair, marks and limescale',
-        'Fridge cleared of guest leftovers, bins emptied and relined',
-        'Under beds and inside wardrobes checked for anything left behind',
-        'Washing machine and dishwasher checked',
-        'Damage, stains or maintenance issues reported before the next guest'
-      ]
-    },
-    {
-      name: 'Linen and towels',
-      items: [
-        'Fresh linen on every bed after every stay, including one night stays',
-        'Linen washed, fully dried and ironed',
-        'Beds made hotel style, the same way every time',
-        'Fresh towels for every guest',
-        'Stained or thin linen and towels replaced',
-        'Clean sets stored somewhere dry, away from the bathroom'
-      ]
-    },
-    {
-      name: 'A fresh smell',
-      items: [
-        'Bins, fridge, drains, washing machine seal and dishwasher filter checked',
-        'Windows opened during the clean',
-        'Floors finished with a cleaning product that smells really good',
-        'Towels and linen completely dry before they go back'
-      ]
-    },
-    {
-      name: 'The basics',
-      items: basics.reduce((all, group) => all.concat(group.items), [])
-    },
-    {
-      name: 'The welcome',
-      items: [
-        'A small treat: welcome coffee, a choice of teas or something sweet',
-        'A short personal note',
-        'The welcome book out where guests will see it'
-      ]
-    },
-    {
-      name: 'Local gift idea',
-      items: [
-        'A deal agreed with a really well rated local pub or restaurant',
-        'A voucher such as "drinks on us": two free drinks when guests order lunch or dinner',
-        'Presented as a gift from you, the host'
-      ]
-    },
-    {
-      name: 'Choosing a cleaning partner',
-      items: partnerQuestions
-    }
-  ];
-}
-
 function faqs() {
   const hourly = airbnbHourly();
   const priceAnswer = hourly
     ? 'Our Airbnb turnovers start from ' + hourly + ', per cleaner, with a 2 hour minimum and cleaning products included. You see the exact price in the booking form before you confirm. We cover London inside the M25 and Essex, but not Kent, and the clean is done by our own trained, insured, DBS checked team.'
     : 'You see the exact price in the booking form before you confirm. We cover London inside the M25 and Essex, but not Kent, and the clean is done by our own trained, insured, DBS checked team.';
   return [
+    {
+      q: 'How does the poor cleaning cost calculator work?',
+      a: 'Your income now is turnovers per month times average stay times price per night. The level you pick sets how far bookings fall by month 12: 10%, 20% or 40%. The fall is gradual, a twelfth more each month, and the gap between each month and your income now is added up over the year. Refunds are your bad cleaning reviews per month times the refund, times 12.'
+    },
+    {
+      q: 'Are the Low, Medium and High levels based on research?',
+      a: 'No. They are estimates to show the effect of cleaning reviews on a listing over a year, not research figures or Airbnb data. The calculator suggests a level from your own bad review rate, and you can choose a different one if you think it fits your listing better.'
+    },
     {
       q: 'What matters most for good Airbnb reviews?',
       a: 'Location matters, but you cannot change it once you own the property. Of the things you can control, the cleaning matters most, then the presentation of the property and the welcome. A guest forgives a missing teabag. They do not forgive a dirty bathroom, a bad smell or sheets that are not fresh.'
@@ -182,6 +148,8 @@ module.exports = {
   partnerQuestions,
   redFlags,
   airbnbHourly,
-  hostChecklist,
+  CALC_DEFAULTS,
+  CALC_FIELDS,
+  CALC_LEVELS,
   faqs
 };

@@ -1,4 +1,4 @@
-<%# Airbnb host guide. Data and FAQs: data/airbnb-host-guide.js. Styles: public/css/airbnb-host-guide.css. designV2 is set on the route. No script on this page. %>
+<%# Airbnb host guide. Data and FAQs: data/airbnb-host-guide.js. Calculator maths and chart: public/js/airbnb-host-guide-calculator.js (also run on the server for the first paint). Styles: public/css/airbnb-host-guide.css. designV2 is set on the route. %>
 <link rel="stylesheet" href="/css/airbnb-host-guide.css?v=<%= assetVersion %>" />
 <% const book = bookUrl('airbnb-cleaning'); %>
 <div class="ahg" id="airbnb-host-guide">
@@ -13,7 +13,7 @@
   <h1><%= guide.H1 %></h1>
   <p class="ahg-byline">By <a href="/about/silvia-nedeva/">Silvia Nedeva</a>, SN Cleaning Services · Last updated <time datetime="<%= guide.PUBLISHED %>"><%= guide.PUBLISHED_LABEL %></time></p>
   <div class="ahg-prose">
-    <p>I clean Airbnb properties across London and Essex with our team, and I used to be a big Airbnb guest myself. This guide is what I would tell any host who wants more bookings, better reviews and the confidence to charge what the property is worth: get the cleaning right first, then the linen, the smell, the basics and the welcome.</p>
+    <p>I clean Airbnb properties across London and Essex with our team, and I used to be a big Airbnb guest myself. This guide is what I would tell any host who wants more bookings and the confidence to charge what the property is worth. Start by seeing what poor cleaning could be costing you, then get the cleaning right, then the linen, the smell, the basics and the welcome.</p>
     <p>Everything here is practical and most of it costs very little. You can also <a href="<%= guide.PDF_PATH %>">download our free Airbnb host guide</a> as a PDF, with a welcome book template to fill in.</p>
   </div>
   <div class="ahg-actions">
@@ -21,9 +21,93 @@
   </div>
 </div></header>
 
-<nav class="ahg-band ahg-white ahg-toc-band" aria-labelledby="ahg-toc-heading"><div class="ahg-wrap">
+<section class="ahg-band ahg-white" id="calculator" aria-labelledby="ahg-calc-heading"><div class="ahg-wrap ahg-wrap--wide">
+  <h2 id="ahg-calc-heading">What is poor cleaning costing you?</h2>
+  <p class="ahg-answer ahg-calc-intro">Poor cleaning costs a host twice: refunds and discounts to the guests who complain, then fewer bookings as the reviews build up. Put in your own figures to see both over the next 12 months. The figures filled in are examples, and the levels are estimates to show the effect, not research figures.</p>
+
+  <div class="ahg-tool">
+    <div class="ahg-summary" aria-hidden="true">
+      <span>Lost in 12 months</span>
+      <strong id="ahg-summary-total"><%= calc.totalLabel %></strong>
+    </div>
+
+    <form class="ahg-calc-card" id="ahg-calc-form" action="#calculator" autocomplete="off">
+      <div class="ahg-fields">
+        <% guide.CALC_FIELDS.forEach(function (f) { %>
+          <div class="ahg-field">
+            <label for="ahg-<%= f.name %>"><%= f.label %></label>
+            <div class="ahg-input">
+              <% if (f.unit === '£') { %><span class="ahg-unit" aria-hidden="true">£</span><% } %>
+              <input id="ahg-<%= f.name %>" name="<%= f.name %>" type="number" inputmode="decimal" min="<%= f.min %>" max="<%= f.max %>" step="<%= f.step %>" value="<%= guide.CALC_DEFAULTS[f.name] %>" aria-describedby="ahg-<%= f.name %>-hint" required>
+              <% if (f.unit !== '£') { %><span class="ahg-unit" aria-hidden="true"><%= f.unit %></span><% } %>
+            </div>
+            <p class="ahg-hint" id="ahg-<%= f.name %>-hint"><%= f.hint %></p>
+          </div>
+        <% }); %>
+      </div>
+      <fieldset class="ahg-levels">
+        <legend>How do your cleaning reviews look?</legend>
+        <p class="ahg-hint">Your bad review rate is <strong id="ahg-rate"><%= calc.rateLabel %></strong> of turnovers. We suggest a level from it, and you can choose another.</p>
+        <% guide.CALC_LEVELS.forEach(function (lv) { %>
+          <label class="ahg-level">
+            <input type="radio" name="level" value="<%= lv.key %>"<%= calc.level === lv.key ? ' checked' : '' %>>
+            <span class="ahg-level-body">
+              <span class="ahg-level-name"><%= lv.name %> <span class="ahg-suggest" id="ahg-suggest-<%= lv.key %>"<%= calc.suggested === lv.key ? '' : ' hidden' %>>Suggested from your numbers</span></span>
+              <span class="ahg-level-text"><%= lv.text %></span>
+              <span class="ahg-level-effect">Estimate: <%= lv.effect %></span>
+            </span>
+          </label>
+        <% }); %>
+      </fieldset>
+    </form>
+
+    <aside class="ahg-results" aria-labelledby="ahg-result-heading">
+      <div role="status" aria-live="polite">
+        <h3 id="ahg-result-heading">Total lost in 12 months</h3>
+        <p class="ahg-total" id="ahg-total"><%= calc.totalLabel %></p>
+        <ul class="ahg-lines">
+          <li><span>Monthly income now</span><span id="ahg-now"><%= calc.nowLabel %></span></li>
+          <li><span>Income in month 12</span><span id="ahg-month12"><%= calc.month12Label %></span></li>
+          <li><span>Lost bookings over 12 months</span><span id="ahg-lost"><%= calc.lostLabel %></span></li>
+          <li><span>Refunds over 12 months</span><span id="ahg-refunds"><%= calc.refundsLabel %></span></li>
+        </ul>
+      </div>
+      <figure class="ahg-chart">
+        <figcaption class="ahg-chart-cap"><span class="ahg-key ahg-key--income" aria-hidden="true"></span>Monthly income <span class="ahg-key ahg-key--lost" aria-hidden="true"></span>Lost to poor reviews</figcaption>
+        <div id="ahg-chart"><%- chartSvg %></div>
+        <p class="ahg-chart-axis-label" aria-hidden="true">Month</p>
+        <table class="ahg-sr">
+          <caption>Monthly booking income for months 1 to 12</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">Income</th></tr></thead>
+          <tbody id="ahg-chart-rows"><%- chartRows %></tbody>
+        </table>
+      </figure>
+      <p class="ahg-worked"><span class="ahg-worked-label">How we worked this out.</span> <span id="ahg-worked"><%= calc.worked %></span></p>
+      <a class="h-btn h-btn--primary" href="<%= book %>">Get a quote for Airbnb cleaning</a>
+    </aside>
+  </div>
+
+  <div class="ahg-explain">
+    <article>
+      <h3>Income now</h3>
+      <p>Turnovers per month times your average stay times your price per night. That is what the property earns today.</p>
+    </article>
+    <article>
+      <h3>A gradual fall</h3>
+      <p>Bad reviews build up over time, so bookings do not drop overnight. The level sets how much lower they are by month 12, and each month falls a little further. The gap between each month and income now is added up.</p>
+    </article>
+    <article>
+      <h3>Refunds</h3>
+      <p>Bad cleaning reviews per month times what you refund or discount each time, times 12. Add the lost bookings and you have the total.</p>
+    </article>
+  </div>
+  <p class="ahg-note ahg-prose">The calculator leaves out costs that are harder to put a number on, such as the time you spend answering complaints, lowering your nightly rate to win bookings back, or a listing that slips down the search results. The rest of this guide is about stopping cleaning complaints before they start.</p>
+</div></section>
+
+<nav class="ahg-band ahg-sand ahg-toc-band" aria-labelledby="ahg-toc-heading"><div class="ahg-wrap">
   <h2 id="ahg-toc-heading" class="ahg-toc-title">In this guide</h2>
   <ol class="ahg-toc">
+    <li><a href="#calculator">What poor cleaning is costing you</a></li>
     <li><a href="#control">What you control and what you don't</a></li>
     <li><a href="#cleaning">The cleaning: what ruins reviews</a></li>
     <li><a href="#linen">Professional linen</a></li>
@@ -85,7 +169,7 @@
   <div class="ahg-prose">
     <h2>What basics should an Airbnb have ready for guests?</h2>
     <p class="ahg-answer">Guests expect the small things they would have at home: salt, sugar, cooking oil, coffee, tea and some milk for the first cup, plus toilet roll, hand soap, washing up liquid and bin bags. Having them ready means nobody has to go shopping before they can make a drink, and it shows you thought about them.</p>
-    <p>Use this as a tick list before every check in. It is also on page one of the <a href="<%= guide.PDF_PATH %>">printable PDF</a>.</p>
+    <p>Use this as a tick list before every check in. The basics are also in our <a href="<%= guide.PDF_PATH %>">free Airbnb host guide PDF</a>.</p>
   </div>
   <div class="ahg-basics">
     <% guide.basics.forEach(function (group) { %>
@@ -125,7 +209,7 @@
   </ul>
   <h3>Nearby, with postcodes and QR codes</h3>
   <p>Then list the places you would send a friend: good restaurants, a pub, the nearest supermarket and pharmacy, bars, and things to see. If your property is in London, that could be a market, a park or a museum within easy reach. Give each place its postcode, one line on why you like it, and a QR code that opens directions on the guest's phone. Most free QR code makers will create one from a map link.</p>
-  <p>The <a href="<%= guide.PDF_PATH %>">free PDF template</a> has boxes for every property detail and a "Nearby" table with columns for the place, the type, the postcode, why you like it and a space for the QR code. Fill it in once, print it, and keep a copy in a folder in the property.</p>
+  <p>Our <a href="<%= guide.PDF_PATH %>">free Airbnb host guide PDF</a> includes a welcome book template with spaces for the property details, nearby places with postcodes and QR codes, and emergency numbers. Fill it in once, print it, and keep a copy on the kitchen table.</p>
 </div></section>
 
 <section class="ahg-band ahg-white" id="presentation"><div class="ahg-wrap ahg-prose">
@@ -160,9 +244,9 @@
     <p>Some property managers have asked us to quote a three bedroom flat as a very short clean, with all the linen and towels included for a price that could never pay for both. Some asked us not to change the sheets after a one night stay, and just make the bed look done. We said no. We choose the companies and landlords we work with, because our name is on every turnover. I explain more in <a href="<%= guide.BLOG_PATH %>">why we said no to cheap Airbnb changeovers</a>.</p>
     <p>At SN Cleaning Services every turnover is done by our own trained, insured, DBS checked team, never subcontractors. Same day check out to check in turnovers are available, and if something we cleaned is missed, our 24 hour re clean guarantee means we come back at no extra cost. Our show up guarantee means the clean happens on the day you booked; if something outside our control happens, it is done within 12 hours or it is free. See what is included on our <a href="/airbnb-cleaning/">Airbnb cleaning in London and Essex</a> page.</p>
   </div>
-  <aside class="ahg-callout" aria-labelledby="ahg-calc-heading">
-    <h3 id="ahg-calc-heading">What are bad cleaning reviews costing you?</h3>
-    <p>Put in your own nightly rate, bookings and a guess at how many stays end with a cleaning complaint. The <a href="<%= guide.CALCULATOR_PATH %>">Airbnb bad review cost calculator</a> shows what refunds and lost bookings could add up to over a year.</p>
+  <aside class="ahg-callout" aria-labelledby="ahg-callout-heading">
+    <h3 id="ahg-callout-heading">Compare it with what poor cleaning costs</h3>
+    <p>Before you choose on price alone, put your own figures into the <a href="#calculator">poor cleaning cost calculator</a> at the top of this guide and see what refunds and lost bookings could add up to over 12 months.</p>
   </aside>
 </div></section>
 
@@ -192,3 +276,4 @@
 </div></section>
 
 </div>
+<script src="/js/airbnb-host-guide-calculator.js?v=<%= assetVersion %>" defer></script>
