@@ -1372,6 +1372,79 @@ app.get('/airbnb-turnover-cleaning-checklist', (req, res) => {
   });
 });
 
+// Airbnb host guide. Registered before /:slug, beside the Airbnb checklist, so
+// the flat URL is not treated as a service page. Static page: no Supabase query.
+const airbnbHostGuide = require('./data/airbnb-host-guide');
+
+app.get('/airbnb-host-guide', (req, res) => {
+  useAirbnbBooking(res);
+  const breadcrumbs = [
+    ...res.locals.breadcrumbs,
+    { name: 'Airbnb Cleaning', url: '/airbnb-cleaning' },
+    { name: 'Host guide', url: airbnbHostGuide.PATH }
+  ];
+  const faqs = airbnbHostGuide.faqs();
+  res.render('airbnb-host-guide', {
+    title: airbnbHostGuide.TITLE,
+    metaDescription: airbnbHostGuide.META_DESCRIPTION,
+    guide: airbnbHostGuide,
+    faqs,
+    breadcrumbs,
+    designV2: true,
+    webPageDateModified: airbnbHostGuide.PUBLISHED,
+    hideUpdated: true,
+    structuredData: [
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      schema.buildChecklistArticle({
+        headline: airbnbHostGuide.H1,
+        description: airbnbHostGuide.META_DESCRIPTION,
+        url: airbnbHostGuide.PATH,
+        date: airbnbHostGuide.PUBLISHED
+      }),
+      schema.buildFaqPage(faqs.map((item) => ({ question: item.q, answer: item.a })))
+    ].filter(Boolean)
+  });
+});
+
+// Airbnb bad review cost calculator. Registered before /:slug. Static tool:
+// no Supabase query, no form capture. The engine is shared with the browser.
+const airbnbReviewCalc = require('./data/airbnb-bad-review-cost-calculator');
+const airbnbReviewCalcEngine = require('./public/js/airbnb-bad-review-cost-calculator');
+
+app.get('/airbnb-bad-review-cost-calculator', (req, res) => {
+  useAirbnbBooking(res);
+  const breadcrumbs = [
+    ...res.locals.breadcrumbs,
+    { name: 'Airbnb Cleaning', url: '/airbnb-cleaning' },
+    { name: 'Bad review cost calculator', url: airbnbReviewCalc.PATH }
+  ];
+  const faqs = airbnbReviewCalc.faqs();
+  const initial = airbnbReviewCalcEngine.estimate(airbnbReviewCalc.DEFAULT_STATE, airbnbReviewCalc.DEFAULT_STATE);
+  res.render('airbnb-bad-review-cost-calculator', {
+    title: airbnbReviewCalc.TITLE,
+    metaDescription: airbnbReviewCalc.META_DESCRIPTION,
+    calc: airbnbReviewCalc,
+    initial,
+    faqs,
+    breadcrumbs,
+    designV2: true,
+    webPageDateModified: airbnbReviewCalc.PUBLISHED,
+    hideUpdated: true,
+    structuredData: [
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      schema.buildFaqPage(faqs.map((item) => ({ question: item.q, answer: item.a }))),
+      schema.buildWebApplication({
+        name: airbnbReviewCalc.H1,
+        description: airbnbReviewCalc.META_DESCRIPTION,
+        url: airbnbReviewCalc.PATH,
+        date: airbnbReviewCalc.PUBLISHED
+      })
+    ].filter(Boolean)
+  });
+});
+
 // After builders checklist. Registered immediately before /:slug, beside the
 // Airbnb checklist, so the flat URL is not treated as a service page. Static
 // page: no Supabase query here.

@@ -1,0 +1,127 @@
+/* Airbnb bad review cost calculator. Tokens and card styles follow the end of
+   tenancy cost calculator. The result card grows to its natural height so the
+   booking button is never clipped. */
+.abr {
+  --ink: #14302c;
+  --text: #33423f;
+  --muted: #55635f;
+  --deep: #1d3f3b;
+  --sage: #b6d3b0;
+  --sand: #f4f1eb;
+  --line: #e2ddd3;
+  --primary: #1f6b66;
+  --primary-dark: #17524e;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --r: 22px;
+  color: var(--text);
+  background: var(--sand);
+  max-width: 100%;
+  overflow-x: clip;
+}
+.abr-wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; }
+.abr-hero { background: var(--sand); padding: clamp(28px, 5vw, 64px) 0 clamp(8px, 2vw, 20px); }
+.abr h1, .abr h2, .abr h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); line-height: 1.15; margin: 0 0 12px; overflow-wrap: break-word; }
+.abr h1 { font-size: clamp(2rem, 4.6vw, 3.15rem); letter-spacing: -0.02em; max-width: 18ch; }
+.abr h2 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); }
+.abr h3 { font-size: 1.3rem; }
+.abr p, .abr li { line-height: 1.6; }
+.abr-lead { max-width: 68ch; }
+.abr-lead p { margin: 0 0 14px; }
+.abr a:not(.h-btn) { color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; }
+.abr a:not(.h-btn):hover { color: var(--ink); }
+.abr-crumbs { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 0 0 18px; font-size: .92rem; color: var(--muted); }
+.abr-crumbs a { color: var(--primary-dark); text-decoration: none; }
+.abr-crumbs a:hover { text-decoration: underline; }
+.abr-crumbs [aria-current="page"] { color: var(--ink); }
+.abr-byline { margin: 0 0 18px; color: var(--muted); font-size: .95rem; }
+.abr-band { padding: clamp(32px, 5vw, 64px) 0; }
+.abr-white { background: #fff; }
+.abr-sand { background: var(--sand); }
+.abr-intro { max-width: 68ch; margin: 0 0 22px; }
+
+.abr-tool { display: grid; gap: 16px; align-items: start; }
+.abr-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 80px;
+  z-index: 4;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 10px 24px rgba(20, 48, 44, .08);
+  color: var(--muted);
+  font-size: .92rem;
+}
+.abr-summary strong { color: var(--ink); font-family: var(--serif); font-weight: 500; font-size: 1.35rem; }
+.abr-card, .abr-results {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: clamp(16px, 2vw, 22px);
+  min-width: 0;
+}
+.abr-card { box-shadow: 0 10px 28px rgba(20, 48, 44, .04); }
+.abr-results { box-shadow: 0 16px 36px rgba(20, 48, 44, .07); padding-bottom: 24px; }
+.abr-field { margin: 0 0 16px; }
+.abr-field label { display: block; margin: 0 0 6px; font-weight: 600; color: var(--ink); }
+.abr-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 12px;
+  background: #fff;
+  max-width: 260px;
+}
+.abr-input:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.abr-input input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  padding: 12px 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  outline: none;
+}
+.abr-unit { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.abr-hint { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+.abr-own { margin: 4px 0 0; padding: 12px; border-radius: 14px; background: #f3f7f2; color: var(--ink); font-size: .92rem; }
+.abr-lines { list-style: none; margin: 0 0 12px; padding: 0; }
+.abr-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.abr-lines span:last-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.abr-kicker { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.abr-total {
+  margin: 2px 0 8px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.abr-worked, .abr-cta-line { margin: 10px 0 0; color: var(--muted); font-size: .92rem; }
+.abr-worked-label { font-weight: 600; color: var(--ink); }
+.abr-results .h-btn { width: 100%; margin-top: 14px; white-space: normal; text-align: center; }
+.abr-explain { display: grid; gap: 12px; margin: 8px 0 18px; }
+.abr-explain article { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 6px; }
+.abr-explain p { margin: 0 0 12px; }
+.abr-follow { max-width: 72ch; margin: 0; }
+.abr-faq { margin-top: 8px; }
+.abr .author-box { margin-top: 28px; }
+@media (min-width: 800px) {
+  .abr-explain { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .abr-tool { grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); gap: 22px; }
+  .abr-summary { display: none; }
+}
+@media (min-width: 960px) and (min-height: 800px) {
+  .abr-results { position: sticky; top: 5.5rem; }
+}

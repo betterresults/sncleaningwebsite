@@ -1,0 +1,194 @@
+<%# Airbnb host guide. Data and FAQs: data/airbnb-host-guide.js. Styles: public/css/airbnb-host-guide.css. designV2 is set on the route. No script on this page. %>
+<link rel="stylesheet" href="/css/airbnb-host-guide.css?v=<%= assetVersion %>" />
+<% const book = bookUrl('airbnb-cleaning'); %>
+<div class="ahg" id="airbnb-host-guide">
+
+<header class="ahg-hero"><div class="ahg-wrap">
+  <nav class="ahg-crumbs" aria-label="Breadcrumb">
+    <% breadcrumbs.forEach(function (c, i) { %>
+      <% if (i) { %><span aria-hidden="true">/</span><% } %>
+      <% if (i === breadcrumbs.length - 1) { %><span aria-current="page"><%= c.name %></span><% } else { %><a href="<%= c.url %>"><%= c.name %></a><% } %>
+    <% }); %>
+  </nav>
+  <h1><%= guide.H1 %></h1>
+  <p class="ahg-byline">By <a href="/about/silvia-nedeva/">Silvia Nedeva</a>, SN Cleaning Services · Last updated <time datetime="<%= guide.PUBLISHED %>"><%= guide.PUBLISHED_LABEL %></time></p>
+  <div class="ahg-prose">
+    <p>I clean Airbnb properties across London and Essex with our team, and I used to be a big Airbnb guest myself. This guide is what I would tell any host who wants more bookings, better reviews and the confidence to charge what the property is worth: get the cleaning right first, then the linen, the smell, the basics and the welcome.</p>
+    <p>Everything here is practical and most of it costs very little. You can also <a href="<%= guide.PDF_PATH %>">download the free host checklist and welcome book template</a> as a PDF.</p>
+  </div>
+  <div class="ahg-actions">
+    <a class="h-btn h-btn--primary" href="<%= book %>">Get a quote for Airbnb cleaning</a>
+  </div>
+</div></header>
+
+<nav class="ahg-band ahg-white ahg-toc-band" aria-labelledby="ahg-toc-heading"><div class="ahg-wrap">
+  <h2 id="ahg-toc-heading" class="ahg-toc-title">In this guide</h2>
+  <ol class="ahg-toc">
+    <li><a href="#control">What you control and what you don't</a></li>
+    <li><a href="#cleaning">The cleaning: what ruins reviews</a></li>
+    <li><a href="#linen">Professional linen</a></li>
+    <li><a href="#smell">A fresh smell</a></li>
+    <li><a href="#basics">The basics checklist</a></li>
+    <li><a href="#welcome">The welcome</a></li>
+    <li><a href="#welcome-book">The welcome book</a></li>
+    <li><a href="#presentation">Presentation and local designers</a></li>
+    <li><a href="#partner">Choosing your cleaning partner</a></li>
+    <li><a href="#download">Download the PDF</a></li>
+    <li><a href="#faqs">Frequently asked questions</a></li>
+  </ol>
+</div></nav>
+
+<section class="ahg-band ahg-sand" id="control"><div class="ahg-wrap ahg-prose">
+  <h2>What can an Airbnb host control, and what can't you?</h2>
+  <p class="ahg-answer">You cannot control the location. Once you own or rent the property, it is where it is. What you can control is the cleaning, which matters most, then the presentation of the property and the welcome guests get when they open the door. Those three decide most of your reviews.</p>
+  <p>A great location brings people to your listing. It does not keep your rating up on its own. I have seen beautiful properties in amazing locations lose bookings because of reviews about cleanliness, and that hurts the business far more than most hosts expect.</p>
+  <p>So the rest of this guide is about the things in your hands. None of them needs a big budget. They need care, a good routine and the right people helping you.</p>
+</div></section>
+
+<section class="ahg-band ahg-white" id="cleaning"><div class="ahg-wrap ahg-prose">
+  <h2>Why does cleaning decide so many Airbnb reviews?</h2>
+  <p class="ahg-answer">Because cleaning is the one thing every guest notices in the first five minutes. Nobody leaves a bad review because there was no tea. People do leave bad reviews for a dirty bathroom, hair in the shower, a bad smell or sheets that do not feel clean. Guests also rate cleanliness on its own.</p>
+  <p>These are the review killers I see again and again:</p>
+  <ul class="ahg-list">
+    <li>Hair in the shower, the sink or the bath, and limescale left on taps and screens.</li>
+    <li>Sheets and towels that are not properly fresh, or a bed that has clearly been slept in.</li>
+    <li>A smell: old food in the fridge, a bin that was not emptied, damp towels, a musty bedroom.</li>
+    <li>Crumbs in the toaster, a dirty microwave, sticky cupboard handles.</li>
+    <li>Dust on the surfaces guests touch, and things left behind by the last guest under the bed or in the wardrobe.</li>
+  </ul>
+  <p>In my experience an Airbnb turnover is like an end of tenancy clean every single time. You have to check everything and move everything. Yes, it takes time. But a 5 star review needs a 5 star clean, and that means the details.</p>
+  <p>For the full room by room list, use our <a href="/airbnb-turnover-cleaning-checklist/">Airbnb turnover cleaning checklist</a>. It is the same changeover our team works through: the kitchen, the bathroom, the bedrooms and living areas, a final walkthrough, then linen, keys and damage photos.</p>
+</div></section>
+
+<section class="ahg-band ahg-sand" id="linen"><div class="ahg-wrap ahg-prose">
+  <h2>What makes Airbnb linen look and feel professional?</h2>
+  <p class="ahg-answer">Professional linen is linen that is properly cared for: washed, fully dried and ironed, then put on the bed fresh for every guest. Good quality white sheets and towels help, but the care matters more than the brand. Ironed sheets and a crisp, hotel style bed tell guests straight away that the place is looked after.</p>
+  <p>As a guest, I have stayed in beautiful properties where the linen smelled. I could not sleep. It did not matter how nice the view was, that is what I remembered. Linen that is still slightly damp, or washed and left in a pile, picks up a smell very quickly.</p>
+  <p>A few things that help:</p>
+  <ul class="ahg-list">
+    <li>Keep enough sets that one is always clean, dry and ironed while another is in the wash.</li>
+    <li>Change every bed and every towel after every stay, including a one night stay.</li>
+    <li>Store clean linen somewhere dry, away from the bathroom.</li>
+    <li>Replace anything stained or thin. Guests notice it in photos and in person.</li>
+  </ul>
+  <p>At each turnover our team strips the used bedding and remakes the beds hotel style with fresh linen, and lays out fresh towels. The <a href="/airbnb-turnover-cleaning-checklist/">turnover checklist</a> sets out how linen is handled at each changeover.</p>
+</div></section>
+
+<section class="ahg-band ahg-white" id="smell"><div class="ahg-wrap ahg-prose">
+  <h2>How do you make an Airbnb smell fresh?</h2>
+  <p class="ahg-answer">Start with a proper clean, because a nice smell cannot cover a dirty kitchen or bathroom. Then use a floor cleaning product that smells really good, so the whole place has a fresh smell when guests walk in. Empty every bin, clear the fridge, open the windows during the clean and make sure towels and linen are fully dry.</p>
+  <p>Smell is very important. It is the first thing a guest notices, before they have even put their bags down. It also stays with them: a fresh smelling home feels clean, and a musty one feels dirty even when it is not.</p>
+  <p>Check the places that hold a smell: the fridge, the bins and the bin cupboard, the washing machine door seal, the dishwasher filter, drains and the shower. Our team checks the washing machine and the dishwasher as part of every turnover for exactly this reason.</p>
+</div></section>
+
+<section class="ahg-band ahg-sand" id="basics"><div class="ahg-wrap">
+  <div class="ahg-prose">
+    <h2>What basics should an Airbnb have ready for guests?</h2>
+    <p class="ahg-answer">Guests expect the small things they would have at home: salt, sugar, cooking oil, coffee, tea and some milk for the first cup, plus toilet roll, hand soap, washing up liquid and bin bags. Having them ready means nobody has to go shopping before they can make a drink, and it shows you thought about them.</p>
+    <p>Use this as a tick list before every check in. It is also on page one of the <a href="<%= guide.PDF_PATH %>">printable PDF</a>.</p>
+  </div>
+  <div class="ahg-basics">
+    <% guide.basics.forEach(function (group) { %>
+      <div class="ahg-card">
+        <h3><%= group.name %></h3>
+        <ul class="ahg-ticks">
+          <% group.items.forEach(function (item) { %><li><span class="ahg-box" aria-hidden="true"></span><%= item %></li><% }); %>
+        </ul>
+      </div>
+    <% }); %>
+  </div>
+  <p class="ahg-prose ahg-note">If you use a cleaning company, ask them to restock from your own supply and to tell you when something is running low. Our team does this on request and sends a low stock alert.</p>
+</div></section>
+
+<section class="ahg-band ahg-white" id="welcome"><div class="ahg-wrap ahg-prose">
+  <h2>How do you make Airbnb guests feel welcome?</h2>
+  <p class="ahg-answer">A small personal touch shows you care. Leave a welcome coffee, a choice of good teas or something sweet on the table with a short note. It does not need to be expensive. What guests remember is that someone thought about them arriving tired after a journey.</p>
+  <h3>A local gift idea: drinks on us</h3>
+  <p>Here is an idea I really like. Agree a deal with a really well rated local pub or restaurant, and leave guests a voucher, for example "drinks on us": two free drinks when they order lunch or dinner there. Present it as a gift from you, the host.</p>
+  <p>Guests get a good meal somewhere locals actually rate, the pub or restaurant gets new customers, and your listing gets a welcome people talk about. Choose somewhere you would happily eat yourself, because the recommendation reflects on you.</p>
+</div></section>
+
+<section class="ahg-band ahg-sand" id="welcome-book"><div class="ahg-wrap ahg-prose">
+  <h2>What should go in an Airbnb welcome book?</h2>
+  <p class="ahg-answer">A welcome book puts everything guests need in one place. First the property: the wifi, the heating and hot water and how to turn them on and off, the appliances, the bins, check in and check out, parking and the house rules. Then the area: restaurants, shops, bars and things to see, each with a postcode and a QR code.</p>
+  <p>A good welcome book saves you messages at eleven at night asking how the boiler works. It also shows care, which guests notice and mention.</p>
+  <h3>The property</h3>
+  <ul class="ahg-list">
+    <li>Wifi name and password.</li>
+    <li>Heating and hot water: where the controls are and how to turn them on and off.</li>
+    <li>Appliances: the oven, hob, washing machine, dishwasher and TV, with any quirks.</li>
+    <li>Where the fuse box and the water stopcock are.</li>
+    <li>Bins and recycling: what goes where and which day they are collected.</li>
+    <li>Check in and check out times, and what to do with the keys.</li>
+    <li>Parking, permits and the nearest station.</li>
+    <li>House rules, emergency numbers and how to reach you.</li>
+  </ul>
+  <h3>Nearby, with postcodes and QR codes</h3>
+  <p>Then list the places you would send a friend: good restaurants, a pub, the nearest supermarket and pharmacy, bars, and things to see. If your property is in London, that could be a market, a park or a museum within easy reach. Give each place its postcode, one line on why you like it, and a QR code that opens directions on the guest's phone. Most free QR code makers will create one from a map link.</p>
+  <p>The <a href="<%= guide.PDF_PATH %>">free PDF template</a> has boxes for every property detail and a "Nearby" table with columns for the place, the type, the postcode, why you like it and a space for the QR code. Fill it in once, print it, and keep a copy in a folder in the property.</p>
+</div></section>
+
+<section class="ahg-band ahg-white" id="presentation"><div class="ahg-wrap ahg-prose">
+  <h2>How do you present an Airbnb property so it looks right?</h2>
+  <p class="ahg-answer">Presentation depends on the furniture and everything already in the property. Keep surfaces clear, make beds the same way every time, put out matching towels and remove anything personal or tired. The property should look in person exactly like it does in your listing photos, because guests compare.</p>
+  <p>Small things make a difference: cushions straightened, blinds and curtains set the same way, the welcome book in the same spot, lamps working. Our team resets the lights, blinds and welcome guide at the end of every turnover so the property is ready for the next check in.</p>
+  <h3>We can connect you with local designers</h3>
+  <p>If you are not sure what to change, we also work with local designers who can come to the property and suggest what would make it work better for guests. <a href="/contact/">Reach out to us</a> and we can connect you.</p>
+</div></section>
+
+<section class="ahg-band ahg-sand" id="partner"><div class="ahg-wrap">
+  <div class="ahg-prose">
+    <h2>How do you choose the right Airbnb cleaning partner?</h2>
+    <p class="ahg-answer">Your cleaning provider is actually your partner, and you need to be sure you choose them right. Look for a company with its own trained team, a clear plan for how long your property needs, fresh linen for every guest and a way to put things right quickly if something is missed.</p>
+    <p>Many hosts look for just a cleaner. But the cleaning is a huge part of your business, and cleanliness reviews affect your income. These are the questions I would ask any company before handing over the keys.</p>
+  </div>
+  <div class="ahg-two">
+    <div class="ahg-card">
+      <h3>Questions to ask</h3>
+      <ul class="ahg-list">
+        <% guide.partnerQuestions.forEach(function (q) { %><li><%= q %></li><% }); %>
+      </ul>
+    </div>
+    <div class="ahg-card ahg-card--flag">
+      <h3>Red flags</h3>
+      <ul class="ahg-list">
+        <% guide.redFlags.forEach(function (f) { %><li><%= f %></li><% }); %>
+      </ul>
+    </div>
+  </div>
+  <div class="ahg-prose">
+    <p>Some property managers have asked us to quote a three bedroom flat as a very short clean, with all the linen and towels included for a price that could never pay for both. Some asked us not to change the sheets after a one night stay, and just make the bed look done. We said no. We choose the companies and landlords we work with, because our name is on every turnover. I explain more in <a href="<%= guide.BLOG_PATH %>">why we said no to cheap Airbnb changeovers</a>.</p>
+    <p>At SN Cleaning Services every turnover is done by our own trained, insured, DBS checked team, never subcontractors. Same day check out to check in turnovers are available, and if something we cleaned is missed, our 24 hour re clean guarantee means we come back at no extra cost. Our show up guarantee means the clean happens on the day you booked; if something outside our control happens, it is done within 12 hours or it is free. See what is included on our <a href="/airbnb-cleaning/">Airbnb cleaning in London and Essex</a> page.</p>
+  </div>
+  <aside class="ahg-callout" aria-labelledby="ahg-calc-heading">
+    <h3 id="ahg-calc-heading">What are bad cleaning reviews costing you?</h3>
+    <p>Put in your own nightly rate, bookings and a guess at how many stays end with a cleaning complaint. The <a href="<%= guide.CALCULATOR_PATH %>">Airbnb bad review cost calculator</a> shows what refunds and lost bookings could add up to over a year.</p>
+  </aside>
+</div></section>
+
+<section class="ahg-band ahg-white" id="download"><div class="ahg-wrap ahg-prose">
+  <h2>Can I download this guide as a checklist?</h2>
+  <p class="ahg-answer">Yes. The free PDF has a host checklist on the first pages, covering the cleaning standard, linen, smell, the basics, the welcome, the local voucher idea and choosing a cleaner. Then it has a welcome book template you can fill in by hand, with a "Nearby" table for places, postcodes and QR codes. There is no form to fill in.</p>
+  <p><a class="ahg-download" href="<%= guide.PDF_PATH %>">Download the Airbnb host checklist and welcome book template (PDF)</a></p>
+  <p>Prefer to hand the cleaning over? <a href="<%= book %>">Get a quote for Airbnb cleaning</a> and the booking form shows your price before you confirm.</p>
+</div></section>
+
+<section class="ahg-band ahg-sand" id="faqs"><div class="ahg-wrap">
+  <h2>Frequently asked questions</h2>
+  <div class="h-faq">
+    <% faqs.forEach(function (item, i) { %>
+      <details class="h-faq-item"<%= i === 0 ? ' open' : '' %>>
+        <summary><h3><%= item.q %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+        <p><%= item.a %></p>
+      </details>
+    <% }); %>
+  </div>
+  <div class="ahg-actions ahg-end">
+    <a class="h-btn h-btn--primary" href="<%= book %>">Get a quote for Airbnb cleaning</a>
+  </div>
+  <div class="ahg-prose" style="margin-top:28px">
+    <%- include('partials/author-box') %>
+  </div>
+</div></section>
+
+</div>

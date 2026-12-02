@@ -1,0 +1,85 @@
+/* Airbnb host guide. Tokens match the Airbnb turnover checklist and the rest of the new design. */
+.ahg {
+  --ink: #14302c;
+  --text: #33423f;
+  --muted: #55635f;
+  --deep: #1d3f3b;
+  --sage: #b6d3b0;
+  --sand: #f4f1eb;
+  --line: #e2ddd3;
+  --primary: #1f6b66;
+  --primary-dark: #17524e;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --r: 22px;
+  color: var(--text);
+  background: var(--sand);
+  max-width: 100%;
+  overflow-x: clip;
+}
+.ahg-wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+.ahg-hero { background: var(--sand); padding: clamp(28px, 5vw, 64px) 0 clamp(20px, 3vw, 36px); }
+.ahg h1, .ahg h2, .ahg h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); line-height: 1.15; margin: 0 0 12px; overflow-wrap: break-word; }
+.ahg h1 { font-size: clamp(2rem, 4.6vw, 3.15rem); letter-spacing: -0.01em; }
+.ahg h2 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); margin-top: 0; }
+.ahg h3 { font-size: 1.2rem; margin: 22px 0 8px; }
+.ahg p, .ahg li { line-height: 1.7; overflow-wrap: break-word; }
+.ahg-prose p { margin: 0 0 14px; }
+.ahg a:not(.h-btn) { color: var(--primary-dark); text-decoration: underline; text-underline-offset: 2px; }
+.ahg-crumbs { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 0 0 18px; font-size: .92rem; color: var(--muted); }
+.ahg-crumbs a { color: var(--primary-dark); text-decoration: none; }
+.ahg-crumbs a:hover { text-decoration: underline; }
+.ahg-crumbs [aria-current="page"] { color: var(--ink); }
+.ahg-byline { margin: 0 0 18px; color: var(--muted); font-size: .95rem; }
+.ahg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+.ahg-actions .h-btn { max-width: 100%; white-space: normal; text-align: center; line-height: 1.3; }
+.ahg-end { margin-top: 24px; }
+.ahg-band { padding: clamp(36px, 6vw, 72px) 0; }
+.ahg-white { background: #fff; }
+.ahg-sand { background: var(--sand); }
+.ahg-answer { font-size: 1.06rem; color: var(--ink); }
+.ahg-toc-band { padding: clamp(24px, 4vw, 40px) 0; }
+.ahg-toc-title { font-size: 1.2rem !important; }
+.ahg-toc { margin: 0; padding-left: 1.3rem; columns: 2; column-gap: 32px; }
+.ahg-toc li { margin: 0 0 4px; break-inside: avoid; }
+.ahg-list { margin: 0 0 16px; padding-left: 1.2rem; }
+.ahg-list li { margin: 0 0 6px; }
+.ahg-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 18px 18px 6px;
+  max-width: 100%;
+}
+.ahg-card h3 { margin-top: 0; }
+.ahg-card--flag { border-color: #e6c9b8; background: #fffaf6; }
+.ahg-basics { display: grid; gap: 14px; margin: 8px 0 16px; }
+.ahg-ticks { list-style: none; margin: 0 0 12px; padding: 0; }
+.ahg-ticks li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-top: 1px solid var(--line); }
+.ahg-ticks li:first-child { border-top: 0; }
+.ahg-box { flex: none; width: 16px; height: 16px; margin-top: 5px; border: 1.5px solid var(--primary); border-radius: 4px; }
+.ahg-note { color: var(--muted); }
+.ahg-two { display: grid; gap: 14px; margin: 8px 0 18px; }
+.ahg-callout {
+  background: var(--deep);
+  color: #e7f0e8;
+  border-radius: var(--r);
+  padding: 20px 20px 8px;
+  margin-top: 8px;
+}
+.ahg-callout h3 { color: #fff; margin-top: 0; }
+.ahg-callout p { margin: 0 0 12px; }
+.ahg .ahg-callout a:not(.h-btn) { color: #d7ead2; }
+.ahg-download { font-weight: 600; }
+.ahg .author-box { margin-top: 28px; }
+@media (min-width: 720px) {
+  .ahg-basics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ahg-two { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .ahg-wrap { padding: 0 16px; }
+  .ahg-toc { columns: 1; }
+}
+@media print {
+  .site-header, .site-footer, .cookie-note, .wa-float, .ahg-actions { display: none !important; }
+  .ahg, .ahg-white, .ahg-sand { background: #fff !important; }
+}

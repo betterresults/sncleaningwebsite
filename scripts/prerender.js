@@ -46,6 +46,8 @@ async function buildRoutes() {
     { url: '/end-of-tenancy-cleaning-checklist', out: 'end-of-tenancy-cleaning-checklist/index.html', sitemap: true, lastmod: day('/end-of-tenancy-cleaning-checklist') },
     { url: '/domestic-cleaning-checklist', out: 'domestic-cleaning-checklist/index.html', sitemap: true, lastmod: day('/domestic-cleaning-checklist') },
     { url: '/airbnb-turnover-cleaning-checklist', out: 'airbnb-turnover-cleaning-checklist/index.html', sitemap: true, lastmod: day('/airbnb-turnover-cleaning-checklist') },
+    { url: '/airbnb-host-guide', out: 'airbnb-host-guide/index.html', sitemap: true, lastmod: day('/airbnb-host-guide') },
+    { url: '/airbnb-bad-review-cost-calculator', out: 'airbnb-bad-review-cost-calculator/index.html', sitemap: true, lastmod: day('/airbnb-bad-review-cost-calculator') },
     { url: '/after-builders-cleaning-checklist', out: 'after-builders-cleaning-checklist/index.html', sitemap: true, lastmod: day('/after-builders-cleaning-checklist') },
     { url: '/deep-cleaning-checklist', out: 'deep-cleaning-checklist/index.html', sitemap: true, lastmod: day('/deep-cleaning-checklist') },
     { url: '/clean-home-report', out: 'clean-home-report/index.html', sitemap: true, lastmod: day('/clean-home-report') },

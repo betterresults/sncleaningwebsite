@@ -1,6 +1,69 @@
 // Seed posts shown when the CMS has nothing published yet.
 // If a matching slug is later added in Supabase, that row wins.
+const { servicePrice } = require('./prices');
+
+// "From £26/hour" in data/prices.js becomes "£26 an hour" for post text.
+const AIRBNB_FROM = (() => {
+  const m = String(servicePrice('airbnb-cleaning') || '').match(/£(\d+(?:\.\d+)?)\/hour/);
+  if (!m) throw new Error('Airbnb from price in data/prices.js is not in the From £N/hour form');
+  return '£' + m[1] + ' an hour';
+})();
+
 const seed = [
+  {
+    // Silvia's own account (2 Dec 2026). The £30 and £50 to £60 figures are what
+    // some hosts and managers asked for, not our prices. Our from price is read
+    // from data/prices.js. Never name or describe a client.
+    slug: 'why-we-said-no-to-cheap-airbnb-changeovers',
+    title: 'Why we said no to cheap Airbnb changeovers',
+    excerpt:
+      'What some hosts and property managers ask us to do on a turnover, why we turn it down, and what a fair Airbnb changeover should include.',
+    meta_title: 'Why we said no to cheap Airbnb changeovers',
+    meta_description:
+      'Silvia on why SN Cleaning Services turns down rushed Airbnb changeovers, what a fair turnover includes and how hosts can choose a cleaning partner.',
+    cover_image: '/images/services/airbnb.jpg',
+    published: true,
+    published_at: '2026-12-02T09:00:00.000Z',
+    updated_at: '2026-12-02T09:00:00.000Z',
+    content: `
+<p>Hosts and property managers ask us for all sorts of things, and most of it is perfectly reasonable. Some of it we turn down. I want to explain why, because I think it matters to every host who cares about their reviews, and to every guest who has ever pulled back a duvet and wondered.</p>
+
+<h2>I used to love Airbnb as a guest</h2>
+<p>I was a big Airbnb fan. Given the choice, I would book an Airbnb over a hotel every time. You get a real home, a kitchen, a neighbourhood to explore, and often a lovely host.</p>
+<p>Over the last few years the quality has dropped. I have stayed in beautiful properties in amazing locations where the cleaning was poor and the linen smelled. I could not sleep. It did not matter how good the view was or how nice the furniture looked, that is what I remembered when I left. Honestly, I am now close to going back to hotels.</p>
+<p>I clean for a living. If that is how I feel as a guest, your guests feel it too, even if they cannot always say exactly what was wrong.</p>
+
+<h2>What some hosts and managers ask us for</h2>
+<p>Here is what I get asked by some property managers and hosts. Quote a three bedroom flat as a one and a half hour clean. Confirm the cleaning plus all the linen and towels for about £30 for the whole changeover. Others offer £50 to £60 for linen, towels and cleaning on a three bedroom property.</p>
+<p>They will find someone. But do you think those linens are actually clean?</p>
+<p>Think about what that money has to cover. Every bed stripped. Every set of sheets, duvet covers, pillowcases and towels washed, properly dried and ironed. A kitchen, a bathroom and three bedrooms cleaned to the point where a guest finds nothing. Travel to the property. A cleaner's fair pay. It does not add up, so something gets skipped, and it is usually the thing the guest notices first.</p>
+<p>Some went further. They asked us not to change the sheets after a one night stay. Just make the bed look done, maybe give it a quick iron, and move on to the next room.</p>
+
+<h2>Why we said no</h2>
+<p>We said no. We choose the companies and landlords we work with, the same way they choose us.</p>
+<p>A bed that looks changed is not a changed bed. The next guest is sleeping in someone else's sheets, and they have no way of knowing. I could not send our team to do that, and I would not want to stay in a property where it happens.</p>
+<p>A one and a half hour slot for a three bedroom turnover is the same problem. In my experience an Airbnb turnover is like an end of tenancy clean every single time. You have to check everything and move everything: under the beds, inside the wardrobes, the fridge, the washing machine, the dishwasher. That takes the time it takes. Squeeze it, and the cleaner rushes, and the guest finds the hair in the shower.</p>
+<p>I am not judging the hosts who ask. Margins are tight, platforms charge fees, and the cheapest quote is tempting. But the cost does not disappear. The guest pays it first, with a bad night's sleep. Then the host pays it, with a cleanliness review that sits on the listing for every future guest to read. If you want to put a number on that, our <a href="/airbnb-bad-review-cost-calculator/">Airbnb bad review cost calculator</a> works it out from your own figures.</p>
+
+<h2>What a fair Airbnb turnover includes</h2>
+<p>A fair turnover is a full reset of the property for the next guest, with fresh linen and towels every time. This is what our team works through on every changeover:</p>
+<ul>
+  <li>Kitchen: used dishes washed and put away, surfaces and appliances wiped, bins emptied and relined, guest leftovers cleared from the fridge.</li>
+  <li>Bathroom: toilet, shower or bath and sink cleaned and disinfected, including limescale, floors mopped and fresh towels laid out.</li>
+  <li>Bedrooms and living areas: used bedding stripped, beds remade hotel style with fresh linen, floors vacuumed and mopped, surfaces and skirting dusted, and a check under beds and inside wardrobes for anything left behind.</li>
+  <li>A final walkthrough: thermostat, lights, blinds and the welcome guide reset to your house rules, and windows and locks checked.</li>
+  <li>On request: restocking from your own supply with a low stock alert, a photo checklist of key areas, and a report of any damage, stains or maintenance issues before the next guest arrives.</li>
+</ul>
+<p>The full list is on our <a href="/airbnb-turnover-cleaning-checklist/">Airbnb turnover cleaning checklist</a>. We plan the time around the size of the property and your check out and check in times, and we usually send a team when a turnover needs 6 hours or more. Our Airbnb turnovers start from ${AIRBNB_FROM}, per cleaner, with a 2 hour minimum and cleaning products included. The booking form shows your exact price before you confirm, and if something we cleaned is missed, our 24 hour re clean guarantee means we come back at no extra cost.</p>
+
+<h2>How to choose your cleaning partner</h2>
+<p>Your cleaning provider is actually your partner, and you need to be sure you choose them right. Nobody leaves a bad review because there was no tea. They will leave one for bad cleaning, a bad smell or sheets that are not clean.</p>
+<p>Before you hand over the keys, ask a few plain questions. Are the cleaners the company's own trained team, or subcontractors? Do they change every bed and every towel after every stay, including one night stays? How long do they plan for your property, and why? What happens if a guest finds something they missed, or if a cleaner cannot make it on the day?</p>
+<p>Be wary of a price per changeover that could not possibly cover a proper clean and a full linen change, and walk away from anyone who suggests a bed can be made to look changed. At SN Cleaning Services every turnover is done by our own trained, insured, DBS checked team, never subcontractors.</p>
+<p>Cleaning is the most important thing you can control, but it is not the only one. Linen, a fresh smell, the basics in the kitchen, a small welcome and a good welcome book all add up. I go through each of them in our <a href="/airbnb-host-guide/">Airbnb host guide</a>, and you can print the <a href="/downloads/sn-cleaning-airbnb-host-checklist-and-welcome-book.pdf">free host checklist and welcome book template</a> to keep in the property.</p>
+<p>If you host in London or Essex and want turnovers done properly, <a href="https://app.sncleaningservices.co.uk/book/sn-cleaning-services/airbnb-cleaning">get a quote for Airbnb cleaning</a>. You see the price in the booking form before you confirm.</p>
+`
+  },
   {
     slug: 'end-of-tenancy-what-gets-checked',
     title: 'End of tenancy: what actually gets checked',

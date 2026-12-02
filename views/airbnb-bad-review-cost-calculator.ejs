@@ -1,0 +1,100 @@
+<%# Airbnb bad review cost calculator. Data: data/airbnb-bad-review-cost-calculator.js. Maths: public/js/airbnb-bad-review-cost-calculator.js. Styles: public/css/airbnb-bad-review-cost-calculator.css. %>
+<link rel="stylesheet" href="/css/airbnb-bad-review-cost-calculator.css?v=<%= assetVersion %>" />
+<% const book = bookUrl('airbnb-cleaning'); %>
+<div class="abr" id="airbnb-bad-review-cost-calculator">
+
+<header class="abr-hero"><div class="abr-wrap">
+  <nav class="abr-crumbs" aria-label="Breadcrumb">
+    <% breadcrumbs.forEach(function (c, i) { %>
+      <% if (i) { %><span aria-hidden="true">/</span><% } %>
+      <% if (i === breadcrumbs.length - 1) { %><span aria-current="page"><%= c.name %></span><% } else { %><a href="<%= c.url %>"><%= c.name %></a><% } %>
+    <% }); %>
+  </nav>
+  <h1><%= calc.H1 %></h1>
+  <p class="abr-byline">By <a href="/about/silvia-nedeva/">Silvia Nedeva</a>, SN Cleaning Services · Last updated <time datetime="<%= calc.PUBLISHED %>"><%= calc.PUBLISHED_LABEL %></time></p>
+  <div class="abr-lead">
+    <p>A cleaning complaint costs a host twice: once in the refund or discount you give that guest, and again in the bookings you lose when the next guest reads the review. This calculator puts a yearly figure on both, using your own numbers.</p>
+    <p>The figures already filled in are examples to show how it works. They are not research or averages. Change every one to match your listing.</p>
+  </div>
+</div></header>
+
+<section class="abr-band abr-white" id="abr-calculator" aria-labelledby="abr-calc-heading"><div class="abr-wrap">
+  <h2 id="abr-calc-heading">Work out your yearly cost</h2>
+  <p class="abr-intro">All six figures are your own estimates. The result updates as you type.</p>
+
+  <div class="abr-tool">
+    <div class="abr-summary" aria-hidden="true">
+      <span>Lost per year</span>
+      <strong id="abr-summary-total"><%= initial.totalLabel %></strong>
+    </div>
+
+    <form class="abr-card" id="abr-form" action="#abr-calculator" autocomplete="off">
+      <% calc.FIELDS.forEach(function (f) { %>
+        <div class="abr-field">
+          <label for="abr-<%= f.name %>"><%= f.label %></label>
+          <div class="abr-input<%= f.unit === '£' ? ' abr-input--pre' : '' %>">
+            <% if (f.unit === '£') { %><span class="abr-unit" aria-hidden="true">£</span><% } %>
+            <input id="abr-<%= f.name %>" name="<%= f.name %>" type="number" inputmode="decimal" min="<%= f.min %>" max="<%= f.max %>" step="<%= f.step %>" value="<%= calc.DEFAULT_STATE[f.name] %>" aria-describedby="abr-<%= f.name %>-hint" required>
+            <% if (f.unit !== '£') { %><span class="abr-unit abr-unit--post" aria-hidden="true"><%= f.unit %></span><% } %>
+          </div>
+          <p class="abr-hint" id="abr-<%= f.name %>-hint"><%= f.hint %></p>
+        </div>
+      <% }); %>
+      <p class="abr-own">These are your estimates, not facts about Airbnb. SN Cleaning Services does not publish averages for other hosts.</p>
+    </form>
+
+    <aside class="abr-results" aria-labelledby="abr-result-heading">
+      <div role="status" aria-live="polite">
+        <h3 id="abr-result-heading">What bad cleaning reviews could cost you</h3>
+        <ul class="abr-lines">
+          <li><span>Yearly booking income</span><span id="abr-income"><%= initial.incomeLabel %></span></li>
+          <li><span>Turnovers a year</span><span id="abr-turnovers"><%= initial.turnoversLabel %></span></li>
+          <li><span>Income lost to fewer bookings</span><span id="abr-lost"><%= initial.lostBookingsLabel %></span></li>
+          <li><span>Refunds and discounts</span><span id="abr-refunds"><%= initial.refundsLabel %></span></li>
+        </ul>
+        <p class="abr-kicker">Total lost per year</p>
+        <p class="abr-total" id="abr-total"><%= initial.totalLabel %></p>
+        <p class="abr-worked"><span class="abr-worked-label">How we worked this out.</span> <span id="abr-worked"><%= initial.worked %></span></p>
+      </div>
+      <p class="abr-cta-line">If cleaning is behind those reviews, a turnover you can rely on is worth comparing with that figure.</p>
+      <a class="h-btn h-btn--primary" href="<%= book %>">Get a quote for Airbnb cleaning</a>
+    </aside>
+  </div>
+</div></section>
+
+<section class="abr-band abr-sand" aria-labelledby="abr-method-heading"><div class="abr-wrap">
+  <h2 id="abr-method-heading">How the numbers work</h2>
+  <div class="abr-explain">
+    <article>
+      <h3>Income and turnovers</h3>
+      <p>Yearly booking income is your price per night times the nights you book each month, times 12. Turnovers are those nights divided by your average stay, because each stay ends with one changeover.</p>
+    </article>
+    <article>
+      <h3>Refunds and discounts</h3>
+      <p>Your complaint percentage of those turnovers gives the number of stays that end with a cleaning complaint or a low cleanliness rating. Each one is multiplied by what you usually refund or discount.</p>
+    </article>
+    <article>
+      <h3>Lost bookings</h3>
+      <p>The share of bookings you think you lose to those reviews is taken from your yearly income. It is the hardest figure to know, so try a low and a high guess to see the range.</p>
+    </article>
+  </div>
+  <p class="abr-follow">The calculator leaves out costs that are harder to put a number on, such as the time you spend answering complaints, a lower nightly rate to win bookings back, or a listing that slips down the search results. For what actually stops cleaning complaints, read our <a href="<%= calc.GUIDE_PATH %>">Airbnb host guide</a>, work through the <a href="/airbnb-turnover-cleaning-checklist/">Airbnb turnover cleaning checklist</a>, or read <a href="<%= calc.BLOG_PATH %>">why we said no to cheap Airbnb changeovers</a>. The free <a href="<%= calc.PDF_PATH %>">host checklist and welcome book template</a> is a PDF you can print.</p>
+</div></section>
+
+<section class="abr-band abr-white" aria-labelledby="abr-faq-heading"><div class="abr-wrap">
+  <h2 id="abr-faq-heading">Frequently asked questions</h2>
+  <div class="h-faq abr-faq">
+    <% faqs.forEach(function (item, i) { %>
+      <details class="h-faq-item"<%= i === 0 ? ' open' : '' %>>
+        <summary><h3><%= item.q %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+        <p><%= item.a %></p>
+      </details>
+    <% }); %>
+  </div>
+  <div class="abr-follow" style="margin-top:28px">
+    <%- include('partials/author-box') %>
+  </div>
+</div></section>
+
+</div>
+<script src="/js/airbnb-bad-review-cost-calculator.js?v=<%= assetVersion %>" defer></script>

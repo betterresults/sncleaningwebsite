@@ -12,6 +12,8 @@ const deepChecklist = require('./deep-cleaning-checklist');
 const timeCalc = require('./house-cleaning-time-calculator');
 const eotCost = require('./end-of-tenancy-cleaning-cost-calculator');
 const carpetCost = require('./carpet-cleaning-cost-calculator');
+const airbnbHostGuide = require('./airbnb-host-guide');
+const airbnbReviewCalc = require('./airbnb-bad-review-cost-calculator');
 const legal = require('./legal');
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -96,6 +98,8 @@ const DATES = {
   '/end-of-tenancy-cleaning-checklist': isoDay(eotChecklist.PUBLISHED),
   '/domestic-cleaning-checklist': isoDay(domesticChecklist.PUBLISHED),
   '/airbnb-turnover-cleaning-checklist': isoDay(airbnbChecklist.PUBLISHED),
+  '/airbnb-host-guide': isoDay(airbnbHostGuide.PUBLISHED),
+  '/airbnb-bad-review-cost-calculator': isoDay(airbnbReviewCalc.PUBLISHED),
   '/after-builders-cleaning-checklist': isoDay(abChecklist.PUBLISHED),
   '/deep-cleaning-checklist': isoDay(deepChecklist.PUBLISHED),
   '/clean-home-report': '2026-11-26',
