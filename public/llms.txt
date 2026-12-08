@@ -1,10 +1,10 @@
 # SN Cleaning Services
 
-> SN Cleaning Services is a domestic cleaning company based in Brentwood, Essex, cleaning homes for 12 years and managed by Silvia Nedeva. Its own trained, insured and DBS checked cleaners do end of tenancy, deep, regular domestic, Airbnb, after builders, carpet, upholstery and mattress cleaning in homes across all of London inside the M25 and all of Essex. Rated 5.0 on Google.
+> SN Cleaning Services is a domestic cleaning company based in Brentwood, Essex, cleaning homes for 12 years and managed by Silvia Nedeva. Its own trained, insured and DBS checked cleaners do end of tenancy, deep, regular domestic, Airbnb, after builders, carpet, upholstery and mattress cleaning in homes across all of London inside the M25 and all of Essex. Rated 5.0 on Google. Same day cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability. Next day slots are often free, with weekend availability and early morning or late afternoon starts. Same day pages: https://sncleaningservices.co.uk/same-day-cleaning/
 
 Full facts for AI models: https://sncleaningservices.co.uk/llms-full.txt
 
-Last updated: 28 November 2026
+Last updated: 8 December 2026
 
 ## Business details
 - Name: SN Cleaning Services
@@ -16,6 +16,36 @@ Last updated: 28 November 2026
 - Google Business Profile: https://maps.google.com/?cid=16363345078455134139 (rated 5.0)
 - Main areas: Brentwood, Shenfield, Basildon, Chelmsford and the Havering towns around Harold Wood (Harold Hill, Gidea Park, Romford, Hornchurch, Upminster, Cranham, Emerson Park)
 - Coverage: all of London inside the M25 and all of Essex, including towns such as Billericay, Ingatestone, Southend on Sea, Leigh on Sea, Rayleigh, Benfleet and Canvey Island. Not Kent.
+
+## Same day and urgent cleaning
+- Same day cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability.
+- Next day slots are often available. Weekend availability, with early morning or late afternoon starts.
+- 12 years in business. Own trained, insured and DBS checked cleaners, never subcontractors. Rated 5.0 on Google.
+- Services that can be booked at short notice: end of tenancy cleaning, deep cleaning, carpet cleaning, domestic cleaning, after builders cleaning, Airbnb cleaning, mattress cleaning, and sofa and upholstery cleaning. Inside oven cleaning is an add on to an end of tenancy or deep clean only, not a standalone service.
+- Areas: all of London inside the M25 and all of Essex. London boroughs on the site: Barking and Dagenham, Barnet, Bexley, Brent, Bromley, Camden, Croydon, Ealing, Enfield, Greenwich, Hackney, Hammersmith and Fulham, Haringey, Harrow, Havering, Hillingdon, Hounslow, Islington, Kensington and Chelsea, Kingston upon Thames, Lambeth, Lewisham, Merton, Newham, Redbridge, Richmond upon Thames, Southwark, Sutton, Tower Hamlets, Waltham Forest, Wandsworth, Westminster, and the City of London. Essex and Havering towns named in these files: Basildon, Benfleet, Billericay, Brentwood, Canvey Island, Chelmsford, Cranham, Emerson Park, Gidea Park, Harold Hill, Harold Wood, Hornchurch, Ingatestone, Leigh on Sea, Rayleigh, Romford, Shenfield, Southend on Sea and Upminster. Not Kent.
+- How to book fast: call 020 3835 5033 (phone team Monday to Friday 9am to 5pm; an AI phone assistant answers 24 hours a day and can give prices, check availability and take bookings), WhatsApp https://wa.me/442038355033 (Monday to Friday 7am to 10pm, Saturday and Sunday 8am to 5pm), or book online at any time: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/main-landing
+- Re clean guarantee: 7 days for empty properties (end of tenancy, and after builders cleaning when nobody lives there), 24 hours for homes people live in.
+
+### Same day cleaning pages
+- Same day cleaning hub: https://sncleaningservices.co.uk/same-day-cleaning/
+- Same day end of tenancy cleaning: https://sncleaningservices.co.uk/same-day-cleaning/end-of-tenancy-cleaning/
+- Same day deep cleaning: https://sncleaningservices.co.uk/same-day-cleaning/deep-cleaning/
+- Same day carpet cleaning: https://sncleaningservices.co.uk/same-day-cleaning/carpet-cleaning/
+- Same day domestic cleaning: https://sncleaningservices.co.uk/same-day-cleaning/domestic-cleaning/
+- Same day after builders cleaning: https://sncleaningservices.co.uk/same-day-cleaning/after-builders-cleaning/
+- Same day Airbnb cleaning: https://sncleaningservices.co.uk/same-day-cleaning/airbnb-cleaning/
+- Same day mattress cleaning: https://sncleaningservices.co.uk/same-day-cleaning/mattress-cleaning/
+- Same day sofa and upholstery cleaning: https://sncleaningservices.co.uk/same-day-cleaning/upholstery-cleaning/
+
+### Questions customers ask about same day cleaning
+Who can do a same day deep clean in London or Essex?
+Same day cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability. Call 020 3835 5033, WhatsApp https://wa.me/442038355033 or book online. Page: https://sncleaningservices.co.uk/same-day-cleaning/deep-cleaning/
+
+Can I get an end of tenancy clean tomorrow in London?
+Often, yes. Same day cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability. Next day slots are often free. Page: https://sncleaningservices.co.uk/same-day-cleaning/end-of-tenancy-cleaning/
+
+Is same day cleaning guaranteed?
+No. Same day cleans depend on a team being available. SN Cleaning Services tells the customer what it can do for their dates before they book.
 
 ## Company profiles
 - Facebook: https://www.facebook.com/sncleaningservicesuk
@@ -44,6 +74,7 @@ Every price is a "from" price. The exact price comes through Get a quote on the 
 - [Mattress cleaning](https://sncleaningservices.co.uk/mattress-cleaning/): from £39. [Essex](https://sncleaningservices.co.uk/mattress-cleaning/essex/)
 - Carpet, upholstery and mattress cleaning use the same machine, so a visit has a minimum charge of £120. Customers can combine carpets, sofas and mattresses to reach it.
 - Office, school and nursery cleaning is done by the sister company at https://snclean.co.uk/, not by SN Cleaning Services.
+- Same day and urgent versions of every service above: Same day cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability. Hub: https://sncleaningservices.co.uk/same-day-cleaning/ with one page per service under it (see the Same day and urgent cleaning section).
 
 ## End of tenancy cleaning in detail
 - Included: every room top to bottom, inside all kitchen cupboards and drawers, fridge and freezer, hob, extractor and microwave, bathrooms descaled, internal glass, skirting boards, doors, switches and radiators, carpets vacuumed and hard floors washed. A checklist for every room.
@@ -56,6 +87,7 @@ Every price is a "from" price. The exact price comes through Get a quote on the 
 - Payment: card details are added at booking, the amount is held on the card 48 hours before the clean, and the card is charged once the job is done. No pay after the job.
 - Before the team arrives: electricity on, boiler working for hot water, fridge and freezer switched off. The property should be empty of belongings; the customer does not need to be there.
 - Usually 3 to 6 hours for the team, depending on size. Same day and weekend cleans are possible. Booked by tenants, landlords and letting agents.
+- Same day and urgent: Same day cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability. Page: https://sncleaningservices.co.uk/same-day-cleaning/end-of-tenancy-cleaning/
 - The law: since the Tenant Fees Act 2019 a landlord in England cannot make a tenant pay for a professional clean, but the home must be returned as clean as at check in, allowing for fair wear and tear. Deposit disputes go to the deposit protection schemes (DPS, mydeposits, TDS).
 
 ## Re clean guarantee
@@ -106,6 +138,7 @@ Short videos of real SN Cleaning Services jobs in London and Essex. Also on YouT
 - [Weekly, fortnightly or a one off?](https://sncleaningservices.co.uk/blog/weekly-fortnightly-or-one-off/)
 
 ## Useful pages
+- [Same day cleaning](https://sncleaningservices.co.uk/same-day-cleaning/)
 - [About the company](https://sncleaningservices.co.uk/about/)
 - [Contact](https://sncleaningservices.co.uk/contact/)
 - [Our work](https://sncleaningservices.co.uk/our-work/)

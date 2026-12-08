@@ -61,6 +61,7 @@
       <h1 class="h-display"><%= (typeof h1Override !== 'undefined' && h1Override) ? h1Override : name + ' in ' + place %></h1>
       <p class="h-lead"><%= lead %></p>
       <p class="s-hero-urgency"><%= urgencyCopy.LINE %><% if (service.slug === 'end-of-tenancy-cleaning') { %> <%= urgencyCopy.EOT_PRICE %><% } %></p>
+      <% const sameDaySentence = (typeof sameDayLink === 'function') ? sameDayLink(currentPath) : null; if (sameDaySentence) { %><p class="s-hero-urgency"><%- sameDaySentence %></p><% } %>
       <div class="s-hero-meta">
         <% if (price) { %><span class="s-price"><%= price %></span><% } %>
         <% if (site.googleBusinessUrl) { %>

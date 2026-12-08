@@ -54,6 +54,8 @@ async function buildRoutes() {
     { url: '/carpet-cleaning-cost-calculator', out: 'carpet-cleaning-cost-calculator/index.html', sitemap: true, lastmod: day('/carpet-cleaning-cost-calculator') },
     { url: '/after-builders-cleaning/prices', out: 'after-builders-cleaning/prices/index.html', sitemap: true, lastmod: day('/after-builders-cleaning/prices') },
     { url: '/prices', out: 'prices/index.html', sitemap: true, lastmod: day('/prices') },
+    // Same day and urgent cleaning: the hub and one page per service (data/same-day-pages.js).
+    ...require('../data/same-day-pages').allPaths().map((url) => ({ url, out: `${url.slice(1)}/index.html`, sitemap: true, lastmod: day(url) })),
     { url: '/areas', out: 'areas/index.html', sitemap: true, lastmod: day('/areas') },
     { url: '/reviews', out: 'reviews/index.html', sitemap: true, lastmod: day('/reviews') },
     { url: '/our-work', out: 'our-work/index.html', sitemap: true, lastmod: day('/our-work') },
@@ -140,7 +142,7 @@ async function buildRoutes() {
       url: `/${p.services.slug}/${p.slug}`,
       out: `${p.services.slug}/${p.slug}/index.html`,
       sitemap: true,
-      lastmod: pageDates.areaContentDate(p.updated_at, p.services && p.services.slug)
+      lastmod: pageDates.areaContentDate(p.updated_at, p.services && p.services.slug, p.slug)
     }));
 
   // Office and nursery cleaning now live on snclean.co.uk (301s in netlify.toml),

@@ -92,6 +92,7 @@
       <div>
         <p class="h-eyebrow">Our services</p>
         <h2 class="h-title">The cleans people book us for</h2>
+        <% const sameDaySentence = (typeof sameDayLink === 'function') ? sameDayLink('/') : null; if (sameDaySentence) { %><p class="s-intro"><%- sameDaySentence %></p><% } %>
       </div>
       <a href="/our-services" class="h-btn h-btn--primary">See all services</a>
     </div>

@@ -1,0 +1,154 @@
+<%# Same day and urgent cleaning pages: the hub /same-day-cleaning/ and one page per service
+    under it. Content: data/same-day-pages.js. Built from the existing service page components
+    (home.css h- and s- classes): the service hero with the single quote form, the service
+    cards, the guide article, the Why SN panel, the Google reviews block and the FAQ list.
+    No prices anywhere on these pages. %>
+<%
+  const sd = sameDayPage;                       // the page record
+  const isHub = !sd.service;
+  const heroImg = sd.heroImage || serviceImage(sd.service);
+  const lower = sd.name.charAt(0).toLowerCase() + sd.name.slice(1);
+  const article = /^[aeiou]/i.test(sd.name) ? 'an' : 'a';
+  const reviews = (typeof pickedReviews !== 'undefined' && pickedReviews) ? pickedReviews : [];
+%>
+
+<!-- ============ HERO ============ -->
+<section class="h-hero s-hero">
+  <img class="h-hero-bg" src="<%= responsiveWebp(heroImg).href %>"<%- rs(heroImg, '100vw') %> alt="<%= sd.name %> by SN Cleaning Services" decoding="async" fetchpriority="high" width="1152" height="864" />
+  <div class="h-wrap h-hero-inner">
+    <div class="h-hero-copy">
+      <nav class="s-crumbs" aria-label="Breadcrumb">
+        <% sd.crumbs.slice(0, -1).forEach(function (c) { %><a href="<%= c.url === '/' ? '/' : c.url + '/' %>"><%= c.name %></a><% }); %><span aria-current="page"><%= sd.crumbs[sd.crumbs.length - 1].name %></span>
+      </nav>
+      <p class="h-eyebrow h-eyebrow--light"><%= isHub ? 'Short notice cleaning' : 'Same day cleaning' %></p>
+      <h1 class="h-display"><%= sd.h1 %></h1>
+      <p class="h-lead"><%= sd.lead %></p>
+      <div class="s-hero-meta">
+        <% if (site.googleBusinessUrl) { %>
+          <p class="h-rating"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google reviews</p>
+        <% } %>
+      </div>
+    </div>
+
+<%- include('partials/quote-form', { formSlug: sd.formSlug, article: article, lower: lower, name: sd.name, serviceSlug: 'same-day-cleaning', quoteNote: sameDayTiming }) %>
+  </div>
+
+<%- include('partials/trust-strip') %>
+</section>
+
+<!-- ============ GUIDE (top sections) ============ -->
+<section class="h-section h-sand" id="guide">
+  <div class="h-wrap s-guide s-guide--solo">
+    <article class="s-article">
+      <p class="h-eyebrow"><%= sd.name %> guide</p>
+      <% (sd.sections || []).forEach(function (g) { %>
+        <h2><%= g.h %></h2>
+        <% (g.p || []).forEach(function (para) { %><p><%- para %></p><% }); %>
+        <% if (g.list) { %><ul><% g.list.forEach(function (li) { %><li><%= li %></li><% }); %></ul><% } %>
+      <% }); %>
+    </article>
+  </div>
+</section>
+
+<% if (isHub) { %>
+<!-- ============ CHOOSE YOUR SAME DAY CLEAN (service cards) ============ -->
+<section class="h-section h-white">
+  <div class="h-wrap">
+    <div class="h-head">
+      <p class="h-eyebrow">Eight services, one call</p>
+      <h2 class="h-title">Choose your same day clean</h2>
+    </div>
+    <div class="h-svc-grid">
+      <% sd.cards.forEach(function (c) { %>
+        <a href="<%= c.path %>/" class="h-svc h-reveal">
+          <img src="<%= serviceImage(c.service) %>?v=<%= assetVersion %>"<%- rs(serviceImage(c.service), '(max-width: 1000px) 50vw, 400px') %> alt="<%= c.name %> by SN Cleaning Services" loading="lazy" decoding="async" width="1152" height="864" />
+          <span class="h-svc-card">
+            <span class="h-svc-name"><%= c.name %></span>
+            <span class="h-svc-meta">
+              <span><%= c.cardLine %></span>
+              <span class="h-arrow" aria-hidden="true">→</span>
+            </span>
+          </span>
+        </a>
+      <% }); %>
+    </div>
+    <p class="h-center" style="margin-top:24px"><%= sd.cardsNote %></p>
+  </div>
+</section>
+
+<!-- ============ GUIDE (rest) ============ -->
+<section class="h-section h-sand">
+  <div class="h-wrap s-guide s-guide--solo">
+    <article class="s-article">
+      <% (sd.afterCards || []).forEach(function (g) { %>
+        <h2><%= g.h %></h2>
+        <% if (g.ol) { %><ol><% g.ol.forEach(function (li) { %><li><%- li %></li><% }); %></ol><% } %>
+        <% (g.p || []).forEach(function (para) { %><p><%- para %></p><% }); %>
+      <% }); %>
+    </article>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/why-sn') %>
+
+<!-- ============ REVIEWS ============ -->
+<% if (reviews.length) { %>
+<section class="h-section h-sand">
+  <div class="h-wrap">
+    <div class="h-head h-head--split">
+      <div>
+        <p class="h-eyebrow">Google reviews</p>
+        <h2 class="h-title">What our customers say</h2>
+        <p class="h-rating h-rating--dark"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google · real reviews, word for word</p>
+      </div>
+      <% if (site.googleBusinessUrl) { %>
+        <a href="<%= site.googleBusinessUrl %>" class="h-btn h-btn--primary" target="_blank" rel="noopener">Read all reviews on Google</a>
+      <% } %>
+    </div>
+    <p class="h-center" style="margin-top:18px"><a href="/reviews/">Read the reviews on our reviews page</a><% if (site.googleBusinessUrl) { %> · <a href="<%= site.googleBusinessUrl %>" target="_blank" rel="noopener">Google profile</a><% } %> · <a href="https://maps.google.com/?cid=16363345078455134139" target="_blank" rel="noopener">Google Maps</a></p>
+    <div class="h-reviews">
+      <% reviews.forEach(function (t) { %>
+        <figure class="h-review h-reveal">
+          <div class="h-stars" role="img" aria-label="<%= t.rating %> out of 5 stars"><%= '★'.repeat(t.rating) %></div>
+          <blockquote>“<%= t.quote %>”</blockquote>
+          <figcaption><strong><%= t.name %></strong> · <%= t.location %></figcaption>
+        </figure>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/job-videos') %>
+
+<!-- ============ FAQ ============ -->
+<section class="h-section h-sand">
+  <div class="h-wrap h-faq-wrap">
+    <div class="h-head">
+      <p class="h-eyebrow">FAQs</p>
+      <h2 class="h-title">Questions about <%= lower %></h2>
+    </div>
+    <div class="h-faq">
+      <% sd.faqs.forEach(function (faq) { %>
+        <details class="h-faq-item">
+          <summary><h3><%= faq.question %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+          <p><%= faq.answer %></p>
+        </details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="h-section h-sand h-section--tight">
+  <div class="h-wrap">
+    <div class="h-panel h-final">
+      <div>
+        <h2 class="h-title h-title--light"><%= sd.finalTitle %></h2>
+        <p><%= sd.finalText %></p>
+      </div>
+      <a href="<%= bookUrl(sd.formSlug === 'main-landing' ? null : sd.formSlug) %>" class="h-btn h-btn--light">Get my quote</a>
+    </div>
+  </div>
+</section>

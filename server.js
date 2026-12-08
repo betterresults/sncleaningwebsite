@@ -113,6 +113,10 @@ app.locals.plainPlaceName = plainPlaceName;
 app.locals.servicePrice = servicePrice;
 app.locals.priceNote = priceNote;
 app.locals.answerCapsuleFor = require('./data/answer-capsules').forSlug;
+// Same day and urgent cleaning pages, and the one body sentence on existing pages that links to them.
+const sameDay = require('./data/same-day-pages');
+app.locals.sameDayLink = sameDay.linkSentence;
+app.locals.sameDayTiming = sameDay.TIMING;
 // Blog posts rebuilt at their old WordPress address (/{slug}/) keep it; others live under /blog/.
 const postUrl = (p) => (p.legacy_root ? `/${p.slug}/` : `/blog/${p.slug}`);
 app.locals.postUrl = postUrl;
@@ -350,7 +354,7 @@ function recordedDate(value) {
 }
 function areaPageDates(page) {
   const published = recordedDate(page && page.created_at);
-  const modified = pageDates.areaContentDate(page && page.updated_at, page && page.services && page.services.slug);
+  const modified = pageDates.areaContentDate(page && page.updated_at, page && page.services && page.services.slug, page && page.slug);
   const out = {};
   if (published) out.webPageDatePublished = published;
   if (modified) out.webPageDateModified = modified;
@@ -1522,6 +1526,47 @@ app.get('/carpet-cleaning-cost-calculator', (req, res) => {
 // Registered after every fixed route above (/blog, /about, /gallery,
 // /contact, etc.) so those always match first; a non-matching slug calls
 // next() and falls through to the area route below, then to 404.
+// Same day and urgent cleaning: /same-day-cleaning/ and /same-day-cleaning/{service}/.
+// Content in data/same-day-pages.js, rendered by views/same-day.ejs. Registered before the
+// service and area catch-alls so these paths are never read as a service or an area.
+async function renderSameDay(req, res, next, slug) {
+  const sd = sameDay.pageBySlug(slug);
+  if (!sd) return next();
+  const coverageAreas = res.locals.coverageAreas;
+  const breadcrumbs = sd.crumbs;
+  const faqPage = schema.buildFaqPage(sd.faqs);
+  const svcJobVideos = sd.service
+    ? jobVideoLib.section(jobVideoLib.forService(await content.getJobVideos(), sd.service), sd.service, sd.name)
+    : { videos: [], total: 0 };
+  const pickedReviews = reviewsForService(testimonials, sd.service || 'domestic-cleaning');
+  const share = sd.service ? serviceOg(sd.service, sd.name) : {};
+  const heroImage = sd.heroImage || serviceImage(sd.service);
+  res.render('same-day', {
+    sameDayPage: sd,
+    jobVideos: svcJobVideos,
+    designV2: true,
+    heroPreload: heroImage,
+    title: sd.title,
+    metaDescription: sd.metaDescription,
+    testimonials,
+    pickedReviews,
+    coverageAreas,
+    breadcrumbs,
+    ...(share.ogImage ? share : {}),
+    webPageDatePublished: sameDay.GO_LIVE,
+    webPageDateModified: sameDay.GO_LIVE,
+    structuredData: schema.mergeReviewsIntoBusiness([
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      schema.buildSameDayService({ name: sd.name, serviceType: sd.serviceType, description: sd.lead, url: sd.path, coverageAreas, image: heroImage }),
+      ...(faqPage ? [faqPage] : []),
+      ...jobVideoLib.buildVideoSchema(svcJobVideos.videos)
+    ], pickedReviews)
+  });
+}
+app.get('/same-day-cleaning', (req, res, next) => renderSameDay(req, res, next, ''));
+app.get('/same-day-cleaning/:slug', (req, res, next) => renderSameDay(req, res, next, req.params.slug));
+
 app.get('/:slug', async (req, res, next) => {
   const page = await content.getServicePageBySlug(req.params.slug);
   if (!page) {

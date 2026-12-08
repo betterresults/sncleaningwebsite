@@ -65,17 +65,26 @@ const AVAILABILITY_SERVICES = new Set([
   'mattress-cleaning'
 ]);
 
+// 8 Dec 2026: the service hubs and the London and Essex pages of end of tenancy, deep and
+// domestic cleaning gained one body sentence linking to the same day pages (data/same-day-pages.js).
+const sameDay = require('./same-day-pages');
+const SAME_DAY_EDITED = sameDay.GO_LIVE;
+const SAME_DAY_EDITED_PATHS = new Set(sameDay.EDITED_PATHS);
+
 function serviceDate(page) {
   const cms = recordedDate(page && page.updated_at);
   let date = page && AI_SERVICES.has(page.slug) ? laterDay(AI_SERVICE_MODIFIED, cms) : cms;
   if (page && AVAILABILITY_SERVICES.has(page.slug)) date = laterDay(date, AVAILABILITY_EDITED);
+  if (page && SAME_DAY_EDITED_PATHS.has(`/${page.slug}`)) date = laterDay(date, SAME_DAY_EDITED);
   return date;
 }
 
-function areaContentDate(updatedAt, serviceSlug) {
+function areaContentDate(updatedAt, serviceSlug, areaSlug) {
   const cms = recordedDate(updatedAt);
-  if (serviceSlug && AVAILABILITY_SERVICES.has(serviceSlug)) return laterDay(cms, AVAILABILITY_EDITED);
-  return cms;
+  let date = cms;
+  if (serviceSlug && AVAILABILITY_SERVICES.has(serviceSlug)) date = laterDay(cms, AVAILABILITY_EDITED);
+  if (serviceSlug && areaSlug && SAME_DAY_EDITED_PATHS.has(`/${serviceSlug}/${areaSlug}`)) date = laterDay(date, SAME_DAY_EDITED);
+  return date;
 }
 
 function videoDate(slug, videos) {
@@ -85,7 +94,7 @@ function videoDate(slug, videos) {
 }
 
 const DATES = {
-  '/': '2026-11-28',
+  '/': sameDay.GO_LIVE, // 8 Dec 2026: same day cleaning link sentence
   '/our-services': '2026-11-27',
   '/about': '2026-11-28',
   '/about/silvia-nedeva': '2026-11-27',
@@ -120,6 +129,9 @@ const DATES = {
   '/cookies-policy': isoDay(legal['cookies-policy'].updated),
   '/contact': '2026-11-28'
 };
+
+// Same day and urgent cleaning pages (hub and 8 service pages), all published on the go live day.
+for (const url of sameDay.allPaths()) DATES[url] = sameDay.GO_LIVE;
 
 // A why us page that stores its own date uses that, so the guide article and
 // the visible date stay on the same day.
