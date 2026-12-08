@@ -53,7 +53,8 @@ const AI_SERVICES = new Set([
 ]);
 
 // 28 Nov 2026: these pages gained the availability line and the two booking FAQs.
-const AVAILABILITY_EDITED = '2026-11-28';
+// 8 Dec 2026: reworded to "same day cleans or urgent cleans when a team is free".
+const AVAILABILITY_EDITED = '2026-12-08';
 const AVAILABILITY_SERVICES = new Set([
   'domestic-cleaning',
   'end-of-tenancy-cleaning',

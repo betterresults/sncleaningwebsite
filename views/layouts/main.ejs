@@ -157,7 +157,7 @@
 <body class="<%= (isFunnel || isHomePage || hideQuote || currentPath === '/contact' || currentPath.indexOf('/contact/') === 0) ? 'no-sticky' : '' %><%= isHomePage ? ' is-home' : '' %><%= (typeof isHome !== 'undefined' && isHome) ? ' home' : '' %><%= (typeof bodyClass !== 'undefined' && bodyClass) ? ' ' + bodyClass : '' %>">
   <a class="skip-link" href="#content">Skip to content</a>
   <% if (!isFunnel) { %>
-  <div class="announce" role="region" aria-label="About SN Cleaning Services and when we can clean"><p><span class="announce-full">12 years in business · We clean at weekends, can start early morning or late afternoon, and can do urgent cleans within 24 hours or same day · Our own insured, DBS checked team</span><span class="announce-short">12 years · Own DBS checked team · Same day cleans</span></p></div>
+  <div class="announce" role="region" aria-label="About SN Cleaning Services and when we can clean"><p><span class="announce-full">12 years in business · We clean at weekends, can start early morning or late afternoon, and do <a href="/same-day-cleaning/" style="color:inherit;text-decoration:underline">same day cleans or urgent cleans</a> when a team is free · Our own insured, DBS checked team</span><span class="announce-short">12 years · Own DBS checked team · <a href="/same-day-cleaning/" style="color:inherit;text-decoration:underline">Same day cleans</a></span></p></div>
   <%- include('../partials/header') %>
   <% } %>
 

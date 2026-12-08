@@ -1,15 +1,18 @@
-// Shared availability wording (Silvi, 28 Nov 2026). The strings are used on the
-// announcement bar, service and area heroes, the quote card, and the two FAQs.
+// Shared availability wording (Silvi, 28 Nov 2026; reworded 8 Dec 2026: "same
+// day cleans or urgent cleans when a team is free", no hours). The
+// strings are used on the announcement bar, service and area heroes, the quote
+// card, the two FAQs and the same day pages (data/same-day.js).
 // End of tenancy is the only service with the £50 same day or Sunday extra.
-const LINE = 'We clean at weekends, can start early morning or late afternoon, and can do urgent cleans within 24 hours or same day.';
+const SAME_DAY_LINE = 'Same day cleans or urgent cleans when a team is free.';
+const LINE = 'We clean at weekends, can start early morning or late afternoon, and do same day cleans or urgent cleans when a team is free.';
 const EOT_PRICE = 'Same day or Sunday is £50 extra. Saturdays and weekdays are the normal price.';
 const CLOSE = 'Get in touch or book online and we will tell you what we can do for your dates.';
 
 const WEEKEND_Q = 'Can you clean this weekend?';
 const WEEKEND_A = 'Yes. We have weekend availability, and we can start early morning or late afternoon. ' + CLOSE;
 const SAME_Q = 'Do you do same day cleans?';
-const SAME_A = 'Yes. We can do urgent cleans within 24 hours, or even same day, when we have a team free. ' + CLOSE;
-const SAME_EOT_A = 'Yes. We can do urgent cleans within 24 hours, or even same day, when we have a team free. ' + EOT_PRICE + ' ' + CLOSE;
+const SAME_A = 'Yes. ' + SAME_DAY_LINE + ' ' + CLOSE;
+const SAME_EOT_A = 'Yes. ' + SAME_DAY_LINE + ' ' + EOT_PRICE + ' ' + CLOSE;
 const AIRBNB_EXTRA = ' Same day check out to check in turnovers are also available.';
 
 function faqsFor(slug) {
@@ -62,4 +65,4 @@ function mergeFaqs(existing, slug) {
   return kept.concat(add);
 }
 
-module.exports = { LINE, EOT_PRICE, CLOSE, faqsFor, isAvailabilityQuestion, mergeFaqs };
+module.exports = { SAME_DAY_LINE, LINE, EOT_PRICE, CLOSE, SAME_Q, faqsFor, isAvailabilityQuestion, mergeFaqs };
