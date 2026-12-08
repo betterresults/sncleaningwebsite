@@ -38,11 +38,9 @@ function laterDay(a, b) {
   return x >= y ? x : y;
 }
 
-// Area and service rows: keep the stored day, and leave off a stamp after the audit date.
+// Area and service rows: the day the row was really last edited.
 function recordedDate(value) {
-  const day = isoDay(value);
-  if (!day || day > '2026-11-28') return null;
-  return day;
+  return isoDay(value);
 }
 
 const AI_SERVICE_MODIFIED = '2026-11-27';
