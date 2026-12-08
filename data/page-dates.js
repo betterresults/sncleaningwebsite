@@ -65,10 +65,13 @@ const AVAILABILITY_SERVICES = new Set([
   'mattress-cleaning'
 ]);
 
+// 8 Dec 2026: the eight service pages gained a sentence linking to their same day page.
+const SAME_DAY_LINK_EDITED = '2026-12-08';
+
 function serviceDate(page) {
   const cms = recordedDate(page && page.updated_at);
   let date = page && AI_SERVICES.has(page.slug) ? laterDay(AI_SERVICE_MODIFIED, cms) : cms;
-  if (page && AVAILABILITY_SERVICES.has(page.slug)) date = laterDay(date, AVAILABILITY_EDITED);
+  if (page && AVAILABILITY_SERVICES.has(page.slug)) date = laterDay(laterDay(date, AVAILABILITY_EDITED), SAME_DAY_LINK_EDITED);
   return date;
 }
 
@@ -85,11 +88,11 @@ function videoDate(slug, videos) {
 }
 
 const DATES = {
-  '/': '2026-11-28',
-  '/our-services': '2026-11-27',
-  '/about': '2026-11-28',
+  '/': '2026-12-08',
+  '/our-services': '2026-12-08',
+  '/about': '2026-12-08',
   '/about/silvia-nedeva': '2026-11-27',
-  '/end-of-tenancy-cleaning/faq': '2026-11-28',
+  '/end-of-tenancy-cleaning/faq': '2026-12-08',
   '/end-of-tenancy-cleaning/prices': isoDay(eotPrices.PRICES_LAST_UPDATED),
   '/end-of-tenancy-cleaning-checklist': isoDay(eotChecklist.PUBLISHED),
   '/domestic-cleaning-checklist': isoDay(domesticChecklist.PUBLISHED),
@@ -101,10 +104,10 @@ const DATES = {
   '/end-of-tenancy-cleaning-cost-calculator': isoDay(eotCost.PUBLISHED),
   '/carpet-cleaning-cost-calculator': isoDay(carpetCost.PUBLISHED),
   '/after-builders-cleaning/prices': isoDay(abPrices.PUBLISHED),
-  '/prices': '2026-11-28',
+  '/prices': '2026-12-08',
   '/areas': '2026-11-28',
   '/reviews': '2026-11-28',
-  '/our-work': '2026-11-16',
+  '/our-work': '2026-12-08',
   '/why-us': '2026-11-28',
   '/why-us/end-of-tenancy-cleaning': '2026-11-28',
   '/why-us/deep-house-cleaning': '2026-11-28',
@@ -118,7 +121,7 @@ const DATES = {
   '/privacy-policy': isoDay(legal['privacy-policy'].updated),
   '/terms-and-conditions': isoDay(legal['terms-and-conditions'].updated),
   '/cookies-policy': isoDay(legal['cookies-policy'].updated),
-  '/contact': '2026-11-28'
+  '/contact': '2026-12-08'
 };
 
 // A why us page that stores its own date uses that, so the guide article and
@@ -126,6 +129,11 @@ const DATES = {
 for (const page of require('./why-us').all()) {
   if (page.date_modified) DATES[page.url] = isoDay(page.date_modified);
 }
+
+// Same day cleaning hub and pages (data/same-day.js), published 8 Dec 2026.
+const sameDay = require('./same-day');
+DATES[sameDay.HUB_URL] = sameDay.PUBLISHED;
+for (const page of sameDay.all()) DATES[page.url] = sameDay.PUBLISHED;
 
 function staticDate(url) {
   const key = !url || url === '/' ? '/' : String(url).replace(/\/$/, '');

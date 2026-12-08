@@ -1,0 +1,155 @@
+<%# Same day page for one service. Content: data/same-day.js. Styles: h-, a- and w- classes in public/css/home.css (shared with the why us pages). One button in the hero (site rule). %>
+<% const lowerName = page.serviceName.toLowerCase().replace('airbnb', 'Airbnb'); %>
+
+<!-- ============ HERO ============ -->
+<section class="a-hero w-hero">
+  <div class="h-wrap w-hero-inner">
+    <p class="h-eyebrow">Same day cleaning · <%= page.serviceName %></p>
+    <h1 class="a-display"><%= page.h1 %></h1>
+    <p class="a-lead"><%= page.intro %></p>
+    <div class="w-hero-actions">
+      <a href="<%= bookLink %>" class="h-btn h-btn--primary">Check availability and book</a>
+    </div>
+    <ul class="w-facts" aria-label="SN Cleaning Services in numbers">
+      <% if (page.fromPrice) { %><li><strong><%= page.fromPrice.replace('From ', '') %></strong><span><%= lowerName %> from price</span></li><% } %>
+      <li><strong>12</strong><span>years cleaning London and Essex homes</span></li>
+      <li><strong>5.0</strong><span>on Google reviews</span></li>
+      <li><strong><%= page.recleanWindow %></strong><span>free re clean window</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DIRECT ANSWER ============ -->
+<section class="h-section h-white">
+  <div class="h-wrap w-understand">
+    <div class="h-head">
+      <p class="h-eyebrow">Straight answer</p>
+      <h2 class="h-title"><%= page.answerHeading %></h2>
+    </div>
+    <div class="w-prose">
+      <p><%= page.answer %></p>
+      <p>Want the full picture of the service first? See <a href="/<%= service.slug %>/"><%= lowerName %></a> and what it includes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDE ============ -->
+<section class="h-section h-sand">
+  <div class="h-wrap s-guide s-guide--solo">
+    <article class="s-article">
+      <p class="h-eyebrow">Same day <%= lowerName %> guide</p>
+      <% page.sections.forEach(function (g) { %>
+        <h2><%= g.h %></h2>
+        <% g.p.forEach(function (para) { %><p><%= para %></p><% }); %>
+      <% }); %>
+    </article>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="h-section h-white">
+  <div class="h-wrap">
+    <div class="h-head h-head--center">
+      <p class="h-eyebrow">How it works</p>
+      <h2 class="h-title">Booking an urgent clean in three steps</h2>
+    </div>
+    <ol class="h-steps">
+      <li class="h-step h-reveal">
+        <span class="h-step-num">1</span>
+        <h3>Tell us what you need</h3>
+        <p>Book online at any time, or message us on WhatsApp or the website chat with your postcode, the size of the home and your deadline.</p>
+      </li>
+      <li class="h-step h-reveal">
+        <span class="h-step-num">2</span>
+        <h3>We check which team is free</h3>
+        <p>We look at our own teams near you and confirm the time and the price with you before anything is booked. Same day when a team is free, usually within 24 to 48 hours otherwise.</p>
+      </li>
+      <li class="h-step h-reveal">
+        <span class="h-step-num">3</span>
+        <h3>The clean happens</h3>
+        <p>Our trained, insured and DBS checked cleaners arrive with professional products and work to a checklist for every room, backed by the <%= page.recleanWindow %> re clean guarantee.</p>
+      </li>
+    </ol>
+    <div class="h-center">
+      <a href="<%= bookLink %>" class="h-btn h-btn--primary">Check availability and book</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<% if (reviews && reviews.length) { %>
+<section class="h-section h-sand">
+  <div class="h-wrap">
+    <div class="h-head h-head--split">
+      <div>
+        <p class="h-eyebrow">Google reviews</p>
+        <h2 class="h-title">What our customers say</h2>
+        <p class="h-rating h-rating--dark"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google · real reviews, word for word</p>
+      </div>
+      <% if (site.googleBusinessUrl) { %>
+        <a href="<%= site.googleBusinessUrl %>" class="h-btn h-btn--primary" target="_blank" rel="noopener">Read all reviews on Google</a>
+      <% } %>
+    </div>
+    <div class="h-reviews">
+      <% reviews.forEach(function (t) { %>
+        <figure class="h-review h-reveal">
+          <div class="h-stars" role="img" aria-label="<%= t.rating %> out of 5 stars"><%= '★'.repeat(t.rating) %></div>
+          <blockquote>“<%= t.quote %>”</blockquote>
+          <figcaption><strong><%= t.name %></strong> · <%= t.location %></figcaption>
+        </figure>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/job-videos') %>
+
+<!-- ============ FAQ ============ -->
+<section class="h-section h-white" id="faqs">
+  <div class="h-wrap h-faq-wrap">
+    <div class="h-head">
+      <p class="h-eyebrow">FAQs</p>
+      <h2 class="h-title">Questions about same day <%= lowerName %></h2>
+    </div>
+    <div class="h-faq">
+      <% page.faqs.forEach(function (faq) { %>
+        <details class="h-faq-item">
+          <summary><h3><%= faq.question %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+          <p><%= faq.answer %></p>
+        </details>
+      <% }); %>
+      <% const sdTeaser = serviceFaqTeaser(service.slug); %>
+      <% if (sdTeaser) { %><p class="h-faq-more" style="margin-top: 1.25rem;"><a href="<%= sdTeaser.url %>" class="h-btn h-btn--light"><%= sdTeaser.label %></a></p><% } %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEXT STEP ============ -->
+<section class="h-section h-sand h-section--tight">
+  <div class="h-wrap">
+    <div class="h-panel h-final">
+      <div>
+        <h2 class="h-title h-title--light">Need <%= lowerName %> today or tomorrow?</h2>
+        <p class="w-cta-text">Tell us the postcode and your deadline. Same day when a team is free, usually within 24 to 48 hours otherwise.</p>
+      </div>
+      <a href="<%= bookLink %>" class="h-btn h-btn--light">Check availability and book</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OTHER SAME DAY CLEANS ============ -->
+<section class="h-section h-white">
+  <div class="h-wrap">
+    <div class="h-head">
+      <p class="h-eyebrow">Other urgent cleans</p>
+      <h2 class="h-title">Same day cleaning for every service</h2>
+    </div>
+    <ul class="w-others">
+      <li><a href="<%= hubUrl %>/"><span>All same day cleaning</span><span class="h-arrow" aria-hidden="true">→</span></a></li>
+      <% others.forEach(function (o) { %>
+        <li><a href="<%= o.url %>/"><span>Same day <%= o.short %></span><span class="h-arrow" aria-hidden="true">→</span></a></li>
+      <% }); %>
+    </ul>
+  </div>
+</section>

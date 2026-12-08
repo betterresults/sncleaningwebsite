@@ -61,6 +61,8 @@ const SITE_DEFAULTS = {
 const content = require('./data/content'); // live content from Supabase (services, service pages, blog, site settings)
 const testimonials = require('./data/testimonials');
 const whyUs = require('./data/why-us');
+const sameDay = require('./data/same-day');
+app.locals.sameDayFor = sameDay.forService;
 const jobVideoLib = require('./lib/videos');
 const checklist = require('./data/checklist');
 const faqs = require('./data/faqs');
@@ -629,6 +631,85 @@ app.get('/why-us/:slug', async (req, res, next) => {
       ...(schema.buildGuideArticle({ page }) ? [schema.buildGuideArticle({ page })] : []),
       ...jobVideoLib.buildVideoSchema(jobVideos.videos)
     ]
+  });
+});
+
+// ---------- Same day cleaning: a hub plus one page per service (data/same-day.js) ----------
+const SAME_DAY_PUBLISHED = sameDay.PUBLISHED;
+app.get(sameDay.HUB_URL, async (req, res) => {
+  const hub = sameDay.hub();
+  const pages = sameDay.all();
+  const breadcrumbs = [...res.locals.breadcrumbs, { name: 'Same day cleaning', url: hub.url }];
+  const faqPage = schema.buildFaqPage(hub.faqs);
+  res.render('same-day-index', {
+    title: hub.metaTitle,
+    metaDescription: hub.metaDescription,
+    hub,
+    pages,
+    reviews: testimonials.slice(0, 3),
+    designV2: true,
+    breadcrumbs,
+    webPageDatePublished: SAME_DAY_PUBLISHED,
+    structuredData: schema.mergeReviewsIntoBusiness([
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      schema.buildSameDayService({
+        name: 'Same day cleaning',
+        description: hub.metaDescription,
+        url: hub.url,
+        coverageAreas: res.locals.coverageAreas,
+        catalogue: pages.map((p) => ({ name: `Same day ${p.short}`, serviceSlug: p.serviceSlug, url: p.url }))
+      }),
+      ...(faqPage ? [faqPage] : [])
+    ], testimonials.slice(0, 3))
+  });
+});
+
+app.get(`${sameDay.HUB_URL}/:slug`, async (req, res, next) => {
+  const page = sameDay.get(req.params.slug);
+  if (!page) return next();
+  const services = await content.getServices();
+  const service = services.find((s) => s.slug === page.serviceSlug) || { title: page.serviceName, slug: page.serviceSlug };
+  // Upholstery and mattress book through the carpet form; every other service has its own Dilvon form.
+  const formSlug = app.locals.bookSlug(service) || BOOK_ALIAS[page.serviceSlug] || page.serviceSlug;
+  const bookLink = app.locals.bookUrl(formSlug);
+  const breadcrumbs = [
+    ...res.locals.breadcrumbs,
+    { name: 'Same day cleaning', url: sameDay.HUB_URL },
+    { name: page.serviceName, url: page.url }
+  ];
+  const reviews = reviewsForService(testimonials, page.serviceSlug);
+  const faqPage = schema.buildFaqPage(page.faqs);
+  const svcVideos = jobVideoLib.forService(await content.getJobVideos(), page.serviceSlug);
+  const jobVideos = jobVideoLib.section(svcVideos, page.serviceSlug, page.serviceName);
+  res.render('same-day', {
+    title: page.metaTitle,
+    metaDescription: page.metaDescription,
+    page,
+    service,
+    bookLink,
+    hubUrl: sameDay.HUB_URL,
+    reviews,
+    jobVideos,
+    others: sameDay.all().filter((p) => p.slug !== page.slug),
+    designV2: true,
+    breadcrumbs,
+    ...serviceOg(page.serviceSlug, `Same day ${page.short}`),
+    webPageDatePublished: SAME_DAY_PUBLISHED,
+    structuredData: schema.mergeReviewsIntoBusiness([
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      schema.buildSameDayService({
+        name: `Same day ${page.short}`,
+        serviceType: page.serviceName,
+        description: page.metaDescription,
+        url: page.url,
+        serviceSlug: page.serviceSlug,
+        coverageAreas: res.locals.coverageAreas
+      }),
+      ...(faqPage ? [faqPage] : []),
+      ...jobVideoLib.buildVideoSchema(jobVideos.videos)
+    ], reviews)
   });
 });
 

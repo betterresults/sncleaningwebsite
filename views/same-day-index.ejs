@@ -1,0 +1,116 @@
+<%# Same day cleaning hub: one card per service (data/same-day.js). Same design classes as the why us hub. One button in the hero (site rule). %>
+
+<section class="a-hero w-hero">
+  <div class="h-wrap w-hero-inner">
+    <p class="h-eyebrow">Same day and urgent cleaning</p>
+    <h1 class="a-display"><%= hub.h1 %></h1>
+    <p class="a-lead"><%= hub.intro %></p>
+    <div class="w-hero-actions">
+      <a href="<%= bookUrl() %>" class="h-btn h-btn--primary">Check availability and book</a>
+    </div>
+    <ul class="w-facts" aria-label="SN Cleaning Services in numbers">
+      <li><strong>12</strong><span>years cleaning London and Essex homes</span></li>
+      <li><strong>5.0</strong><span>on Google reviews</span></li>
+      <li><strong>Own team</strong><span>trained, insured and DBS checked</span></li>
+      <li><strong>24 to 48 h</strong><span>usual window for urgent cleans</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="h-section h-white">
+  <div class="h-wrap w-understand">
+    <div class="h-head">
+      <p class="h-eyebrow">Straight answer</p>
+      <h2 class="h-title"><%= hub.answerHeading %></h2>
+    </div>
+    <div class="w-prose">
+      <p><%= hub.answer %></p>
+    </div>
+  </div>
+</section>
+
+<section class="h-section h-sand">
+  <div class="h-wrap">
+    <div class="h-head">
+      <p class="h-eyebrow">Pick your clean</p>
+      <h2 class="h-title">Same day cleaning, service by service</h2>
+    </div>
+    <div class="w-cards">
+      <% pages.forEach(function (p) { %>
+        <a class="w-card h-reveal" href="<%= p.url %>/">
+          <span class="w-card-tag"><%= p.serviceName %><% if (p.fromPrice) { %> · <%= p.fromPrice.toLowerCase() %><% } %></span>
+          <h3><%= p.h1 %></h3>
+          <p><%= p.intro %></p>
+          <span class="h-svc-meta"><span>Same day <%= p.short %></span><span class="h-arrow" aria-hidden="true">→</span></span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="h-section h-white">
+  <div class="h-wrap s-guide s-guide--solo">
+    <article class="s-article">
+      <p class="h-eyebrow">Same day cleaning guide</p>
+      <% hub.sections.forEach(function (g) { %>
+        <h2><%= g.h %></h2>
+        <% g.p.forEach(function (para) { %><p><%= para %></p><% }); %>
+      <% }); %>
+    </article>
+  </div>
+</section>
+
+<% if (reviews.length) { %>
+<section class="h-section h-sand">
+  <div class="h-wrap">
+    <div class="h-head h-head--split">
+      <div>
+        <p class="h-eyebrow">Google reviews</p>
+        <h2 class="h-title">What our customers say</h2>
+        <p class="h-rating h-rating--dark"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google · real reviews, word for word</p>
+      </div>
+      <% if (site.googleBusinessUrl) { %>
+        <a href="<%= site.googleBusinessUrl %>" class="h-btn h-btn--primary" target="_blank" rel="noopener">Read all reviews on Google</a>
+      <% } %>
+    </div>
+    <div class="h-reviews">
+      <% reviews.forEach(function (t) { %>
+        <figure class="h-review h-reveal">
+          <div class="h-stars" role="img" aria-label="<%= t.rating %> out of 5 stars"><%= '★'.repeat(t.rating) %></div>
+          <blockquote>“<%= t.quote %>”</blockquote>
+          <figcaption><strong><%= t.name %></strong> · <%= t.location %></figcaption>
+        </figure>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="h-section h-white" id="faqs">
+  <div class="h-wrap h-faq-wrap">
+    <div class="h-head">
+      <p class="h-eyebrow">FAQs</p>
+      <h2 class="h-title">Questions about same day cleaning</h2>
+    </div>
+    <div class="h-faq">
+      <% hub.faqs.forEach(function (faq) { %>
+        <details class="h-faq-item">
+          <summary><h3><%= faq.question %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+          <p><%= faq.answer %></p>
+        </details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="h-section h-sand h-section--tight">
+  <div class="h-wrap">
+    <div class="h-panel h-final">
+      <div>
+        <h2 class="h-title h-title--light">Need a clean today or tomorrow?</h2>
+        <p class="w-cta-text">Tell us the postcode, the clean you need and your deadline, and we will tell you which team is free.</p>
+      </div>
+      <a href="<%= bookUrl() %>" class="h-btn h-btn--light">Check availability and book</a>
+    </div>
+  </div>
+</section>

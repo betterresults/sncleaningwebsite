@@ -117,6 +117,8 @@
         <% (g.p || []).forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
         <% if (g.list) { %><ul><% g.list.forEach(function (li) { %><li><%= li %></li><% }); %></ul><% } %>
       <% }); %>
+      <% const sameDayPage = (typeof sameDayFor === 'function') ? sameDayFor(service.slug) : null; %>
+      <% if (sameDayPage) { %><p>Need it sooner? We also do <a href="<%= sameDayPage.url %>/">same day <%= sameDayPage.short %></a> when a team is free, with urgent cleans usually within 24 to 48 hours, depending on availability.</p><% } %>
       <% if (service.slug === 'domestic-cleaning' || service.slug === 'deep-house-cleaning') { %>
         <p>Our <a href="/clean-home-report/">clean home report</a> reviews published research on how a clean or messy home is linked with mood, stress, sleep and motivation.</p>
       <% } %>

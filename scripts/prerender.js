@@ -59,6 +59,8 @@ async function buildRoutes() {
     { url: '/our-work', out: 'our-work/index.html', sitemap: true, lastmod: day('/our-work') },
     { url: '/why-us', out: 'why-us/index.html', sitemap: true, lastmod: day('/why-us') },
     ...require('../data/why-us').all().map((p) => ({ url: p.url, out: `${p.url.slice(1)}/index.html`, sitemap: true, lastmod: day(p.url) })),
+    { url: '/same-day-cleaning', out: 'same-day-cleaning/index.html', sitemap: true, lastmod: day('/same-day-cleaning') },
+    ...require('../data/same-day').all().map((p) => ({ url: p.url, out: `${p.url.slice(1)}/index.html`, sitemap: true, lastmod: day(p.url) })),
     { url: '/blog', out: 'blog/index.html', sitemap: true, lastmod: day('/blog') },
     { url: '/privacy-policy', out: 'privacy-policy/index.html', sitemap: true, lastmod: day('/privacy-policy') },
     { url: '/terms-and-conditions', out: 'terms-and-conditions/index.html', sitemap: true, lastmod: day('/terms-and-conditions') },
