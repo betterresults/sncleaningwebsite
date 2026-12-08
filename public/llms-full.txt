@@ -151,7 +151,7 @@ Oven cleaning is an optional add on only. It is never a standalone service. It i
 ## Same day and urgent cleaning
 
 - Hub page: https://sncleaningservices.co.uk/same-day-cleaning/
-- Availability: same day cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability. Asking early in the day gives the best chance of a same day slot.
+- Availability: same day cleans when a team is free, and urgent cleans depending on availability. Asking early in the day gives the best chance of a same day slot.
 - Weekends: yes. Early morning or late afternoon starts are possible.
 - Price: confirmed with the customer when the team and the time are confirmed, before anything is booked. Every service keeps its published from price.
 - Standard: the same checklist clean as a booking made a week ahead, by the company's own trained, insured and DBS checked cleaners. Urgent jobs are never passed to subcontractors. The same re clean guarantee applies (7 days for empty properties, 24 hours for lived in homes).

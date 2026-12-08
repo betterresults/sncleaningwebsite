@@ -1,14 +1,15 @@
 // Same day and urgent cleaning: a hub at /same-day-cleaning/ and one page per
 // service under it (Dana's brief, bot tasks 26 and 27, built 8 Dec 2026).
 // Wording approved by Silvia on 8 Dec 2026: same day cleans when a team is
-// free, urgent cleans usually within 24 to 48 hours, no extra charge named on
+// free and urgent cleans depending on availability (no hours or days window
+// is promised, Silvia's correction of 8 Dec 2026), no extra charge named on
 // these pages (same day pricing is agreed when the team is confirmed). Only
 // the one from price per service (data/prices.js) appears here, through the
 // template. Every fact below is from public/llms-full.txt.
 const { servicePrice } = require('./prices');
 
 const HUB_URL = '/same-day-cleaning';
-const WORDING = 'Same day cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability.';
+const WORDING = 'We offer same day cleans and urgent cleans across London and Essex, depending on availability.';
 const PUBLISHED = '2026-12-08';
 
 const ASK = 'The quickest way to check is to book online, which works at any time, or to message us on WhatsApp or the website chat, open Monday to Friday 7am to 10pm and at weekends 8am to 5pm. Our phone team answers Monday to Friday 9am to 5pm, and an AI phone assistant answers the phone 24 hours a day for prices, availability and bookings.';
@@ -37,9 +38,9 @@ const PAGES = [
     navLabel: 'End of tenancy',
     recleanWindow: '7 days',
     metaTitle: 'Same Day End of Tenancy Cleaning',
-    metaDescription: 'Same day end of tenancy cleaning in London and Essex when a team is free, urgent cleans usually within 24 to 48 hours. Own team, deposit back guarantee.',
+    metaDescription: 'Same day end of tenancy cleaning in London and Essex when a team is free, and urgent cleans depending on availability. Own team, deposit back guarantee.',
     h1: 'Same day end of tenancy cleaning in London and Essex',
-    intro: 'The check out is tomorrow, the keys go back this week, and the flat is not clean. We can often help. Our own trained, insured and DBS checked team does same day end of tenancy cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability.',
+    intro: 'The check out is tomorrow, the keys go back this week, and the flat is not clean. We can often help. Our own trained, insured and DBS checked team does same day end of tenancy cleans when a team is free, and urgent cleans depending on availability.',
     answerHeading: 'Can you do an end of tenancy clean today or tomorrow?',
     answer: 'Yes, when a team is free. ' + WORDING + ' Tell us the postcode, the size of the property and the time the agent is due, and we will tell you straight away what we can do. The clean itself is the same full move out clean we do every day, with a checklist for every room.',
     sections: [
@@ -95,9 +96,9 @@ const PAGES = [
     navLabel: 'Deep cleaning',
     recleanWindow: '24 hours',
     metaTitle: 'Same Day Deep Cleaning London & Essex',
-    metaDescription: 'Same day deep cleaning in London and Essex when a team is free, urgent cleans usually within 24 to 48 hours. Kitchens, bathrooms or the whole home.',
+    metaDescription: 'Same day deep cleaning in London and Essex when a team is free, and urgent deep cleans depending on availability. Kitchens, bathrooms or the whole home.',
     h1: 'Same day deep cleaning in London and Essex',
-    intro: 'Guests arriving tonight, a viewing tomorrow, or a home that simply got away from you. Our own trained, insured and DBS checked team does same day deep cleans when a team is free, and urgent deep cleans usually within 24 to 48 hours, depending on availability.',
+    intro: 'Guests arriving tonight, a viewing tomorrow, or a home that simply got away from you. Our own trained, insured and DBS checked team does same day deep cleans when a team is free, and urgent deep cleans depending on availability.',
     answerHeading: 'Can you deep clean my home today or tomorrow?',
     answer: 'Yes, when a team is free. ' + WORDING + ' A deep clean goes top to bottom through what a regular clean does not reach: grout and tiles, limescale, skirting boards, door frames, and behind and under furniture. Tell us which rooms matter most and we plan the visit around them.',
     sections: [
@@ -117,7 +118,7 @@ const PAGES = [
       {
         h: 'How do you fit a deep clean in at short notice?',
         p: [
-          'By checking which of our own teams has space near you that day. We do not pass the job to a subcontractor to make it happen. If no team is free the same day, we usually can within 24 to 48 hours, and we tell you honestly which it is before you book.'
+          'By checking which of our own teams has space near you that day. We do not pass the job to a subcontractor to make it happen. If no team is free the same day, we offer the next urgent slot we have, and we tell you honestly which it is before you book.'
         ]
       },
       {
@@ -153,9 +154,9 @@ const PAGES = [
     navLabel: 'Carpet cleaning',
     recleanWindow: '24 hours',
     metaTitle: 'Same Day Carpet Cleaning Near You',
-    metaDescription: 'Same day carpet cleaning in London and Essex when a team is free, urgent visits usually within 24 to 48 hours. Stains pre treated, fast dry, our own team.',
+    metaDescription: 'Same day carpet cleaning in London and Essex when a team is free, and urgent visits depending on availability. Stains pre treated, fast dry, our own team.',
     h1: 'Same day carpet cleaning in London and Essex',
-    intro: 'A spill before guests arrive, or a check out inspection where the carpets let the flat down. Our own trained, insured and DBS checked carpet team does same day carpet cleaning when a team is free, and urgent visits usually within 24 to 48 hours, depending on availability.',
+    intro: 'A spill before guests arrive, or a check out inspection where the carpets let the flat down. Our own trained, insured and DBS checked carpet team does same day carpet cleaning when a team is free, and urgent visits depending on availability.',
     answerHeading: 'Can you clean my carpets today or tomorrow?',
     answer: 'Yes, when the carpet team is free. ' + WORDING + ' We check the fibre first, pre treat stains and spillages, then deep clean with a fast dry method, so most carpets can be walked on within a few hours. Tell us the rooms and the postcode and we will tell you what is possible.',
     sections: [
@@ -201,9 +202,9 @@ const PAGES = [
     navLabel: 'Domestic cleaning',
     recleanWindow: '24 hours',
     metaTitle: 'Same Day Domestic Cleaning Near You',
-    metaDescription: 'Same day domestic cleaning in London and Essex when a cleaner is free, urgent one off cleans usually within 24 to 48 hours. Own DBS checked cleaners.',
+    metaDescription: 'Same day domestic cleaning in London and Essex when a cleaner is free, and urgent one off cleans depending on availability. Own DBS checked cleaners.',
     h1: 'Same day domestic cleaning in London and Essex',
-    intro: 'Family arriving, a landlord visit, or a week that left no time for the house. Our own trained, insured and DBS checked cleaners do same day domestic cleans when a cleaner is free, and urgent one off cleans usually within 24 to 48 hours, depending on availability.',
+    intro: 'Family arriving, a landlord visit, or a week that left no time for the house. Our own trained, insured and DBS checked cleaners do same day domestic cleans when a cleaner is free, and urgent one off cleans depending on availability.',
     answerHeading: 'Can I get a cleaner today or tomorrow?',
     answer: 'Yes, when a cleaner is free. ' + WORDING + ' A domestic clean covers the kitchen, bathrooms, living areas and bedrooms to a checklist, with a minimum of 3 hours a visit and professional products provided. Tell us the postcode and the size of the home and we will tell you who is free.',
     sections: [
@@ -253,9 +254,9 @@ const PAGES = [
     navLabel: 'After builders',
     recleanWindow: '7 days',
     metaTitle: 'Same Day After Builders Cleaning',
-    metaDescription: 'Same day after builders cleaning in London and Essex when a team is free, urgent cleans usually within 24 to 48 hours. Fine dust cleared with HEPA vacuums.',
+    metaDescription: 'Same day after builders cleaning in London and Essex when a team is free, and urgent cleans depending on availability. Fine dust cleared with HEPA vacuums.',
     h1: 'Same day after builders cleaning in London and Essex',
-    intro: 'The trades finished late, the tenants move in tomorrow, and every surface is coated in fine dust. Our own trained, insured and DBS checked team does same day after builders cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability.',
+    intro: 'The trades finished late, the tenants move in tomorrow, and every surface is coated in fine dust. Our own trained, insured and DBS checked team does same day after builders cleans when a team is free, and urgent cleans depending on availability.',
     answerHeading: 'Can you clean up after the builders today or tomorrow?',
     answer: 'Yes, when a team is free and the trades have finished. ' + WORDING + ' We remove fine building dust with HEPA filtered vacuums, clean every surface and fitting, and leave the space ready to live in or hand over. Tell us the postcode, the rooms affected and your deadline.',
     sections: [
@@ -306,9 +307,9 @@ const PAGES = [
     navLabel: 'Airbnb',
     recleanWindow: '24 hours',
     metaTitle: 'Same Day Airbnb Cleaning & Turnovers',
-    metaDescription: 'Same day Airbnb cleaning in London and Essex: check out to check in turnovers when a team is free, urgent cleans usually within 24 to 48 hours. Own team.',
+    metaDescription: 'Same day Airbnb cleaning in London and Essex: check out to check in turnovers when a team is free, and urgent cleans depending on availability. Own team.',
     h1: 'Same day Airbnb cleaning and turnovers in London and Essex',
-    intro: 'A guest checks out at 11 and the next one arrives at 3, or your usual cleaner has let you down. Our own trained, insured and DBS checked team does same day Airbnb turnovers when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability.',
+    intro: 'A guest checks out at 11 and the next one arrives at 3, or your usual cleaner has let you down. Our own trained, insured and DBS checked team does same day Airbnb turnovers when a team is free, and urgent cleans depending on availability.',
     answerHeading: 'Can you turn my Airbnb round today?',
     answer: 'Yes, when a team is free. ' + WORDING + ' Same day check out to check in turnovers are part of what we do: beds made, bathroom and kitchen reset, bins emptied, and a check for anything left behind or damaged. Send the postcode, the check out and check in times and the number of beds.',
     sections: [
@@ -358,9 +359,9 @@ const PAGES = [
     navLabel: 'Mattress',
     recleanWindow: '24 hours',
     metaTitle: 'Same Day Mattress Cleaning Near You',
-    metaDescription: 'Same day mattress cleaning in London and Essex when a team is free, urgent visits usually within 24 to 48 hours. Stains, odours and dust mites treated.',
+    metaDescription: 'Same day mattress cleaning in London and Essex when a team is free, and urgent visits depending on availability. Stains, odours and dust mites treated.',
     h1: 'Same day mattress cleaning in London and Essex',
-    intro: 'A night time accident, a spill, or a mattress that an inventory clerk will look at tomorrow. Our own trained, insured and DBS checked team does same day mattress cleaning when a team is free, and urgent visits usually within 24 to 48 hours, depending on availability.',
+    intro: 'A night time accident, a spill, or a mattress that an inventory clerk will look at tomorrow. Our own trained, insured and DBS checked team does same day mattress cleaning when a team is free, and urgent visits depending on availability.',
     answerHeading: 'Can you clean a mattress today or tomorrow?',
     answer: 'Yes, when the team is free. ' + WORDING + ' We clean the mattress at your home, treating stains, odours and dust mites on both sides where the mattress can be turned, and it is safe for regular use once dry. Tell us the size and what has happened to it.',
     sections: [
@@ -405,9 +406,9 @@ const PAGES = [
     navLabel: 'Sofa and upholstery',
     recleanWindow: '24 hours',
     metaTitle: 'Same Day Sofa & Upholstery Cleaning',
-    metaDescription: 'Same day sofa and upholstery cleaning in London and Essex when a team is free, urgent visits within 24 to 48 hours. Fabric safe products, tested first.',
+    metaDescription: 'Same day sofa and upholstery cleaning in London and Essex when a team is free, and urgent visits depending on availability. Fabric safe products.',
     h1: 'Same day sofa and upholstery cleaning in London and Essex',
-    intro: 'A spill on the sofa before the weekend, or armchairs that need to look right for a viewing. Our own trained, insured and DBS checked team does same day sofa and upholstery cleaning when a team is free, and urgent visits usually within 24 to 48 hours, depending on availability.',
+    intro: 'A spill on the sofa before the weekend, or armchairs that need to look right for a viewing. Our own trained, insured and DBS checked team does same day sofa and upholstery cleaning when a team is free, and urgent visits depending on availability.',
     answerHeading: 'Can you clean my sofa today or tomorrow?',
     answer: 'Yes, when the team is free. ' + WORDING + ' We deep clean fabric sofas, armchairs and dining chairs at your home with a fabric safe product, tested on a hidden area first so colours and textures stay as they are. Tell us what the items are and what has happened.',
     sections: [
@@ -455,11 +456,11 @@ const pages = PAGES.map((p) => ({
 const HUB = {
   url: HUB_URL,
   metaTitle: 'Same Day Cleaning London & Essex',
-  metaDescription: 'Same day and urgent cleaning across London and Essex when a team is free, usually within 24 to 48 hours otherwise. Every service, our own DBS checked team.',
+  metaDescription: 'Same day and urgent cleaning across London and Essex when a team is free, depending on availability. Every service, with our own trained, DBS checked team.',
   h1: 'Same day and urgent cleaning in London and Essex',
-  intro: 'When a clean cannot wait, we do our best to get a team to you. SN Cleaning Services does same day cleans when a team is free, and urgent cleans usually within 24 to 48 hours, depending on availability, with our own trained, insured and DBS checked cleaners across London inside the M25 and all of Essex.',
+  intro: 'When a clean cannot wait, we do our best to get a team to you. SN Cleaning Services does same day cleans when a team is free, and urgent cleans depending on availability, with our own trained, insured and DBS checked cleaners across London inside the M25 and all of Essex.',
   answerHeading: 'Can you clean today or tomorrow?',
-  answer: 'Often, yes. ' + WORDING + ' Pick the clean you need below, tell us the postcode and your deadline, and we tell you straight away whether a team is free today, tomorrow or within the next two days. We never pass an urgent job to a subcontractor to make it happen.',
+  answer: 'Often, yes. ' + WORDING + ' Pick the clean you need below, tell us the postcode and your deadline, and we tell you straight away whether a team is free today, tomorrow or on the next date we have. We never pass an urgent job to a subcontractor to make it happen.',
   sections: [
     {
       h: 'How does a same day clean work?',
@@ -490,7 +491,7 @@ const HUB = {
   faqs: [
     {
       question: 'How quickly can you get here?',
-      answer: 'It depends on which of our teams is free near you. Same day when a team is free, and usually within 24 to 48 hours otherwise. Ask early in the day for the best chance of a same day slot.'
+      answer: 'It depends on which of our teams is free near you. We offer same day cleans when a team is free, and urgent cleans otherwise, depending on availability. Ask early in the day for the best chance of a same day slot.'
     },
     PRICE_FAQ,
     WEEKEND_FAQ,
