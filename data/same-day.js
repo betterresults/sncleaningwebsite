@@ -254,7 +254,7 @@ const PAGES = [
     navLabel: 'After builders',
     recleanWindow: '7 days',
     metaTitle: 'Same Day After Builders Cleaning',
-    metaDescription: 'Same day after builders cleaning in London and Essex when a team is free, and urgent cleans depending on availability. Fine dust cleared with HEPA vacuums.',
+    metaDescription: 'Same day after builders cleaning in London and Essex when a team is free, and urgent cleans depending on availability. HEPA vacuums for the fine dust.',
     h1: 'Same day after builders cleaning in London and Essex',
     intro: 'The trades finished late, the tenants move in tomorrow, and every surface is coated in fine dust. Our own trained, insured and DBS checked team does same day after builders cleans when a team is free, and urgent cleans depending on availability.',
     answerHeading: 'Can you clean up after the builders today or tomorrow?',
@@ -456,7 +456,7 @@ const pages = PAGES.map((p) => ({
 const HUB = {
   url: HUB_URL,
   metaTitle: 'Same Day Cleaning London & Essex',
-  metaDescription: 'Same day and urgent cleaning across London and Essex when a team is free, depending on availability. Every service, with our own trained, DBS checked team.',
+  metaDescription: 'Same day and urgent cleaning across London and Essex when a team is free, depending on availability. Every service, by our own trained, DBS checked team.',
   h1: 'Same day and urgent cleaning in London and Essex',
   intro: 'When a clean cannot wait, we do our best to get a team to you. SN Cleaning Services does same day cleans when a team is free, and urgent cleans depending on availability, with our own trained, insured and DBS checked cleaners across London inside the M25 and all of Essex.',
   answerHeading: 'Can you clean today or tomorrow?',
