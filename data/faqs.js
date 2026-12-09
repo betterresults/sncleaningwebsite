@@ -24,7 +24,7 @@ const faqs = [
   {
     question: 'Do I need to provide cleaning supplies or equipment?',
     answer:
-      "No, we bring professional products and equipment. Say if you'd rather we used yours."
+      "For end of tenancy, after builders and carpet cleaning, no: we bring all the products and equipment. For hourly cleans (domestic cleaning, deep cleaning and Airbnb cleaning) we bring professional products, and we ask you to have a vacuum and a mop at the property. If you don't have them, we can bring them on request."
   },
   {
     question: "What if I'm not happy with the clean?",

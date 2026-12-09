@@ -80,6 +80,14 @@
 .h-btn--primary:hover { background: var(--h-primary-dark); color: #fff; }
 .h-btn--light { background: var(--h-sage); color: var(--h-ink); }
 .h-btn--light:hover { background: #cfe3ca; color: var(--h-ink); }
+/* Secondary links (not buttons): only "Get a quote" is a button on the homepage */
+.h-textlink { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--h-primary); text-decoration: underline; text-underline-offset: 4px; }
+.h-textlink:hover { color: var(--h-primary-dark); }
+.h-textlink--light { color: var(--h-sage); margin-top: 8px; }
+.h-textlink--light:hover { color: #fff; }
+.h-hero-cta { display: none; }
+.h-guarantees .h-step h3 { margin-top: 0; }
+.h-guarantees .h-step:not(:last-child)::after { display: none; }
 .h-btn--block { width: 100%; }
 .h-quote .form-consent { color: var(--h-muted); }
 .h-quote-trust {
@@ -464,6 +472,7 @@
       var(--h-deep) 560px);
   }
   .h-hero-points { display: none; }
+  .h-hero-cta { display: flex; width: 100%; margin-top: 16px; }
   .h-rating { margin-bottom: 4px; }
   .h-hero .h-display { text-shadow: 0 2px 18px rgba(8, 25, 22, .45); }
   .h-field-row { grid-template-columns: 1fr; }

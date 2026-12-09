@@ -1424,6 +1424,8 @@ body.no-sticky { padding-bottom: 0; }
   .logo-text { font-size: .88rem; line-height: 1.1; max-width: 6.6em; }
   .hdr-ico { width: 40px; height: 40px; }
   .header-quote-btn { height: 40px; padding: 0 14px; font-size: .82rem; }
+  /* Homepage on phones: header keeps only the call button, the hero has its own Get a quote button (Silvia, 9 Dec 2026) */
+  .is-home .header-quote-btn { display: none; }
   .nav-toggle { width: 40px; margin-right: -6px; }
 }
 
