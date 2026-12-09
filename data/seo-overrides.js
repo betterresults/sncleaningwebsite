@@ -265,8 +265,7 @@ const contentExtras = {
         heading: 'What is not included',
         body: [
           'Outside windows are not included. Inside windows and internal glass are.',
-          'Carpets are vacuumed as standard. Professional carpet cleaning is separate, and it can be added from the [end of tenancy cleaning prices](/end-of-tenancy-cleaning/prices/) page.',
-          'Oven cleaning is an add on, chosen when you book.'
+          'Carpets are vacuumed as standard. Professional carpet cleaning is separate, and it can be added from the [end of tenancy cleaning prices](/end-of-tenancy-cleaning/prices/) page.'
         ]
       },
       {
@@ -348,13 +347,13 @@ const contentExtras = {
   'end-of-tenancy-cleaning/waltham-forest': {
     faqs: [{
       question: 'How should I plan an end of tenancy clean in Waltham Forest?',
-      answer: 'End of tenancy cleaning in Waltham Forest starts from £179. The fridge and freezer are cleaned when they are empty and switched off, and cleaning inside the oven is an optional add on, not a standalone oven cleaning service. Work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection, and use the [house cleaning time calculator](/house-cleaning-time-calculator/) for a guide to how long the visit may take.'
+      answer: 'End of tenancy cleaning in Waltham Forest starts from £179. The fridge and freezer are cleaned when they are empty and switched off, and the oven is included in the clean. Work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection, and use the [house cleaning time calculator](/house-cleaning-time-calculator/) for a guide to how long the visit may take.'
     }]
   },
   'end-of-tenancy-cleaning/east-ham': {
     faqs: [{
-      question: 'Can I add oven or carpet cleaning to an end of tenancy clean in East Ham?',
-      answer: 'Yes. End of tenancy cleaning in East Ham starts from £179. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service, and professional carpet cleaning can be added when the inventory asks for it. Use our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) to see what a move out clean covers.'
+      question: 'Can I add carpet cleaning to an end of tenancy clean in East Ham?',
+      answer: 'Yes. End of tenancy cleaning in East Ham starts from £179. The oven is included in our end of tenancy clean, and professional carpet cleaning can be added when the inventory asks for it. Use our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) to see what a move out clean covers.'
     }]
   },
   'end-of-tenancy-cleaning/bexley': {
@@ -379,7 +378,7 @@ const contentExtras = {
   'end-of-tenancy-cleaning/billericay': {
     faqs: [{
       question: 'Is the fridge included in an end of tenancy clean in Billericay?',
-      answer: 'End of tenancy cleaning in Billericay starts from £179. The fridge and freezer are included: please switch them off so they can be defrosted and cleaned. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service. Estimate the clean with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/), and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
+      answer: 'End of tenancy cleaning in Billericay starts from £179. The fridge and freezer are included: please switch them off so they can be defrosted and cleaned. The oven is included in our end of tenancy clean. Estimate the clean with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/), and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
     }]
   },
   'end-of-tenancy-cleaning/havering/upminster-bridge': {
@@ -391,7 +390,7 @@ const contentExtras = {
   'end-of-tenancy-cleaning/hounslow': {
     faqs: [{
       question: 'Are end of tenancy prices in Hounslow the same as in Essex?',
-      answer: 'Yes. End of tenancy cleaning in Hounslow starts from £179, and the same base prices apply across London and Essex. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service, and carpet cleaning can be added when you book. Use the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) for a guide total, and the [house cleaning time calculator](/house-cleaning-time-calculator/) for how long a visit may take.'
+      answer: 'Yes. End of tenancy cleaning in Hounslow starts from £179, and the same base prices apply across London and Essex. The oven is included in our end of tenancy clean, and carpet cleaning can be added when you book. Use the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) for a guide total, and the [house cleaning time calculator](/house-cleaning-time-calculator/) for how long a visit may take.'
     }]
   },
   'after-builders-cleaning/doddinghurst': {
@@ -410,7 +409,7 @@ const contentExtras = {
   'end-of-tenancy-cleaning/redbridge/woodford-wells': {
     faqs: [{
       question: 'What does an end of tenancy clean in Woodford Wells include?',
-      answer: 'End of tenancy cleaning in Woodford Wells starts from £179. The fridge and freezer are included, and cleaning inside the oven is an optional add on, not a standalone oven cleaning service. If the agent flags anything from the clean, you have a 7 day free re clean guarantee. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/), and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
+      answer: 'End of tenancy cleaning in Woodford Wells starts from £179. The fridge, freezer and oven are included. If the agent flags anything from the clean, you have a 7 day free re clean guarantee. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/), and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
     }]
   },
   'after-builders-cleaning/enfield': {
@@ -459,7 +458,7 @@ const contentExtras = {
   'end-of-tenancy-cleaning/basildon': {
     faqs: [{
       question: 'How does the deposit back guarantee work in Basildon?',
-      answer: 'End of tenancy cleaning in Basildon, Pitsea and Laindon starts from £179. The deposit back guarantee covers the clean you booked, and if the agent flags anything you have a 7 day re clean. There is no VAT to add. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
+      answer: 'End of tenancy cleaning in Basildon, Pitsea and Laindon starts from £179. The deposit back guarantee covers the clean you booked, and if the agent flags anything you have a 7 day re clean. There is no VAT to add. The oven is included in our end of tenancy clean. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
     }]
   },
   // Page 2/3 batch 8 (27 Nov 2026). New keys only. Prices are the from prices in data/prices.js.
@@ -478,7 +477,7 @@ const contentExtras = {
   'end-of-tenancy-cleaning/newham': {
     faqs: [{
       question: 'What does an end of tenancy clean in Newham include?',
-      answer: 'End of tenancy cleaning in Newham starts from £179 and covers Stratford, East Ham, Forest Gate and Canning Town. The clean is done to inventory standard by our own trained, insured, DBS checked cleaners, and the deposit back guarantee applies to the clean you booked. If the agent flags anything, you have a 7 day re clean. There is no VAT to add. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
+      answer: 'End of tenancy cleaning in Newham starts from £179 and covers Stratford, East Ham, Forest Gate and Canning Town. The clean is done to inventory standard by our own trained, insured, DBS checked cleaners, and the deposit back guarantee applies to the clean you booked. If the agent flags anything, you have a 7 day re clean. There is no VAT to add. The oven is included in our end of tenancy clean. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
     }]
   },
   'after-builders-cleaning/hutton': {
@@ -497,7 +496,7 @@ const contentExtras = {
   'end-of-tenancy-cleaning/havering/chase-cross': {
     faqs: [{
       question: 'What does an end of tenancy clean in Chase Cross, RM5, include?',
-      answer: 'End of tenancy cleaning in Chase Cross, Romford RM5, starts from £179. Our own trained, insured, DBS checked cleaners work to the inventory, and the deposit back guarantee covers the clean you booked. If the agent flags anything, you have a 7 day re clean. There is no VAT to add. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
+      answer: 'End of tenancy cleaning in Chase Cross, Romford RM5, starts from £179. Our own trained, insured, DBS checked cleaners work to the inventory, and the deposit back guarantee covers the clean you booked. If the agent flags anything, you have a 7 day re clean. There is no VAT to add. The oven is included in our end of tenancy clean. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
     }]
   },
   'after-builders-cleaning/hounslow': {
@@ -514,14 +513,14 @@ const contentExtras = {
   },
   'end-of-tenancy-cleaning/havering/cranham': {
     faqs: [{
-      question: 'Can I add oven or carpet cleaning to a move out clean in Cranham?',
-      answer: 'End of tenancy cleaning in Cranham, RM14, near Upminster, starts from £179. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service. If the inventory asks for the carpets, you can add carpet cleaning and estimate it with the [carpet cleaning cost calculator](/carpet-cleaning-cost-calculator/). The deposit back guarantee covers the clean you booked, and you have a 7 day re clean if the agent flags anything. There is no VAT to add. Use the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
+      question: 'Can I add carpet cleaning to a move out clean in Cranham?',
+      answer: 'End of tenancy cleaning in Cranham, RM14, near Upminster, starts from £179. The oven is included in our end of tenancy clean. If the inventory asks for the carpets, you can add carpet cleaning and estimate it with the [carpet cleaning cost calculator](/carpet-cleaning-cost-calculator/). The deposit back guarantee covers the clean you booked, and you have a 7 day re clean if the agent flags anything. There is no VAT to add. Use the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
     }]
   },
   'end-of-tenancy-cleaning/ingatestone': {
     faqs: [{
       question: 'How should I plan a move out clean in Ingatestone and Fryerning?',
-      answer: 'End of tenancy cleaning in Ingatestone and Fryerning, CM4, starts from £179. It is a thorough move out clean by our own trained, insured, DBS checked cleaners, never subcontractors, and the deposit back guarantee covers the clean you booked. If the agent flags anything, you have a 7 day re clean. There is no VAT to add. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
+      answer: 'End of tenancy cleaning in Ingatestone and Fryerning, CM4, starts from £179. It is a thorough move out clean by our own trained, insured, DBS checked cleaners, never subcontractors, and the deposit back guarantee covers the clean you booked. If the agent flags anything, you have a 7 day re clean. There is no VAT to add. The oven is included in our end of tenancy clean. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
     }]
   },
   // Page 2/3 batch 10 (27 Nov 2026). New keys only. Prices are the from prices in data/prices.js.
@@ -534,7 +533,7 @@ const contentExtras = {
   'end-of-tenancy-cleaning/chelmsford': {
     faqs: [{
       question: 'What does an end of tenancy clean in Chelmsford include?',
-      answer: 'End of tenancy cleaning in Chelmsford, CM1 to CM3, starts from £179. Our own trained, insured, DBS checked cleaners, never subcontractors, work to the inventory, and you can have a cleaning certificate for your agent. The deposit back guarantee covers the clean you booked. If the agent flags anything on an empty home, you have a 7 day re clean. There is no VAT to add. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
+      answer: 'End of tenancy cleaning in Chelmsford, CM1 to CM3, starts from £179. Our own trained, insured, DBS checked cleaners, never subcontractors, work to the inventory, and you can have a cleaning certificate for your agent. The deposit back guarantee covers the clean you booked. If the agent flags anything on an empty home, you have a 7 day re clean. There is no VAT to add. The oven is included in our end of tenancy clean. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
     }]
   },
   'airbnb-cleaning/barking-and-dagenham': {
@@ -546,7 +545,7 @@ const contentExtras = {
   'end-of-tenancy-cleaning/redbridge/seven-kings': {
     faqs: [{
       question: 'Do you clean Corbett terraces and flats in Seven Kings?',
-      answer: 'Yes. End of tenancy cleaning in Seven Kings, Redbridge IG3, near Ilford, starts from £179 and covers Corbett terraces and flats. The clean is done to inventory standard by our own trained, insured, DBS checked cleaners, never subcontractors. The deposit back guarantee covers the clean you booked, and you have a 7 day re clean if the agent flags anything on an empty home. There is no VAT to add. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
+      answer: 'Yes. End of tenancy cleaning in Seven Kings, Redbridge IG3, near Ilford, starts from £179 and covers Corbett terraces and flats. The clean is done to inventory standard by our own trained, insured, DBS checked cleaners, never subcontractors. The deposit back guarantee covers the clean you booked, and you have a 7 day re clean if the agent flags anything on an empty home. There is no VAT to add. The oven is included in our end of tenancy clean. Estimate the price with the [end of tenancy cost calculator](/end-of-tenancy-cleaning-cost-calculator/) and work through our [end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
     }]
   },
   'carpet-cleaning-services/rayleigh': {

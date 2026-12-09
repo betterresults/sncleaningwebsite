@@ -1,11 +1,13 @@
 // Wording swaps for the main end of tenancy page (/end-of-tenancy-cleaning/) only.
 // Bot task 39, approved by the manager on 9 Dec 2026: on this page the oven is
 // part of the whole home clean (the price comes from bedrooms, bathrooms and
-// oven type) and there is no same day or Sunday surcharge. The shared sources
-// (data/urgency-copy.js, data/answer-capsules.js, data/service-seo.js,
-// data/faq-end-of-tenancy.js and the included_tasks row) are left as they are,
-// because the area pages, /end-of-tenancy-cleaning/faq/ and the blog still use
-// them. Free re clean wording is not touched.
+// oven type) and there is no same day or Sunday surcharge. Bot task 40 (9 Dec
+// 2026, approved by the manager) widened this to every end of tenancy page, so
+// the shared sources (data/urgency-copy.js, data/answer-capsules.js,
+// data/service-seo.js, data/faq-end-of-tenancy.js, data/area-map-copy.js and the
+// included_tasks row) now carry the same wording and most swaps below are no
+// ops. They are kept as a safety net for the main page. Free re clean wording is
+// not touched.
 
 const SLUG = 'end-of-tenancy-cleaning';
 

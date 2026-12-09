@@ -60,7 +60,7 @@
       <p class="h-eyebrow h-eyebrow--light"><%= parentLink ? place + ', ' + parentLink.name : 'Local service' %></p>
       <h1 class="h-display"><%= (typeof h1Override !== 'undefined' && h1Override) ? h1Override : name + ' in ' + place %></h1>
       <p class="h-lead"><%= lead %></p>
-      <p class="s-hero-urgency"><%= urgencyCopy.LINE %><% if (service.slug === 'end-of-tenancy-cleaning') { %> <%= urgencyCopy.EOT_PRICE %><% } %></p>
+      <p class="s-hero-urgency"><%= urgencyCopy.LINE %><% if (service.slug === 'end-of-tenancy-cleaning' && urgencyCopy.EOT_PRICE) { %> <%= urgencyCopy.EOT_PRICE %><% } %></p>
       <div class="s-hero-meta">
         <% if (price) { %><span class="s-price"><%= price %></span><% } %>
         <% if (site.googleBusinessUrl) { %>

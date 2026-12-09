@@ -28,7 +28,7 @@ const services = [
     name: 'End of tenancy cleaning',
     price: FROM_PRICES['end-of-tenancy-cleaning'],
     href: '/end-of-tenancy-cleaning/',
-    summary: 'A move out clean for tenants, landlords and agents, priced by the size of the home and whether it is furnished. The full list, extras and calculator are on the prices page. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service. Empty homes have a 7 day re clean. No VAT is added.',
+    summary: 'A move out clean for tenants, landlords and agents, priced by the size of the home and whether it is furnished. The full list, extras and calculator are on the prices page. The oven is included in our end of tenancy clean. Empty homes have a 7 day re clean. No VAT is added.',
     included: tiles('end-of-tenancy-cleaning'),
     links: [
       { href: '/end-of-tenancy-cleaning/', text: 'End of tenancy cleaning' },

@@ -48,7 +48,7 @@ const PAGES = [
         h: 'What is included in a same day end of tenancy clean?',
         p: [
           'The same move out clean we do with a week of notice. Every room is cleaned top to bottom: inside all kitchen cupboards and drawers, the fridge and freezer, hob, extractor and microwave, bathrooms descaled, internal glass, skirting boards, doors, switches and radiators, carpets vacuumed and hard floors washed. We work to the checklist letting agents and inventory clerks inspect against, and you get a receipt for the agent.',
-          'Oven cleaning is an optional extra, priced by the size of the oven and chosen when you book. Professional carpet cleaning can be added too. Outside windows and washing whole walls are not part of an end of tenancy clean, although we remove marks where we can.'
+          'The oven is included in our end of tenancy clean. Professional carpet cleaning can be added too. Outside windows and washing whole walls are not part of an end of tenancy clean, although we remove marks where we can.'
         ]
       },
       {
@@ -77,8 +77,8 @@ const PAGES = [
         answer: 'Not always. If a team is free near you and the property is a size they can finish in time, we can do it. Message us on WhatsApp with the postcode, the number of bedrooms and bathrooms and the inspection time, and we will give you a straight answer within our support hours.'
       },
       {
-        question: 'Can you add carpet or oven cleaning to a same day end of tenancy clean?',
-        answer: 'Usually yes. Inside oven cleaning is an optional extra priced by the oven size, and professional carpet cleaning can be booked for the same visit when the carpet team is free. Both are chosen when you book, so the price is clear before we start.'
+        question: 'Can you add carpet cleaning to a same day end of tenancy clean?',
+        answer: 'The oven is included in our end of tenancy clean. Professional carpet cleaning can be booked for the same visit when the carpet team is free, and it is chosen when you book, so the price is clear before we start.'
       },
       WEEKEND_FAQ,
       AREA_FAQ,

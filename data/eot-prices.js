@@ -204,30 +204,25 @@ const examples = [
     title: 'Furnished 3 bedroom house, two bathrooms, double oven, 4 medium blinds',
     lines: [['3 bedroom house, furnished', 365], ['Second bathroom, furnished', 42], ['Double oven', 79], ['4 medium blinds', 48]],
     note: 'Each extra is only added because the home has it.'
-  },
-  {
-    title: 'Unfurnished 2 bedroom flat, booked for a Sunday',
-    lines: [['2 bedroom flat, unfurnished', 229], ['Sunday clean', 50]],
-    note: 'Same day cleans are the same £50.'
   }
 ];
 
 // Real jobs, already published on /our-work (postcode district only).
 const realJobs = [
-  { area: 'Enfield, EN3', date: '31 October 2026', text: 'Two bedrooms, two bathrooms, unfurnished, with an oven clean added. Just over 6 hours.' },
+  { area: 'Enfield, EN3', date: '31 October 2026', text: 'Two bedrooms, two bathrooms, unfurnished, with the oven cleaned. Just over 6 hours.' },
   { area: 'Shoeburyness, SS3', date: '6 October 2026', text: 'An empty property, just under 6 hours, with key collection arranged through us.' },
   { area: 'Woodford Green, IG8', date: '3 November 2026', text: 'A full day: 11.5 hours, with balcony cleaning and waste removal added.' }
 ];
 
 const faqs = [
-  { q: 'Is the oven included in an end of tenancy clean?', a: "No. Oven cleaning is an optional add on, not part of the from price. You choose your oven type, or no oven, when you book, because a single oven takes far less time than a double oven, a range or an AGA, and some homes don't need it at all. That way nobody pays for an oven they don't have: single £49, double £79, range £98, AGA £129." },
+  { q: 'Is the oven included in an end of tenancy clean?', a: "Yes. Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type, so you only pay for what you actually have." },
   { q: 'What is included in the price?', a: 'Everything inside the home, top to bottom: inside every kitchen cupboard and drawer, fridge and freezer, hob, extractor and microwave, bathrooms descaled, internal windows and glass, skirting boards, doors, switches and radiators, carpets vacuumed and hard floors washed. What you select when you book only tells us what your home has, so we can plan the time.' },
   { q: 'Are windows included?', a: 'Inside windows and all internal glass, yes. Outside windows are not included.' },
   { q: 'Why does a furnished property cost more?', a: 'Every wardrobe, chest of drawers, bed and sofa has to be cleaned inside, on top and underneath, and furniture has to be moved to clean behind it. That takes more time, so it costs more.' },
   { q: 'Why do you price everything separately?', a: "Because homes are different. If one tenant has blinds on every window, a double oven and two bathrooms, and another has none of that, it isn't fair for them to pay the same. You pay for the size of your home and for what we actually need to clean." },
   { q: 'Are the prices the same in London and Essex?', a: 'Yes, the prices are the same. In London the Congestion Charge (if the home is in the zone) and any parking fees are added on top. In Essex we can usually find free parking.' },
   { q: 'Do your prices include VAT?', a: 'SN Cleaning Services is not VAT registered, so there is no VAT to add. The price you see is the price you pay.' },
-  { q: 'Do you charge more for same day or Sunday cleans?', a: 'Yes, £50 extra for a same day clean or a Sunday clean. Saturdays and weekdays are the normal price.' },
+  { q: 'Do you do same day cleans?', a: 'Yes. Same day cleans or urgent cleans when a team is free. Get in touch or book online and we will tell you what we can do for your dates.' },
   { q: 'When do I pay?', a: 'You add your card when you book. 48 hours before the clean the amount is authorised on your card, and it is only charged once the job is completed.' },
   { q: 'Can you collect and return the keys?', a: 'Yes. Within one mile of the property it is free, up to three miles £15 and up to five miles £25. Further than that, get in touch first.' },
   { q: 'What if the agent says something is not clean enough?', a: 'Tell us through your account or on WhatsApp within 7 days, ideally with photos, and we come back and clean it again at no extra cost. Our deposit back guarantee covers everything related to the clean you booked.' },

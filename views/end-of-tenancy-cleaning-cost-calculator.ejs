@@ -75,7 +75,7 @@
 
       <fieldset class="ecc-set">
         <legend><span class="ecc-legend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h8M9 20V9.5h6V20"/><path d="M9 9.5V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1.5"/><path d="M15 8h2"/></svg> Oven type</span></legend>
-        <p class="ecc-hint">An add on to this end of tenancy clean, not a standalone oven clean. Choose none if you do not need it.</p>
+        <p class="ecc-hint">The oven is part of our end of tenancy clean, and your price depends on your oven type. It is not a standalone oven clean. Choose none if you do not need it.</p>
         <div class="ecc-ovens">
           <% catalogue.ovens.forEach(function (oven) { %>
             <label class="ecc-choice"><input type="radio" name="oven" value="<%= oven.key %>"<%= on('oven', oven.key) %> required> <span><%= oven.short %> <span class="ecc-choice-price"><%= oven.priceLabel %></span></span></label>
@@ -193,7 +193,7 @@
     </article>
     <article>
       <h3>Extras you actually have</h3>
-      <p>Each extra bathroom uses the rate for that furnishing. The oven is chosen by type and added to this clean. It is not booked as its own service. Carpet cleaning is optional. Carpets are vacuumed either way.</p>
+      <p>Each extra bathroom uses the rate for that furnishing. The oven is part of this clean, and your price depends on your oven type. It is not booked as its own service. Carpet cleaning is optional. Carpets are vacuumed either way.</p>
     </article>
     <article>
       <h3>Team and time</h3>

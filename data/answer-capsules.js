@@ -79,7 +79,6 @@ function catalogueItem(key) {
 function endOfTenancyCapsule() {
   const studio = eotPrices.flats.find((row) => row.key === 'studio').prices[0];
   const flat = eotPrices.flats.find((row) => row.key === 'flat-2').prices[2];
-  const oven = eotPrices.ovens.find((row) => row.key === 'single').price;
   const studioRow = times(1, studio);
   studioRow.label = 'Unfurnished studio flat';
   studioRow.amount = gbp(studio);
@@ -87,7 +86,7 @@ function endOfTenancyCapsule() {
   return {
     eyebrow: '2026 prices',
     title: '2026 answer capsule and worked examples',
-    answer: 'End of tenancy cleaning in London and Essex starts from ' + gbp(studio) + ' for an unfurnished studio. The price depends on bedrooms and whether the home is furnished. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service. A single oven add on is ' + gbp(oven) + '. Empty homes have a 7 day re clean, and no VAT is added.',
+    answer: 'End of tenancy cleaning in London and Essex starts from ' + gbp(studio) + ' for an unfurnished studio. The price depends on bedrooms, bathrooms, oven type and whether the home is furnished. Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Empty homes have a 7 day re clean, and no VAT is added.',
     support: [
       'The figures below are published list prices. The booking form shows the exact total before you confirm, including any extras the home actually has.'
     ],
@@ -108,7 +107,7 @@ function endOfTenancyCapsule() {
     facts: [
       'Own DBS checked team',
       '7 day re clean on empty homes',
-      'Oven cleaning is an add on only',
+      'Oven included',
       'No VAT added'
     ],
     links: [

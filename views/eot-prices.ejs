@@ -11,7 +11,7 @@
 <header class="ep-hero"><div class="ep-wrap">
   <p class="ep-small">Prices last updated <time datetime="<%= p.PRICES_LAST_UPDATED %>"><%= p.pricesUpdatedLabel %></time></p>
   <h1>End of tenancy cleaning prices in London and Essex</h1>
-  <p class="ep-answer">Your price depends on your home: flat or house, the number of bedrooms and bathrooms, and how much furniture is left. Extras like the oven or blinds are added only if your home has them.</p>
+  <p class="ep-answer">Your price depends on your home: flat or house, the number of bedrooms and bathrooms, how much furniture is left, and your oven type. Blinds are added only if your home has them.</p>
   <p class="ep-answer-sub"><%= p.priceAnswer %></p>
   <p class="ep-answer-sub">For a guide that also adds carpet cleaning, the oven and a realistic team and time, use the <a href="/end-of-tenancy-cleaning-cost-calculator/">end of tenancy cleaning cost calculator</a>.</p>
   <form class="ep-calc" id="calculator" data-prices="<%= JSON.stringify({ flats: p.flats.map(f => [f.key, f.prices]), houses: p.houses.map(h => [h.key, h.prices]), bath: p.extraRooms[0].prices, ovens: p.ovens.map(o => [o.key, o.price]), extra: p.sameDaySunday }) %>">
@@ -49,7 +49,7 @@
   <div class="ep-three">
     <div class="ep-card"><span class="ep-num">1</span><h3>The size of your home</h3><p>Flat or house, and how many bedrooms. A house costs a little more than a flat with the same bedrooms, because of the stairs and landings and because houses are usually bigger. One bathroom is always included.</p></div>
     <div class="ep-card"><span class="ep-num">2</span><h3>How furnished it is</h3><p>Empty, part furnished or furnished. Furniture is cleaned inside, on top and underneath, and moved so we can clean behind it. That takes more time, so a furnished home always gets at least two cleaners.</p></div>
-    <div class="ep-card"><span class="ep-num">3</span><h3>What your home has</h3><p>A second bathroom, the oven, blinds, a balcony. These are optional extras, priced on their own. You tick what your home has so we know how long to plan for, and you never pay for things you don't have.</p></div>
+    <div class="ep-card"><span class="ep-num">3</span><h3>What your home has</h3><p>A second bathroom, the oven, blinds, a balcony. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type. You tick what your home has so we know how long to plan for, and you only pay for what you actually have.</p></div>
   </div>
 </div></section>
 
@@ -101,8 +101,8 @@
 </div></section>
 
 <section class="ep-band ep-white" id="extras"><div class="ep-wrap">
-  <h2>Extra rooms, the oven and other extras</h2>
-  <p class="ep-intro">These are optional extras, priced separately so you only pay for what your home has.</p>
+  <h2>Extra rooms and other extras</h2>
+  <p class="ep-intro">These are priced on their own, so you only pay for what your home has.</p>
   <div class="ep-tables">
     <div class="ep-table-card" tabindex="0" role="region" aria-label="Extra rooms">
       <table>
@@ -116,7 +116,7 @@
         <caption>Oven cleaning</caption>
         <tbody><% p.ovens.filter(function (o) { return o.price; }).forEach(function (o) { %><tr><th scope="row"><%= o.label %></th><td><%= money(o.price) %></td></tr><% }); %></tbody>
       </table>
-      <p class="ep-small">Oven cleaning is an optional add on, not part of the from price. The type matters because a single oven takes far less time than a range or an AGA.</p>
+      <p class="ep-small">The oven is part of our end of tenancy clean. The type matters because a single oven takes far less time than a range or an AGA.</p>
     </div>
   </div>
   <div class="ep-extras">
@@ -130,7 +130,6 @@
     </div>
     <% }); %>
   </div>
-  <p class="ep-small ep-center">Same day or Sunday clean: <%= money(p.sameDaySunday) %> extra.</p>
 </div></section>
 
 <section class="ep-band ep-sand"><div class="ep-wrap ep-two">

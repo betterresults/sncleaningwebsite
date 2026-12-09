@@ -61,12 +61,12 @@ Carpet, upholstery and mattress cleaning use the same machine, so a visit has a 
 - Who it is for: tenants, landlords and letting agents, at move out, move in, or between tenants
 - Included: every room top to bottom, inside all kitchen cupboards and drawers, fridge and freezer, hob, extractor and microwave, bathrooms descaled, internal glass, skirting boards, doors, switches and radiators, carpets vacuumed and hard floors washed. A checklist for every room.
 - Not included: outside windows, and washing whole walls (marks are removed where possible).
-- Oven cleaning: an optional add on only, priced by the size of the oven. It is not included in the from price, and it is not a standalone service.
+- Oven: included in the end of tenancy clean. The price comes from bedrooms, bathrooms and oven type. It is not a standalone oven cleaning service.
 - Professional carpet cleaning can be added. It is not included in the from price. Carpets are always vacuumed.
 - Re clean guarantee: 7 days, because the home is empty and the agent or landlord needs time to inspect.
 - Show up guarantee: the clean happens on the booked day. If something outside the company's control happens, it is done within 12 hours or it is free.
 - Deposit back guarantee: covers everything related to the cleaning that was booked. If the letting agent or landlord says an area is not clean enough, the team comes back and cleans it free. It cannot cover services that were not booked, such as professional carpet cleaning.
-- Published examples from the price list: a furnished 2 bedroom flat £275, an unfurnished 2 bedroom flat £229, a furnished 3 bedroom house £365. Same prices in London and Essex. Same day or Sunday is £50 extra.
+- Published examples from the price list: a furnished 2 bedroom flat £275, an unfurnished 2 bedroom flat £229, a furnished 3 bedroom house £365. Same prices in London and Essex.
 - Keys: collected and returned free within one mile of the property, £15 up to three miles, £25 up to five miles.
 - The customer does not need to be there. The home should be empty of belongings. Electricity on, boiler working for hot water, fridge and freezer switched off.
 - Usually 3 to 6 hours for the team, depending on size.
@@ -141,7 +141,7 @@ Carpet, upholstery and mattress cleaning use the same machine, so a visit has a 
 
 ## Oven cleaning
 
-Oven cleaning is an optional add on only. It is never a standalone service. It is not included in the end of tenancy from price. On a deep clean or an end of tenancy clean the customer chooses the oven type when booking, including no oven cleaning. The booking form shows that price before they confirm. A regular domestic visit includes the oven exterior, not the inside, unless the inside is added.
+Oven cleaning is never a standalone service. On an end of tenancy clean the oven is included, and the price comes from bedrooms, bathrooms and oven type. On a deep clean, inside oven cleaning is an optional add on, and the customer chooses the oven type when booking. A regular domestic visit includes the oven exterior, not the inside, unless the inside is added.
 
 ## Re clean guarantee
 
@@ -249,7 +249,6 @@ Yes, give us as much notice as you can and we will move it, free of charge.
 - Cleaning in Kent
 - Outside windows on end of tenancy cleans
 - Washing whole walls
-- An oven clean included in the end of tenancy price
 - A standalone oven cleaning service
 - Pay after the job
 

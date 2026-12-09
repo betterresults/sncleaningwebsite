@@ -2,17 +2,19 @@
 // day cleans or urgent cleans when a team is free", no hours). The
 // strings are used on the announcement bar, service and area heroes, the quote
 // card, the two FAQs and the same day pages (data/same-day.js).
-// End of tenancy is the only service with the £50 same day or Sunday extra.
+// No service has a same day or Sunday surcharge. The end of tenancy £50 line was
+// removed sitewide on 9 Dec 2026 (bot task 40, approved by the manager);
+// EOT_PRICE stays exported as an empty string so the templates keep working.
 const SAME_DAY_LINE = 'Same day cleans or urgent cleans when a team is free.';
 const LINE = 'We clean at weekends, can start early morning or late afternoon, and do same day cleans or urgent cleans when a team is free.';
-const EOT_PRICE = 'Same day or Sunday is £50 extra. Saturdays and weekdays are the normal price.';
+const EOT_PRICE = '';
 const CLOSE = 'Get in touch or book online and we will tell you what we can do for your dates.';
 
 const WEEKEND_Q = 'Can you clean this weekend?';
 const WEEKEND_A = 'Yes. We have weekend availability, and we can start early morning or late afternoon. ' + CLOSE;
 const SAME_Q = 'Do you do same day cleans?';
 const SAME_A = 'Yes. ' + SAME_DAY_LINE + ' ' + CLOSE;
-const SAME_EOT_A = 'Yes. ' + SAME_DAY_LINE + ' ' + EOT_PRICE + ' ' + CLOSE;
+const SAME_EOT_A = SAME_A;
 const AIRBNB_EXTRA = ' Same day check out to check in turnovers are also available.';
 
 function faqsFor(slug) {

@@ -157,7 +157,7 @@ const rooms = [
     tips: [
       'Wipe the oven door seal, and take a dated photo inside the oven once it is clean.',
       'Freezer shelves, drawers and seals, and the washing machine door seal and detergent drawer, are worth a look if the inventory mentions them.',
-      'Oven cleaning on this list is part of handing the property back. It is not a standalone oven cleaning service. If you book us, the oven is an optional extra.'
+      'Oven cleaning on this list is part of handing the property back. It is not a standalone oven cleaning service. If you book us, the oven is included.'
     ]
   }
 ];
@@ -197,7 +197,7 @@ const faqs = [
   },
   {
     q: 'Is oven cleaning included?',
-    a: "No, it's an optional extra. Professional internal kitchen appliance cleaning, including the oven, can be added when you book, and it's priced by the size of the oven. You see the price before you confirm."
+    a: "Yes. The oven is included in our end of tenancy clean. Your price depends on the number of bedrooms and bathrooms and your oven type."
   },
   {
     q: 'Do you clean windows, inside and outside?',

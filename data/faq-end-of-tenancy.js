@@ -38,8 +38,8 @@ module.exports = {
         {
           q: 'Is oven cleaning included?',
           top: true,
-          links: [{ text: 'Oven prices', url: '/end-of-tenancy-cleaning/prices/#extras' }],
-          a: "No. Oven cleaning is an optional add on, not part of the from price. You choose your oven type, or no oven, when you book, because a single oven takes far less time than a double oven, a range or an AGA, and some homes don't need it at all. The price shows in your total before you confirm."
+          links: [{ text: 'Prices by oven type', url: '/end-of-tenancy-cleaning/prices/#extras' }],
+          a: "Yes. Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type, so you only pay for what you actually have."
         },
         {
           q: 'Is carpet cleaning included?',
@@ -100,7 +100,7 @@ module.exports = {
           q: 'How much does an end of tenancy clean cost?',
           top: true,
           links: [{ text: 'Full end of tenancy price list and calculator', url: '/end-of-tenancy-cleaning/prices/' }],
-          a: 'From £179. The exact price depends on the size of the property, mainly the number of bedrooms and bathrooms, and what you need. You see it before you book through Get a quote. Extras such as oven cleaning and carpet cleaning are added only if you choose them.'
+          a: 'From £179. The exact price depends on the size of the property, mainly the number of bedrooms and bathrooms, and your oven type. You see it before you book through Get a quote. Carpet and upholstery steam cleaning can be added if you choose it when you book.'
         },
         {
           q: 'Is it charged by the hour?',
