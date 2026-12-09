@@ -249,6 +249,12 @@ const contentExtras = {
   'end-of-tenancy-cleaning/london': {
     sections: [
       {
+        heading: 'What happened on our recent end of tenancy cleans in London?',
+        body: [
+          'Our team writes up real jobs as short reports, with how long the clean took and what was added. Read about the full day [end of tenancy clean in Woodford Green](/case-studies/end-of-tenancy-clean-woodford-green-ig8/), IG8, and the unfurnished two bedroom [end of tenancy clean in Enfield](/case-studies/end-of-tenancy-clean-enfield-en3/), EN3.'
+        ]
+      },
+      {
         heading: 'Price by size',
         body: [
           'End of tenancy cleaning in London starts from £179. The same prices apply across London and Essex, and there is no VAT to add. In London the Congestion Charge, if the home is in the zone, and any parking fees are added on top. The exact price still comes from the quote form.',
@@ -550,6 +556,41 @@ const contentExtras = {
     }]
   },
 };
+
+// Bot task 37 (Dana, 9 Dec 2026, 8 Dec packet and internal linking plan): approved metas and one linked body sentence per page.
+// Merged into the keys above, so existing titles, H1s and lead overrides stay. Delete a key here to roll that change back.
+const botTask37 = {
+  'after-builders-cleaning/islington': { metaDescription: 'Builders gone, dust everywhere in Islington? We clear dust and paint from N1 to N19 homes, 12 years in business, weekend or same day starts. Get a quote.', introAppend: 'Building work elsewhere in the capital is covered on our page for [after builders cleaning in London](/after-builders-cleaning/london/).' },
+  'after-builders-cleaning/richmond': { metaDescription: 'Builders left in Richmond, Twickenham, Kew or Barnes? We clear fine dust and paint, 12 years in business, weekend or same day starts. Get a quote.' },
+  'after-builders-cleaning/hammersmith-and-fulham': { metaDescription: 'Builders left dust in a Fulham or Hammersmith home? We clear fine dust, paint and plaster, 12 years in business, weekend or same day starts. Get a quote.' },
+  'end-of-tenancy-cleaning/manor-park': { metaDescription: 'Moving out in Manor Park, E12? End of tenancy cleaning for 12 years, with weekend or same day starts and a free 7 day re clean. Get a quote.' },
+  'end-of-tenancy-cleaning/little-ilford': { metaDescription: 'Moving out in Little Ilford, E12? End of tenancy cleaning for 12 years, with weekend or same day starts and a free 7 day re clean. Get a quote.' },
+  'after-builders-cleaning/kensington-and-chelsea': { metaDescription: 'After builders cleaning in Kensington and Chelsea. We clear dust, paint and plaster, 12 years in business, weekend or same day starts. Get a quote.' },
+  'end-of-tenancy-cleaning/london': { metaDescription: 'Moving out in London? End of tenancy cleaning for 12 years, with weekend or same day starts and a free 7 day re clean. Get a quote.' },
+  'end-of-tenancy-cleaning/waltham-forest': { metaDescription: 'End of tenancy cleaning in Walthamstow, Leyton, Leytonstone, Chingford. 12 years in business, weekend or same day starts, free 7 day re clean. Get a quote.' },
+  'after-builders-cleaning/london': { metaDescription: 'Builders left a London home full of dust? We clear fine dust, paint and plaster, with 12 years in business and weekend or same day starts. Get a quote.', introAppend: 'For a real example, read about our [after builders clean for a construction company](/case-studies/after-builders-cleaning-for-a-construction-company/) that booked our cleaners by the day for two homes in Essex.' },
+  'deep-house-cleaning/london': { metaDescription: 'Grease, limescale and built up dirt in a London flat or house? One off deep cleaning, 12 years in business, and a free 24 hour re clean. Get a quote.' },
+  'deep-house-cleaning/basildon': { metaDescription: 'One off deep cleaning in Basildon, Pitsea, Laindon or Vange. We reset grease and built up dirt, with 12 years in business and weekend starts. Get a quote.' },
+  'domestic-cleaning/upminster': { metaDescription: 'Weekly or fortnightly domestic cleaners in Upminster, RM14. 12 years in business, with early morning, late afternoon or weekend starts. Book online.' },
+  'mattress-cleaning/chelmsford': { metaDescription: 'Mattress cleaning in Chelmsford, Springfield and Great Baddow. Stains and odours treated at home, 12 years in business, weekends available. Book online.' },
+  'airbnb-cleaning/croydon': { metaDescription: 'Airbnb cleaning in Croydon between guests. 12 years in business, weekend or same day starts, and a free 24 hour re clean. Book online.' },
+  'end-of-tenancy-cleaning/billericay': { metaDescription: "End of tenancy cleaning in Billericay, Queen's Park and South Green. 12 years in business, weekend or same day starts, free 7 day re clean. Get a quote." },
+  // Parent pages to their town pages (B10).
+  'end-of-tenancy-cleaning/havering': { introAppend: 'Moving out of a flat near Romford station or a house in Collier Row or Harold Hill? Our page on [end of tenancy cleaning in Romford](/end-of-tenancy-cleaning/romford/) covers RM1 to RM7 in more detail.' },
+  'end-of-tenancy-cleaning/redbridge': { introAppend: 'For the homes around the Central line station between Gants Hill and Barkingside, see our page on [end of tenancy cleaning in Newbury Park](/end-of-tenancy-cleaning/redbridge/newbury-park/).' },
+  'end-of-tenancy-cleaning/barking-and-dagenham': { introAppend: 'At the northern tip of the borough, above Chadwell Heath, our page on [end of tenancy cleaning in Marks Gate](/end-of-tenancy-cleaning/barking-and-dagenham/marks-gate/) covers the post war estate around Rose Lane.' },
+  'airbnb-cleaning/london': { introAppend: 'Hosts near Heathrow can read our page on [Airbnb cleaning in Hillingdon](/airbnb-cleaning/hillingdon/), which covers Hayes, West Drayton, Uxbridge and Ruislip.' },
+  // Area pages up to their hub (B20).
+  'airbnb-cleaning/kingston': { introAppend: 'If you also host in other boroughs, our page on [Airbnb cleaning in London](/airbnb-cleaning/london/) shows everywhere else we clean.' },
+  'airbnb-cleaning/westminster': { introAppend: 'Hosts with homes outside Westminster can see the other boroughs we cover on our page for [Airbnb cleaning in London](/airbnb-cleaning/london/).' },
+  'airbnb-cleaning/ealing': { introAppend: 'Our page on [Airbnb cleaning in London](/airbnb-cleaning/london/) covers the rest of the capital, for hosts with more than one listing.' },
+  'domestic-cleaning/west-horndon': { introAppend: 'Our page on [domestic cleaning in Essex](/domestic-cleaning/essex/) lists the other towns and villages our cleaners visit.' },
+  // Service pages to the case studies (B20).
+  'end-of-tenancy-cleaning/enfield': { introAppend: 'To see how a real clean here went, read [this Enfield end of tenancy report](/case-studies/end-of-tenancy-clean-enfield-en3/) from an unfurnished two bedroom home in EN3.' },
+  'end-of-tenancy-cleaning/redbridge/woodford-green': { introAppend: 'For a real example, read [this Woodford Green end of tenancy report](/case-studies/end-of-tenancy-clean-woodford-green-ig8/), a full day clean in IG8 with balcony cleaning and waste removal added.' },
+  'end-of-tenancy-cleaning/essex': { introAppend: 'For a real example, read [this Shoeburyness end of tenancy report](/case-studies/end-of-tenancy-clean-shoeburyness-ss3/) from an empty property in SS3.' },
+};
+for (const [key, v] of Object.entries(botTask37)) pages[key] = Object.assign(pages[key] || {}, v);
 
 const shortMetas = require('./short-metas');
 for (const [key, metaDescription] of Object.entries(shortMetas)) {

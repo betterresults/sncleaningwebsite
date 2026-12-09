@@ -373,7 +373,7 @@ app.get('/', async (req, res) => {
   res.render('index', {
     title: 'Cleaning Services London & Essex',
     metaDescription:
-      'Insured domestic, end of tenancy and Airbnb cleaning across London and Essex. Own staff, a reclean guarantee, and a quote the same weekday you enquire.',
+      'Domestic, end of tenancy and Airbnb cleaning in London and Essex. 12 years in business, weekends and early or late starts, and a same weekday quote.',
     // Homepage service cards, in this order.
     services: ['domestic-cleaning', 'end-of-tenancy-cleaning', 'deep-house-cleaning', 'carpet-cleaning-services', 'after-builders-cleaning', 'airbnb-cleaning']
       .map((slug) => services.find((s) => s.slug === slug))
@@ -1722,6 +1722,11 @@ function applyPageOverrides(page, ov) {
   if (ov.quickAnswer) next = { ...next, quick_answer: ov.quickAnswer };
   else if (ov.leadFirst || (ov.leadSwap && ov.leadSwap.length)) next = { ...next, quick_answer: applyLeadOverride(next.quick_answer, ov) };
   if (ov.linkPhrases) next = applyLinkPhrasesToPage(next, ov.linkPhrases);
+  // introAppend: one sentence (may hold a markdown internal link) added to the end of the first body paragraph (local_intro).
+  if (ov.introAppend) {
+    const base = next.local_intro || '';
+    if (!base.includes(ov.introAppend)) next = { ...next, local_intro: base ? `${base} ${ov.introAppend}` : ov.introAppend };
+  }
   return next;
 }
 

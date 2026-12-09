@@ -119,6 +119,9 @@
       <% }); %>
       <% const sameDayPage = (typeof sameDayFor === 'function') ? sameDayFor(service.slug) : null; %>
       <% if (sameDayPage) { %><p>Need it sooner? We also do <a href="<%= sameDayPage.url %>/">same day <%= sameDayPage.short %></a> when a team is free, and urgent cleans depending on availability.</p><% } %>
+      <% if (service.slug === 'carpet-cleaning-services') { %><p>In east London, our page on <a href="/carpet-cleaning-services/barking-and-dagenham/">carpet cleaning in Barking and Dagenham</a> covers Becontree terraces and the newer flats at Barking Riverside.</p><% } %>
+      <% if (service.slug === 'after-builders-cleaning') { %><p>In east London, our page on <a href="/after-builders-cleaning/barking-and-dagenham/">after builders cleaning in Barking and Dagenham</a> covers loft conversions in Becontree and new build flats at Barking Riverside.</p><% } %>
+      <% if (service.slug === 'domestic-cleaning') { %><p>In east London, our page on <a href="/domestic-cleaning/barking-and-dagenham/">domestic cleaning in Barking and Dagenham</a> covers Barking, Becontree, Dagenham and Chadwell Heath.</p><% } %>
       <% if (service.slug === 'domestic-cleaning' || service.slug === 'deep-house-cleaning') { %>
         <p>Our <a href="/clean-home-report/">clean home report</a> reviews published research on how a clean or messy home is linked with mood, stress, sleep and motivation.</p>
       <% } %>
