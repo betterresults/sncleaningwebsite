@@ -34,6 +34,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Page edits, SEO and colours saved in the website editor (/admin).
 const editorContent = require('./lib/editor-content');
 const pageDates = require('./data/page-dates');
+const areasList = require('./lib/areas-list');
+// Pages whose business schema lists every town we cover (Silvia, 9 Dec 2026).
+const TOWN_LIST_PATHS = new Set(['/', '/areas', '/about', '/contact']);
 app.use(editorContent.middleware);
 
 // Hardcoded fallback used only if site_settings has no row yet or Supabase is
@@ -228,7 +231,12 @@ app.use(async (req, res, next) => {
     res.locals.ogImageAlt = 'SN Cleaning Services, domestic cleaning in London and Essex';
     res.locals.breadcrumbs = [{ name: 'Home', url: '/' }];
     res.locals.structuredData = [
-      schema.buildLocalBusiness({ site: res.locals.site, coverageAreas: res.locals.coverageAreas, services: res.locals.navServices }),
+      schema.buildLocalBusiness({
+        site: res.locals.site,
+        coverageAreas: res.locals.coverageAreas,
+        services: res.locals.navServices,
+        coverageTowns: TOWN_LIST_PATHS.has(req.path.replace(/\/+$/, '') || '/') ? areasList.schemaPlaces(await areasList.getAreaGroups()) : null
+      }),
       schema.buildWebSite({ site: res.locals.site }),
       schema.buildFounder()
     ];

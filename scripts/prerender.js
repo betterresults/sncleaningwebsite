@@ -522,6 +522,17 @@ async function main() {
       }
       console.log('Copied /public assets into /dist');
 
+      // Town by town coverage list for AI tools (lib/areas-list.js), filled in at build time.
+      {
+        const areasList = require('../lib/areas-list');
+        const list = areasList.markdown(await areasList.getAreaGroups(), SITE_URL);
+        for (const f of ['llms.txt', 'llms-full.txt']) {
+          const fp = path.join(DIST, f);
+          if (fs.existsSync(fp)) fs.writeFileSync(fp, fs.readFileSync(fp, 'utf8').replace('{{AREAS_LIST}}', list));
+        }
+        console.log('Wrote the town by town area list into llms.txt and llms-full.txt');
+      }
+
       fixInternalLinks();
       const seoCode = require('./check-seo').check(DIST);
       if (seoCode) process.exitCode = seoCode;
