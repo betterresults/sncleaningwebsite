@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (value === 'accepted') {
         if (window.snLoadTracker) window.snLoadTracker();
         if (window.snLoadAnalytics) window.snLoadAnalytics();
+        if (window.snLoadFeedspace) window.snLoadFeedspace();
       } else if (value === 'rejected' && prev === 'accepted') {
         clearTrackingCookies();
         location.reload();
@@ -49,6 +50,52 @@ document.addEventListener('DOMContentLoaded', () => {
         if (first) first.focus();
       });
     }
+  }
+
+  // Feedspace Wall of Love on /reviews/ (views/reviews.ejs). The Feedspace script is
+  // third party, so it loads only after optional cookies are accepted (now, or when the
+  // visitor accepts on this page), never while Chrome prepares the page in advance, and
+  // only once the section comes near the viewport. Without consent nothing is requested
+  // from feedspace.io and the plain links in the section stay visible.
+  const wall = document.querySelector('[data-feedspace-wall]');
+  if (wall && window.self === window.top) {
+    const embed = wall.querySelector('.feedspace-embed');
+    const fallback = wall.querySelector('[data-feedspace-fallback]');
+    let armed = false;
+    let loaded = false;
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      if (embed) embed.classList.add('is-loading');
+      if (fallback) fallback.hidden = true;
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://js.feedspace.io/v1/embed/embed.min.js';
+      s.onerror = () => {
+        if (embed) embed.classList.remove('is-loading');
+        if (fallback) fallback.hidden = false;
+      };
+      document.body.appendChild(s);
+    };
+    const whenNear = () => {
+      if (armed) return;
+      armed = true;
+      if (!('IntersectionObserver' in window)) { load(); return; }
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        load();
+      }, { rootMargin: '600px 0px' });
+      io.observe(wall);
+    };
+    window.snLoadFeedspace = () => {
+      let ok = false;
+      try { ok = localStorage.getItem('sn-consent') === 'accepted'; } catch (_) {}
+      if (!ok) return;
+      if (document.prerendering) document.addEventListener('prerenderingchange', whenNear, { once: true });
+      else whenNear();
+    };
+    window.snLoadFeedspace();
   }
 
   const toggle = document.getElementById('nav-toggle');

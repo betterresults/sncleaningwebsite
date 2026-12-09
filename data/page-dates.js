@@ -107,7 +107,7 @@ const DATES = {
   '/after-builders-cleaning/prices': isoDay(abPrices.PUBLISHED),
   '/prices': '2026-12-08',
   '/areas': '2026-11-28',
-  '/reviews': '2026-11-28',
+  '/reviews': '2026-12-09',
   '/our-work': '2026-12-08',
   '/why-us': '2026-11-28',
   '/why-us/end-of-tenancy-cleaning': '2026-11-28',

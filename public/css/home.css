@@ -857,6 +857,18 @@
 .jv-case { font-size: .88rem; font-weight: 600; color: var(--h-primary); text-decoration: underline; }
 @media (max-width: 560px) { .jv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 
+/* ============ REVIEWS page: Feedspace Wall of Love (views/reviews.ejs) ============ */
+.w-wall .h-title { margin: 0; }
+.w-wall-lead { font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.7; color: var(--h-text); margin: 14px 0 0; max-width: 40em; }
+/* Space is reserved only while the embed loads, so the page does not jump; without consent there is no empty gap. */
+.w-wall-embed { margin-top: 28px; }
+.w-wall-embed.is-loading { min-height: 480px; }
+.w-wall-fallback, .w-wall-cta { margin: 24px 0 0; font-size: 1.05rem; line-height: 1.6; color: var(--h-text); }
+.w-wall-fallback a, .w-wall-cta a { color: var(--h-primary); font-weight: 600; text-decoration: underline; }
+.w-wall-fallback a:hover, .w-wall-cta a:hover { color: var(--h-primary-dark); }
+.w-wall-fallback[hidden] { display: none; }
+@media (max-width: 700px) { .w-wall-embed.is-loading { min-height: 640px; } }
+
 /* Desktop hero: keep the quote card from jumping when fonts finish loading. */
 @media (min-width: 1001px) {
   .h-hero { min-height: 680px; }
