@@ -17,8 +17,12 @@
   const localText = [page.local_intro, page.intro].filter(Boolean);
   const tasks = (page.included_tasks && page.included_tasks.length) ? page.included_tasks : (servicePage.included_tasks || []);
   const guide = (page.content_sections && page.content_sections.length)
-    ? page.content_sections.map(function (c) { return { h: c.heading, p: c.body || [] }; })
+    ? page.content_sections.map(function (c) { return { h: c.heading, p: c.body || [], subs: c.subsections || [] }; })
     : [];
+  // Optional H3 blocks: content_sections[].subsections sit under their guide H2,
+  // page.local_sections sit under the local H2 after the postcode and area lists.
+  // Each is { heading, body: [paragraphs], steps: [ordered list items] }.
+  const localSubs = Array.isArray(page.local_sections) ? page.local_sections.filter(function (s) { return s && s.heading; }) : [];
   // Re clean window (Silvia, 13 Nov 2026): 7 days for empty properties (end of tenancy; after builders when nobody lives there), 24 hours for lived in homes.
   const reclean = service.slug === 'end-of-tenancy-cleaning' ? '7 days' : (service.slug === 'after-builders-cleaning' ? '7 days' : '24 hours');
   const recleanNote = service.slug === 'after-builders-cleaning' ? ' (24 hours if you already live in the property)' : '';
@@ -191,6 +195,13 @@
       <a href="#quote" class="h-btn h-btn--primary h-btn--block">Check your postcode</a>
     </aside>
   </div>
+  <% if (localSubs.length) { %>
+  <div class="h-wrap s-local-more">
+    <div class="s-article s-sub">
+      <% localSubs.forEach(function (sub) { %><%- include('partials/area-subsection', { sub: sub }) %><% }); %>
+    </div>
+  </div>
+  <% } %>
 </section>
 <% } %>
 
@@ -203,6 +214,7 @@
       <% guide.forEach(function (g) { %>
         <h2><%= g.h %></h2>
         <% g.p.forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
+        <% g.subs.forEach(function (sub) { if (sub && sub.heading) { %><div class="s-sub"><%- include('partials/area-subsection', { sub: sub }) %></div><% } }); %>
       <% }); %>
     </article>
   </div>

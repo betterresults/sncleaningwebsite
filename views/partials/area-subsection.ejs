@@ -1,0 +1,9 @@
+<%# One H3 block on an area page (area-v2.ejs): { heading, body: [paragraphs], steps: [ordered list items] } %>
+<h3><%= sub.heading %></h3>
+<% (sub.body || []).forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
+<% if (sub.steps && sub.steps.length) { %>
+<ol class="s-step-list">
+  <% sub.steps.forEach(function (step) { %><li><%- linkifyInternal(step) %></li><% }); %>
+</ol>
+<% } %>
+<% (sub.after || []).forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
