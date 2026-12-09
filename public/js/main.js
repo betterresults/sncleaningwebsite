@@ -57,22 +57,74 @@ document.addEventListener('DOMContentLoaded', () => {
   // visitor accepts on this page), never while Chrome prepares the page in advance, and
   // only once the section comes near the viewport. Without consent nothing is requested
   // from feedspace.io and the plain links in the section stay visible.
+  // Bot task 36: when Accept is clicked on this page, the page has usually finished
+  // loading already, so a handler the embed script registers for DOMContentLoaded or
+  // load would never run and the wall stayed empty until the next visit. Those handlers
+  // are caught while the script runs and called straight away. The plain links stay
+  // visible until the wall has really rendered, and come back if it never does.
   const wall = document.querySelector('[data-feedspace-wall]');
   if (wall && window.self === window.top) {
     const embed = wall.querySelector('.feedspace-embed');
     const fallback = wall.querySelector('[data-feedspace-fallback]');
     let armed = false;
     let loaded = false;
+    const rendered = () => !!embed && (embed.children.length > 0 || embed.textContent.trim() !== '');
+    const showWall = () => {
+      if (fallback) fallback.hidden = true;
+    };
+    const watchRender = () => {
+      if (!embed) return;
+      if (rendered()) { showWall(); return; }
+      const mo = new MutationObserver(() => {
+        if (!rendered()) return;
+        mo.disconnect();
+        showWall();
+      });
+      mo.observe(embed, { childList: true, subtree: true, characterData: true });
+      // Never rendered (blocked or failed): the plain links simply stay on the page.
+      setTimeout(() => { mo.disconnect(); }, 20000);
+    };
     const load = () => {
       if (loaded) return;
       loaded = true;
-      if (embed) embed.classList.add('is-loading');
-      if (fallback) fallback.hidden = true;
+      watchRender();
+      const late = document.readyState !== 'loading';
+      const pageLoaded = document.readyState === 'complete';
+      const caught = [];
+      const winAdd = window.addEventListener;
+      const docAdd = document.addEventListener;
+      const restore = () => {
+        if (window.addEventListener !== winAdd) window.addEventListener = winAdd;
+        if (document.addEventListener !== docAdd) document.addEventListener = docAdd;
+      };
+      if (late) {
+        const wrap = (target, add, missed) => function (type, fn, opts) {
+          if (this === target && missed(type) && fn) caught.push({ target, fn, type });
+          return add.call(this, type, fn, opts);
+        };
+        const missedDoc = (type) => type === 'DOMContentLoaded' || (type === 'readystatechange' && pageLoaded);
+        const missedWin = (type) => type === 'DOMContentLoaded' || (type === 'load' && pageLoaded);
+        window.addEventListener = wrap(window, winAdd, missedWin);
+        document.addEventListener = wrap(document, docAdd, missedDoc);
+      }
       const s = document.createElement('script');
       s.async = true;
       s.src = 'https://js.feedspace.io/v1/embed/embed.min.js';
+      s.onload = () => {
+        restore();
+        const seen = new Set();
+        caught.forEach(({ target, fn, type }) => {
+          if (seen.has(fn)) return;
+          seen.add(fn);
+          try {
+            const ev = new Event(type);
+            if (typeof fn === 'function') fn.call(target, ev);
+            else if (fn && typeof fn.handleEvent === 'function') fn.handleEvent(ev);
+          } catch (err) { /* the plain links stay visible */ }
+        });
+      };
       s.onerror = () => {
-        if (embed) embed.classList.remove('is-loading');
+        restore();
         if (fallback) fallback.hidden = false;
       };
       document.body.appendChild(s);
