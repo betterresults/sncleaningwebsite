@@ -70,6 +70,7 @@ const jobVideoLib = require('./lib/videos');
 const checklist = require('./data/checklist');
 const faqs = require('./data/faqs');
 const urgency = require('./data/urgency-copy');
+const eotMainPage = require('./data/eot-main-page');
 const { fixDeepOvenFaqs } = require('./lib/deep-oven-faq');
 app.locals.urgencyCopy = urgency;
 const { serviceImage, GALLERY } = require('./data/media');
@@ -1631,12 +1632,16 @@ app.get('/:slug', async (req, res, next) => {
     { name: service.title, url: `/${page.slug}` }
   ];
   const v2 = SERVICE_V2.includes(page.slug);
-  const extra = (v2 && serviceContent[page.slug]) || {};
+  // Main end of tenancy page only (data/eot-main-page.js): oven included wording, no same day or Sunday surcharge.
+  const eotMain = page.slug === eotMainPage.SLUG;
+  const pageCopy = eotMain ? { ...serviceContent, [page.slug]: eotMainPage.apply(serviceContent[page.slug]) } : serviceContent;
+  const extra = (v2 && pageCopy[page.slug]) || {};
   // Database FAQs plus the service's extra FAQs (data/service-seo.js).
-  const allFaqs = fixDeepOvenFaqs(urgency.mergeFaqs([...(page.faqs || []), ...(extra.extraFaqs || [])], page.slug));
+  let allFaqs = fixDeepOvenFaqs(urgency.mergeFaqs([...(page.faqs || []), ...(extra.extraFaqs || [])], page.slug));
+  if (eotMain) allFaqs = eotMainPage.apply(allFaqs);
   // The FAQ teaser (top questions of the service's live FAQ page) is shown with full answers under
   // the same FAQ heading (partials/faq-teaser.ejs), so the FAQPage schema lists those too: schema matches what is visible.
-  const faqTeaser = app.locals.serviceFaqTeaser(page.slug);
+  const faqTeaser = eotMain ? eotMainPage.apply(app.locals.serviceFaqTeaser(page.slug)) : app.locals.serviceFaqTeaser(page.slug);
   const faqPage = schema.buildFaqPage([...allFaqs, ...((faqTeaser && faqTeaser.items) || []).map((i) => ({ question: i.q, answer: i.a }))]);
 
   let mapLink = null;
@@ -1664,9 +1669,15 @@ app.get('/:slug', async (req, res, next) => {
     mapPages: mapLink ? mapLink.count : 0,
     localPages,
     allFaqs,
+    ...(eotMain ? {
+      serviceContent: pageCopy,
+      serviceFaqTeaser: () => faqTeaser,
+      answerCapsuleFor: (slug) => eotMainPage.apply(app.locals.answerCapsuleFor(slug)),
+      urgencyCopy: { ...urgency, EOT_PRICE: '' }
+    } : {}),
     title: page.meta_title || extra.metaTitle || service.title,
     metaDescription: page.meta_description || extra.metaDescription || service.short_description,
-    page,
+    page: eotMain ? eotMainPage.apply(page) : page,
     service,
     relatedServices,
     testimonials,
