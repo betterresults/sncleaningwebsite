@@ -1403,9 +1403,23 @@ body.no-sticky { padding-bottom: 0; }
 .hdr-call:focus-visible, .hdr-wa:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 .nav-mobile-actions { display: none; }
 
-@media (max-width: 1240px) {
+/* Desktop header must fit logo, 8 menu links, call and Get a quote without
+   overflowing: tighten the menu spacing below 1440px and drop the call label
+   (icon stays) below 1280px, so the quote button is never clipped (bot task 43). */
+@media (max-width: 1279px) {
   .hdr-call-text { display: none; }
   .hdr-call { padding: 0; }
+}
+@media (min-width: 1041px) and (max-width: 1439px) {
+  .main-nav { gap: 18px; }
+}
+@media (min-width: 1041px) and (max-width: 1180px) {
+  .main-nav { gap: 14px; }
+  .header-inner { gap: 14px; }
+}
+@media (min-width: 1041px) and (max-width: 1120px) {
+  .main-nav { gap: 10px; }
+  .header-inner { padding-inline: 20px; }
 }
 @media (max-width: 1040px) {
   .header-quote-btn { display: inline-flex; }
@@ -1486,7 +1500,7 @@ body:not(.no-sticky) .wa-float { bottom: calc(92px + env(safe-area-inset-bottom,
 }
 .hdr-call:hover { background: var(--color-primary-light); border-color: var(--color-primary-dark); }
 .hdr-call .hdr-ico { width: 36px; height: 36px; background: var(--color-primary); color: #fff; }
-@media (max-width: 1240px) {
+@media (max-width: 1279px) {
   .hdr-call { padding: 0; width: 44px; justify-content: center; }
 }
 @media (max-width: 600px) {
@@ -1561,7 +1575,6 @@ body:not(.no-sticky) .wa-float { bottom: calc(92px + env(safe-area-inset-bottom,
 .reclean-promise { margin-top: 22px; padding: 18px 20px; border-radius: 12px; background: #fff; border: 1px solid rgba(0,0,0,.1); }
 .reclean-promise p { margin: 8px 0 0; }
 .reclean-promise a { text-decoration: underline; }
-@media (max-width: 1200px) and (min-width: 1025px) { .main-nav { gap: 18px; } }
 
 .page-updated { max-width: 1180px; margin: 8px auto 28px; padding: 0 clamp(16px, 4vw, 24px); font-size: .85rem; color: var(--color-muted); }
 .crumbs { max-width: 1180px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 24px) 0; font-size: .85rem; line-height: 1.4; color: var(--color-muted); }
