@@ -1,0 +1,29 @@
+#!/bin/sh
+# Installs the shared design skills into .claude/skills for this session.
+# Pinned versions, free, nothing is committed (see .gitignore).
+set -e
+DEST=".claude/skills"
+mkdir -p "$DEST"
+fetch() {
+  repo="$1"; sha="$2"; dir="/tmp/design-skills/$3"
+  if [ ! -d "$dir/.git" ]; then
+    mkdir -p "$dir"
+    git -C "$dir" init -q
+    git -C "$dir" fetch -q --depth 1 "https://github.com/$repo" "$sha"
+    git -C "$dir" checkout -q FETCH_HEAD
+  fi
+}
+copy() { [ -d "$DEST/$2" ] || cp -R "$1" "$DEST/$2"; }
+
+fetch anthropics/skills c82f95bc9d46711013adb11f692bcd915f559ce0 anthropic
+fetch leonxlnx/taste-skill 952435f63acece7d2fcb4b4d3c1786c1c43603e0 taste
+fetch pbakaus/impeccable ea6c368455ab63a77ae59aabe933fa560691c019 impeccable
+fetch nextlevelbuilder/ui-ux-pro-max-skill 95b29e8302d486bb41278b3e0d3602637d7e059a uiux
+fetch kylezantos/design-motion-principles 4a9ca879f24a361f4dca4174fe2da0f67b5ddee3 motion
+
+copy /tmp/design-skills/anthropic/skills/frontend-design frontend-design
+copy /tmp/design-skills/taste/skills/taste-skill taste-skill
+copy /tmp/design-skills/impeccable/.claude/skills/impeccable impeccable
+copy /tmp/design-skills/uiux/.claude/skills/ui-ux-pro-max ui-ux-pro-max
+copy /tmp/design-skills/motion/skills/design-motion-principles design-motion-principles
+echo "Design skills ready in $DEST"

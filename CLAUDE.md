@@ -11,3 +11,15 @@ This repo uses Graphify, a free local code map, so you can find the right files 
    `graphify-out/GRAPH_REPORT.md` lists the main areas of the code.
 3. Then open only the files the map points to. If the map looks incomplete or wrong, read the code directly.
 4. Never commit `graphify-out/`; it is rebuilt every session and is in `.gitignore`.
+
+## Design skills
+
+Five free design skills help make pages look premium and not AI made: frontend-design (Anthropic), taste-skill, impeccable, ui-ux-pro-max and design-motion-principles.
+
+1. At the start of every session where you will build or change how a page looks, install them (a few seconds, no cost):
+   `sh .claude/install-design-skills.sh`
+2. They are not committed; the five folders in `.claude/skills/` are in `.gitignore`. If they don't show up as skills, read their `SKILL.md` files directly.
+3. Use impeccable (with its polish, bolder, quieter and audit commands) and taste-skill on every page you build or restyle, and ui-ux-pro-max when choosing colours, fonts or a layout. Use design-motion-principles for small, purposeful motion only.
+4. Keep the site's current look for new pages and changes. A redesign of the whole site, or a new colour palette or fonts, only happens when Silvia asks for it.
+5. Speed comes first: no heavy animation libraries and no new scripts that load at page start. Prefer CSS motion and respect reduced motion.
+6. If impeccable's helper program can't run, carry on by reading its files directly.
