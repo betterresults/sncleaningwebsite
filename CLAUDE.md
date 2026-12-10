@@ -14,12 +14,14 @@ This repo uses Graphify, a free local code map, so you can find the right files 
 
 ## Design skills
 
-Five free design skills help make pages look premium and not AI made: frontend-design (Anthropic), taste-skill, impeccable, ui-ux-pro-max and design-motion-principles.
+Seven free skills help make pages look premium and not AI made, and check they work: frontend-design (Anthropic), taste-skill, impeccable, ui-ux-pro-max, design-motion-principles, webapp-testing (Anthropic, Playwright) and extract-design.
 
 1. At the start of every session where you will build or change how a page looks, install them (a few seconds, no cost):
    `sh .claude/install-design-skills.sh`
-2. They are not committed; the five folders in `.claude/skills/` are in `.gitignore`. If they don't show up as skills, read their `SKILL.md` files directly.
+2. They are not committed; the seven folders in `.claude/skills/` are in `.gitignore`. If they don't show up as skills, read their `SKILL.md` files directly.
 3. Use impeccable (with its polish, bolder, quieter and audit commands) and taste-skill on every page you build or restyle, and ui-ux-pro-max when choosing colours, fonts or a layout. Use design-motion-principles for small, purposeful motion only.
 4. Keep the site's current look for new pages and changes. A redesign of the whole site, or a new colour palette or fonts, only happens when Silvia asks for it.
 5. Speed comes first: no heavy animation libraries and no new scripts that load at page start. Prefer CSS motion and respect reduced motion.
 6. If impeccable's helper program can't run, carry on by reading its files directly.
+7. After building or changing a page or form, test it with webapp-testing (Playwright): check it on mobile and desktop, click the buttons, and fill in the quote or booking forms without submitting real bookings.
+8. Use extract-design only when Silvia gives a website as inspiration. Take ideas from it, never copy a whole site, its logo, text or images. Run it as `npx designlang@13.4.1`. Keep its output out of the repo.

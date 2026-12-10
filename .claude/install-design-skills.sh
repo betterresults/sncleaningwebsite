@@ -20,10 +20,13 @@ fetch leonxlnx/taste-skill 952435f63acece7d2fcb4b4d3c1786c1c43603e0 taste
 fetch pbakaus/impeccable ea6c368455ab63a77ae59aabe933fa560691c019 impeccable
 fetch nextlevelbuilder/ui-ux-pro-max-skill 95b29e8302d486bb41278b3e0d3602637d7e059a uiux
 fetch kylezantos/design-motion-principles 4a9ca879f24a361f4dca4174fe2da0f67b5ddee3 motion
+fetch Manavarya09/design-extract a6e441460743aa0db478f01363b2c6876bbd761e extract
 
 copy /tmp/design-skills/anthropic/skills/frontend-design frontend-design
 copy /tmp/design-skills/taste/skills/taste-skill taste-skill
 copy /tmp/design-skills/impeccable/.claude/skills/impeccable impeccable
 copy /tmp/design-skills/uiux/.claude/skills/ui-ux-pro-max ui-ux-pro-max
 copy /tmp/design-skills/motion/skills/design-motion-principles design-motion-principles
+copy /tmp/design-skills/anthropic/skills/webapp-testing webapp-testing
+copy /tmp/design-skills/extract/skills/extract-design extract-design
 echo "Design skills ready in $DEST"
