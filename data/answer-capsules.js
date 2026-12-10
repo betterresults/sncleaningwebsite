@@ -85,7 +85,7 @@ function endOfTenancyCapsule() {
   const flatRow = { label: 'Furnished 2 bedroom flat', amount: gbp(flat) };
   return {
     eyebrow: '2026 prices',
-    title: '2026 answer capsule and worked examples',
+    title: 'How much does end of tenancy cleaning cost in 2026?',
     answer: 'End of tenancy cleaning in London and Essex starts from ' + gbp(studio) + ' for an unfurnished studio. The price depends on bedrooms, bathrooms, oven type and whether the home is furnished. Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Empty homes have a 7 day re clean, and no VAT is added.',
     support: [
       'The figures below are published list prices. The booking form shows the exact total before you confirm, including any extras the home actually has.'
@@ -126,7 +126,7 @@ function machineCapsule(slug, name, firstKey, secondKey, phrase) {
   const pairTotal = first.price + second.price;
   return {
     eyebrow: '2026 prices',
-    title: '2026 answer capsule and worked examples',
+    title: 'How much does ' + name.toLowerCase() + ' cost in 2026?',
     answer: name + ' in London and Essex starts from ' + gbp(first.price) + ' for ' + phrase + '. There is a minimum visit charge of ' + gbp(minimum) + '. Carpets, sofas and mattresses can be combined in one visit to reach it. A missed spot is covered by a 24 hour re clean guarantee, and no VAT is added.',
     support: [
       'The figures below are the published item prices. If the items you choose come to less than ' + gbp(minimum) + ', the visit is ' + gbp(minimum) + '. The booking form shows the exact total.'
@@ -167,7 +167,7 @@ function machineCapsule(slug, name, firstKey, secondKey, phrase) {
 const CAPSULES = {
   'domestic-cleaning': {
     eyebrow: '2026 prices',
-    title: '2026 answer capsule and worked examples',
+    title: 'How much does domestic cleaning cost in 2026?',
     answer: 'Domestic cleaning in London and Essex starts from ' + gbp(domesticRate) + ' an hour with our own DBS checked team. Weekly and fortnightly visits are booked by the hour, with a 3 hour minimum, and a missed spot is covered by a 24 hour re clean guarantee. No VAT is added.',
     support: [
       'The figures below use the published from rate. The booking form shows your exact price before you confirm, because how often we visit can change the hourly rate.'
@@ -204,7 +204,7 @@ const CAPSULES = {
   },
   'deep-house-cleaning': {
     eyebrow: '2026 prices',
-    title: '2026 answer capsule and worked examples',
+    title: 'How much does deep house cleaning cost in 2026?',
     answer: 'Deep house cleaning in London and Essex starts from ' + gbp(deepRate) + ' an hour with our own DBS checked team. Inside oven cleaning is an optional add on only, never a standalone service. A home you live in has a 24 hour re clean guarantee, and no VAT is added.',
     support: [
       'The hour guides below come from our house cleaning time calculator for a well kept home with one bathroom and no add ons. A flat and a house with the same number of bedrooms use the same guide. They are not a confirmed quote.'
@@ -235,7 +235,7 @@ const CAPSULES = {
   },
   'airbnb-cleaning': {
     eyebrow: '2026 prices',
-    title: '2026 answer capsule and worked examples',
+    title: 'How much does Airbnb cleaning cost in 2026?',
     answer: 'Airbnb cleaning in London and Essex starts from ' + gbp(airbnbRate) + ' an hour for a check in and check out changeover. The rate is per cleaner, with a 2 hour minimum, and cleaning products are included. Photo proof is available on request, a missed spot is covered by a 24 hour re clean guarantee, and no VAT is added.',
     support: [
       'A 1 bed turnover at the minimum and a longer 2 bed changeover are worked out below from that published from rate. The booking form shows the exact hours and price before you confirm.'
@@ -266,7 +266,7 @@ const CAPSULES = {
   },
   'after-builders-cleaning': {
     eyebrow: '2026 prices',
-    title: '2026 answer capsule and worked examples',
+    title: 'How much does after builders cleaning cost in 2026?',
     answer: 'After builders cleaning in London and Essex starts from ' + gbp(buildersFrom) + '. The clean includes HEPA fine dust removal with HEPA filtered vacuums. On an empty home the re clean guarantee is 7 days. If you already live in the property, it is 24 hours. No VAT is added.',
     support: [
       'A kitchen extension and a full flat renovation both start from that published price when the home is empty after the work. If you still live there and only one area was renovated, the prices page sets out that visit. The booking form shows the exact total.'
