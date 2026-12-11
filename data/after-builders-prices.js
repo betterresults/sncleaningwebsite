@@ -4,8 +4,13 @@
 //   2. A lived in home where one part was renovated: a set number of hours.
 //   3. Builders and developers, bigger homes or builders still on site: a number of cleaners for the day.
 //   Hourly and daily work is £29 per cleaner per hour.
-// The size grid, extra rooms, oven and extras are identical to the end of tenancy price list in Dilvon, so they are reused.
+// The size grid, extra rooms and extras are identical to the end of tenancy price list in Dilvon, so they are reused.
+// The oven prices differ: the Dilvon "After Builders Cleaning" form charges Single £69 and Double £97
+// (bot task 51, 11 Dec 2026, approved by Silvia). End of tenancy keeps its own oven list.
 const eot = require('./eot-prices');
+
+const abOvenPrices = { single: 69, double: 97 };
+const ovens = eot.ovens.map(o => (o.key in abOvenPrices ? { ...o, price: abOvenPrices[o.key] } : o));
 
 const hourlyRate = 29;
 const fullDayHours = 8;
@@ -75,6 +80,6 @@ module.exports = {
   houses: eot.houses,
   furnishing: eot.furnishing,
   extraRooms: eot.extraRooms,
-  ovens: eot.ovens,
+  ovens,
   extras: eot.extras
 };
