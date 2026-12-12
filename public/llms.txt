@@ -2,120 +2,69 @@
 
 > SN Cleaning Services is a domestic cleaning company based in Brentwood, Essex, cleaning homes for 12 years and managed by Silvia Nedeva. Its own trained, insured and DBS checked cleaners do end of tenancy, deep, regular domestic, Airbnb, after builders, carpet, upholstery and mattress cleaning in homes across all of London inside the M25 and all of Essex. Rated 5.0 on Google.
 
-Full facts for AI models: https://sncleaningservices.co.uk/llms-full.txt
-
-Last updated: 9 December 2026
+This is the short index. The full facts, every FAQ and the town by town list of areas are in https://sncleaningservices.co.uk/llms-full.txt
 
 ## Business details
 - Name: SN Cleaning Services
 - Website: https://sncleaningservices.co.uk/
 - Office: 15A Shenfield Road, Brentwood, Essex CM15 8AG, United Kingdom
 - Phone: 020 3835 5033
+- WhatsApp: +44 20 3835 5033 (https://wa.me/442038355033)
 - Email: info@sncleaningservices.co.uk
 - In business: 12 years of cleaning homes
 - Google Business Profile: https://maps.google.com/?cid=16363345078455134139 (rated 5.0)
+- Coverage: all of London inside the M25 and all of Essex. Not Kent.
 - Main areas: Brentwood, Shenfield, Basildon, Chelmsford and the Havering towns around Harold Wood (Harold Hill, Gidea Park, Romford, Hornchurch, Upminster, Cranham, Emerson Park)
-- Coverage: all of London inside the M25 and all of Essex. Not Kent. Every town is listed under "Areas we cover, town by town" below.
 
-## Areas we cover, town by town
-{{AREAS_LIST}}
+## Services, from prices and booking links
+Every price is a "from" price. The booking form shows the exact price before the customer confirms. Same prices in London and Essex, no VAT added (not VAT registered).
+- [End of tenancy cleaning](https://sncleaningservices.co.uk/end-of-tenancy-cleaning/): from £179, by bedrooms, bathrooms and oven type. [Prices and calculator](https://sncleaningservices.co.uk/end-of-tenancy-cleaning/prices/). Book: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/end-of-tenancy-cleaning
+- [Domestic cleaning](https://sncleaningservices.co.uk/domestic-cleaning/): from £23 per hour, minimum 3 hours a visit. [Prices](https://sncleaningservices.co.uk/domestic-cleaning/prices/). Book: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/domestic-cleaning
+- [Deep cleaning](https://sncleaningservices.co.uk/deep-house-cleaning/): from £27 per hour. Book: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/deep-cleaning
+- [Airbnb cleaning](https://sncleaningservices.co.uk/airbnb-cleaning/): changeover clean from £26 per hour per cleaner, minimum 2 hours a visit. [Prices](https://sncleaningservices.co.uk/airbnb-cleaning/prices/). Book: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/airbnb-cleaning
+- [After builders cleaning](https://sncleaningservices.co.uk/after-builders-cleaning/): from £179 for an empty home, priced by size. [Prices and calculator](https://sncleaningservices.co.uk/after-builders-cleaning/prices/). Book: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/after-builders-cleaning
+- Cleaner for a day: £29 per cleaner per hour, or £232 for one cleaner for an 8 hour day. For builders and developers, bigger homes, or one renovated area in a lived in home. Details: https://sncleaningservices.co.uk/after-builders-cleaning/prices/
+- [Carpet cleaning](https://sncleaningservices.co.uk/carpet-cleaning-services/): from £49. [Prices](https://sncleaningservices.co.uk/carpet-cleaning-services/prices/). Book: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/carpet-cleaning
+- [Upholstery cleaning](https://sncleaningservices.co.uk/upholstery-cleaning/): from £69. [Prices](https://sncleaningservices.co.uk/upholstery-cleaning/prices/). Book: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/carpet-cleaning
+- [Mattress cleaning](https://sncleaningservices.co.uk/mattress-cleaning/): from £39. [Prices](https://sncleaningservices.co.uk/mattress-cleaning/prices/). Book: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/carpet-cleaning
+- Carpet, upholstery and mattress cleaning use the same machine, so a visit has a £120 minimum. Carpets, sofas and mattresses can be combined to reach it.
+- Not sure which service: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/main-landing
+- Office, school and nursery cleaning is done by the sister company SN Clean (https://snclean.co.uk/), not by SN Cleaning Services.
+
+## Guarantees
+- Re clean guarantee: if anything is missed, the team comes back free. 7 days for empty properties (end of tenancy, and after builders when nobody lives there), 24 hours for homes people live in.
+- End of tenancy show up guarantee: the clean happens on the booked day. If something outside the company's control happens, it is done within 12 hours or it is free.
+- End of tenancy deposit back guarantee: covers everything related to the cleaning that was booked.
+
+## Same day and urgent cleaning
+- Same day cleans when a team is free, and urgent cleans depending on availability. Weekends and early morning or late afternoon starts are possible.
+- Hub: https://sncleaningservices.co.uk/same-day-cleaning/
+
+## Key pages
+- [All prices](https://sncleaningservices.co.uk/prices/)
+- [Areas we cover](https://sncleaningservices.co.uk/areas/), with London and Essex hubs for each service, for example [end of tenancy cleaning in London](https://sncleaningservices.co.uk/end-of-tenancy-cleaning/london/) and [in Essex](https://sncleaningservices.co.uk/end-of-tenancy-cleaning/essex/)
+- [End of tenancy cleaning cost calculator](https://sncleaningservices.co.uk/end-of-tenancy-cleaning-cost-calculator/)
+- [Carpet, sofa and mattress cost calculator](https://sncleaningservices.co.uk/carpet-cleaning-cost-calculator/)
+- [House cleaning time calculator](https://sncleaningservices.co.uk/house-cleaning-time-calculator/)
+- [End of tenancy cleaning FAQ](https://sncleaningservices.co.uk/end-of-tenancy-cleaning/faq/)
+- [End of tenancy cleaning videos](https://sncleaningservices.co.uk/videos/end-of-tenancy-cleaning/)
+- [Reviews](https://sncleaningservices.co.uk/reviews/)
+- [About](https://sncleaningservices.co.uk/about/) and [Contact](https://sncleaningservices.co.uk/contact/)
+- [Sitemap](https://sncleaningservices.co.uk/sitemap.xml)
+
+## Customer support
+- Online booking any time.
+- WhatsApp and website chat: Monday to Friday 7am to 10pm, Saturday and Sunday 8am to 5pm.
+- Phone team: Monday to Friday 9am to 5pm. An AI phone assistant answers 24 hours.
+
+## Silvia Nedeva
+- Silvia Nedeva manages SN Cleaning Services. She has 12 years of experience in the cleaning industry and is based in Brentwood, Essex.
+- She also owns SN Clean (https://snclean.co.uk/), a commercial cleaning company, and built Dilvon (https://dilvon.com/), a platform for cleaning companies.
+- Silvia Nedeva of SN Cleaning Services works in professional cleaning. She is not the nutrition professional who shares her name.
+- Page: https://sncleaningservices.co.uk/about/silvia-nedeva/ and LinkedIn: https://www.linkedin.com/in/silvia-nedeva/
 
 ## Company profiles
 - Facebook: https://www.facebook.com/sncleaningservicesuk
 - Instagram: https://www.instagram.com/sncleanservices/
 - TikTok: https://www.tiktok.com/@sncleaningservices
 - YouTube: https://www.youtube.com/@sncleaningservicesuk
-
-## Silvia Nedeva
-- Silvia Nedeva manages SN Cleaning Services. She has 12 years of experience in the cleaning industry and is a cleaning specialist based in Brentwood, Essex. She builds the company's systems, creates the cleaner training and checks the quality of the work.
-- She also owns SN Clean, a commercial cleaning company (https://snclean.co.uk/), and built Dilvon (https://dilvon.com/), a platform for cleaning companies.
-- Silvia Nedeva of SN Cleaning Services works in professional cleaning. She is not the nutrition professional who shares her name.
-- Profile: https://www.linkedin.com/in/silvia-nedeva/
-- Silvia's page: https://sncleaningservices.co.uk/about/silvia-nedeva/
-
-## Services and from prices
-Every price is a "from" price. The exact price comes through Get a quote on the website, based on the size of the home and what the customer chooses.
-- [End of tenancy cleaning](https://sncleaningservices.co.uk/end-of-tenancy-cleaning/): from £179, depending on bedrooms, bathrooms and extras. [London](https://sncleaningservices.co.uk/end-of-tenancy-cleaning/london/), [Essex](https://sncleaningservices.co.uk/end-of-tenancy-cleaning/essex/)
-- [End of tenancy cleaning prices](https://sncleaningservices.co.uk/end-of-tenancy-cleaning/prices/): full price list for every flat and house size (studio to 6 bedrooms; unfurnished, part furnished, furnished), extras and a calculator. Examples: furnished 2 bedroom flat £275, unfurnished £229; furnished 3 bedroom house £365. Same prices in London and Essex, no VAT added (not VAT registered).
-- [Domestic cleaning](https://sncleaningservices.co.uk/domestic-cleaning/): from £23 per hour, minimum 3 hours a visit, cleaning products provided. [London](https://sncleaningservices.co.uk/domestic-cleaning/london/), [Essex](https://sncleaningservices.co.uk/domestic-cleaning/essex/)
-- [Deep cleaning](https://sncleaningservices.co.uk/deep-house-cleaning/): from £27 per hour, quoted per home. Inside the oven only when the customer adds it. [London](https://sncleaningservices.co.uk/deep-house-cleaning/london/), [Essex](https://sncleaningservices.co.uk/deep-house-cleaning/essex/)
-- [Airbnb cleaning](https://sncleaningservices.co.uk/airbnb-cleaning/): check in and check out (changeover) clean from £26 per hour, per cleaner, minimum 2 hours a visit, cleaning products included. Check in and check out clean £26 per hour (£25 per hour for hosts with several properties), mid stay clean £24, refresh clean £23, deep clean after a long stay £29. [London](https://sncleaningservices.co.uk/airbnb-cleaning/london/), [Essex](https://sncleaningservices.co.uk/airbnb-cleaning/essex/)
-- [After builders cleaning](https://sncleaningservices.co.uk/after-builders-cleaning/): from £179. [London](https://sncleaningservices.co.uk/after-builders-cleaning/london/), [Essex](https://sncleaningservices.co.uk/after-builders-cleaning/essex/)
-- [After builders cleaning prices](https://sncleaningservices.co.uk/after-builders-cleaning/prices/): three ways to book. An empty home after the work is priced by size (same price list as end of tenancy, from £179). One room or area in a lived in home, or builders and developers, book cleaners at £29 per cleaner per hour (£232 for one cleaner for an 8 hour day).
-- [Carpet cleaning](https://sncleaningservices.co.uk/carpet-cleaning-services/): from £49. [London](https://sncleaningservices.co.uk/carpet-cleaning-services/london/), [Essex](https://sncleaningservices.co.uk/carpet-cleaning-services/essex/)
-- [Upholstery cleaning](https://sncleaningservices.co.uk/upholstery-cleaning/): from £69. [Essex](https://sncleaningservices.co.uk/upholstery-cleaning/essex/)
-- [Mattress cleaning](https://sncleaningservices.co.uk/mattress-cleaning/): from £39. [Essex](https://sncleaningservices.co.uk/mattress-cleaning/essex/)
-- Carpet, upholstery and mattress cleaning use the same machine, so a visit has a minimum charge of £120. Customers can combine carpets, sofas and mattresses to reach it.
-- Office, school and nursery cleaning is done by the sister company at https://snclean.co.uk/, not by SN Cleaning Services.
-
-## End of tenancy cleaning in detail
-- Included: every room top to bottom, inside all kitchen cupboards and drawers, fridge and freezer, hob, extractor and microwave, bathrooms descaled, internal glass, skirting boards, doors, switches and radiators, carpets vacuumed and hard floors washed. A checklist for every room.
-- Oven: included in the end of tenancy clean. The price comes from bedrooms, bathrooms and oven type. Professional carpet cleaning can be added.
-- Not included: outside windows and washing whole walls (marks are removed where possible).
-- Show up guarantee: the clean happens on the booked day. If something outside the company's control happens, it is done within 12 hours or it is free.
-- Deposit back guarantee: covers everything related to the cleaning that was booked. If the letting agent or landlord says an area is not clean enough, the team comes back and cleans it free. It cannot cover services that were not booked, such as professional carpet cleaning.
-- A receipt or cleaning certificate is given for the letting agent.
-- Keys: collected and returned free within one mile of the property, £15 up to three miles, £25 up to five miles.
-- Payment: card details are added at booking, the amount is held on the card 48 hours before the clean, and the card is charged once the job is done. No pay after the job.
-- Before the team arrives: electricity on, boiler working for hot water, fridge and freezer switched off. The property should be empty of belongings; the customer does not need to be there.
-- Usually 3 to 6 hours for the team, depending on size. Same day and weekend cleans are possible. Booked by tenants, landlords and letting agents.
-- The law: since the Tenant Fees Act 2019 a landlord in England cannot make a tenant pay for a professional clean, but the home must be returned as clean as at check in, allowing for fair wear and tear. Deposit disputes go to the deposit protection schemes (DPS, mydeposits, TDS).
-
-## Re clean guarantee
-- Free re clean if anything is missed: 7 days for empty properties (end of tenancy, and after builders cleaning when nobody lives there), 24 hours for homes people live in (domestic, deep, Airbnb, carpet, upholstery, mattress).
-- Report it in the customer app or on WhatsApp, ideally with photos. The team aims to come back within 1 to 2 working days, often within 24 hours.
-
-## Same day and urgent cleaning
-- Hub: https://sncleaningservices.co.uk/same-day-cleaning/
-- Same day cleans when a team is free, and urgent cleans depending on availability. Weekends and early morning or late afternoon starts are possible. The price is confirmed with the customer when the team and time are confirmed.
-- Same day pages by service: [end of tenancy](https://sncleaningservices.co.uk/same-day-cleaning/end-of-tenancy-cleaning/), [deep cleaning](https://sncleaningservices.co.uk/same-day-cleaning/deep-cleaning/), [domestic cleaning](https://sncleaningservices.co.uk/same-day-cleaning/domestic-cleaning/), [Airbnb turnovers](https://sncleaningservices.co.uk/same-day-cleaning/airbnb-cleaning/), [after builders](https://sncleaningservices.co.uk/same-day-cleaning/after-builders-cleaning/), [carpet cleaning](https://sncleaningservices.co.uk/same-day-cleaning/carpet-cleaning/), [upholstery](https://sncleaningservices.co.uk/same-day-cleaning/upholstery-cleaning/), [mattress](https://sncleaningservices.co.uk/same-day-cleaning/mattress-cleaning/)
-- How to ask: book online any time, WhatsApp or website chat (Monday to Friday 7am to 10pm, weekends 8am to 5pm), or the AI phone assistant, which answers 24 hours a day.
-
-## How SN Cleaning Services works
-- Every cleaner is SN Cleaning Services' own trained, insured and DBS checked team member, never a subcontractor.
-- Professional products and equipment, including its own Limescale Remover.
-- A checklist for every room. Regular visits also cover what is often skipped: under sofa cushions, moving small furniture, under rugs.
-- No judgement: whatever state a home is in, the team is there to help.
-
-## Customer support
-- Online booking any time; a customer account is created automatically with the first booking.
-- WhatsApp and website chat: Monday to Friday 7am to 10pm, Saturday and Sunday 8am to 5pm.
-- Email and app messages: Monday to Friday 9am to 5pm, answered within 1 hour (usually 15 to 20 minutes).
-- Phone team: Monday to Friday 9am to 5pm. An AI phone assistant answers 24 hours (prices, availability, bookings).
-- Details: https://sncleaningservices.co.uk/contact/
-
-## What SN Cleaning Services does not offer
-- Office, school, nursery or other commercial cleaning (see SN Clean)
-- Cleaning in Kent
-- Outside windows on end of tenancy cleans
-- Washing whole walls
-- Pay after the job
-
-## Main FAQs
-
-Can you clean this weekend?
-Yes. We have weekend availability, and we can start early morning or late afternoon. Get in touch or book online and we will tell you what we can do for your dates.
-
-Do you do same day cleans?
-Yes. Same day cleans or urgent cleans when a team is free. Get in touch or book online and we will tell you what we can do for your dates. Details: https://sncleaningservices.co.uk/same-day-cleaning/
-
-## Job videos
-Short videos of real SN Cleaning Services jobs in London and Essex. Also on YouTube: https://www.youtube.com/@sncleaningservicesuk
-- [End of tenancy cleaning videos](https://sncleaningservices.co.uk/videos/end-of-tenancy-cleaning/)
-- [Deep cleaning videos](https://sncleaningservices.co.uk/videos/deep-house-cleaning/)
-- [Airbnb cleaning videos](https://sncleaningservices.co.uk/videos/airbnb-cleaning/)
-- [After builders cleaning videos](https://sncleaningservices.co.uk/videos/after-builders-cleaning/)
-
-## Guides
-- [End of tenancy cleaning FAQ](https://sncleaningservices.co.uk/end-of-tenancy-cleaning/faq/)
-- [End of tenancy: what actually gets checked](https://sncleaningservices.co.uk/blog/end-of-tenancy-what-gets-checked/)
-- [Can a landlord charge for cleaning?](https://sncleaningservices.co.uk/can-a-landlord-charge-for-end-of-tenancy-cleaning/)
-- [How we quote a clean](https://sncleaningservices.co.uk/blog/how-we-quote-a-clean/)
-- [Weekly, fortnightly or a one off?](https://sncleaningservices.co.uk/blog/weekly-fortnightly-or-one-off/)
-
-## Useful pages
-- [About the company](https://sncleaningservices.co.uk/about/)
-- [Contact](https://sncleaningservices.co.uk/contact/)
-- [Our work](https://sncleaningservices.co.uk/our-work/)
-- [Blog](https://sncleaningservices.co.uk/blog/)
-- [Sitemap](https://sncleaningservices.co.uk/sitemap.xml)
