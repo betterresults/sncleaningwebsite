@@ -315,6 +315,26 @@ function reviewsForService(list, slug) {
     .sort((a, b) => ((match && match.test(b.quote) ? 1 : 0) - (match && match.test(a.quote) ? 1 : 0)))
     .slice(0, 3);
 }
+// Meta descriptions over 155 characters fail the build's SEO check, and one long CMS meta
+// used to stop every deploy (10 to 12 Dec 2026). Shorten it at a sentence break, or else a
+// word break, and warn in the build log so the page still gets a proper short meta later.
+function fitMeta(text, where) {
+  const t = String(text || '').trim();
+  if (t.length <= 155) return t;
+  let out = '';
+  for (const s of t.match(/[\s\S]*?[.!?](?=\s|$)/g) || []) {
+    if ((out + s).trim().length > 155) break;
+    out += s;
+  }
+  out = out.trim();
+  if (out.length < 100) {
+    out = t.slice(0, 154);
+    out = out.slice(0, out.lastIndexOf(' ')).replace(/[\s,:;(]+$/, '') + '.';
+  }
+  console.warn(`Meta over 155 characters shortened for ${where}; add a short meta in data/short-metas.js`);
+  return out;
+}
+
 function plainContent(value) {
   if (typeof value === 'string') {
     return plainPlaceName(value)
@@ -1897,7 +1917,7 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
       heroPreload: serviceImage(service.slug),
       // Title format (keyword first, then trust; no price in organic titles, Silvia 16 Nov 2026): fits Google's ~60 characters.
       title: plainPlaceName((ov && ov.title) || [`${service.title} ${place} | 5★ Rated on Google`, `${service.title} ${place} | 5★ Rated`, `${service.title} ${place}`].find((t) => t.length <= 60) || `${service.title} ${place}`),
-      metaDescription: plainPlaceName((ov && ov.metaDescription) || page.meta_description || `${service.title} in ${place}.`),
+      metaDescription: fitMeta(plainPlaceName((ov && ov.metaDescription) || page.meta_description || `${service.title} in ${place}.`), `${service.slug}/${page.slug}`),
       h1Override: ov && ov.h1 ? plainPlaceName(ov.h1) : null,
       page: plainContent(applyPageOverrides(pageWithFaqs, ov)),
       region, service: fullService, parent, place,
@@ -1938,7 +1958,7 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
     ...serviceOg(service.slug, service.title),
     ...areaPageDates(page),
     title: plainPlaceName(page.meta_title || `${service.title} in ${region.name}`),
-    metaDescription: plainPlaceName(page.meta_description || `${service.title} in ${region.name}.`),
+    metaDescription: fitMeta(plainPlaceName(page.meta_description || `${service.title} in ${region.name}.`), `${service.slug}/${page.slug}`),
     page,
     region,
     service,

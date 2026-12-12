@@ -134,5 +134,11 @@ module.exports = {
   "airbnb-cleaning/canvey-island": "Airbnb cleaning on Canvey Island, SS8, Essex: changeovers near Thorney Bay and Leigh Beck by our DBS checked cleaners. Rated 5.0 on Google. Book online.",
   "airbnb-cleaning/writtle": "Airbnb cleaning in Writtle. Changeovers between guests by our DBS checked cleaners, planned around your check out and check in times. Book online.",
   "airbnb-cleaning/benfleet": "Airbnb cleaning in Benfleet, Thundersley, Hadleigh and Daws Heath (SS7). Our DBS checked team, rated 5.0 on Google. Book online or WhatsApp 7 days a week.",
-  "airbnb-cleaning/enfield": "Airbnb cleaning in Enfield for short let hosts in EN1, EN2, Southgate and Edmonton. Changeovers by our DBS checked team, rated 5.0 on Google. Book online."
+  "airbnb-cleaning/enfield": "Airbnb cleaning in Enfield for short let hosts in EN1, EN2, Southgate and Edmonton. Changeovers by our DBS checked team, rated 5.0 on Google. Book online.",
+  // Daily run 10 Dec 2026 pages whose CMS meta was over 155 characters (these broke every Netlify build from 10 to 12 Dec).
+  "after-builders-cleaning/ealing": "After builders cleaning in Ealing, Acton, Hanwell, Greenford and Southall. Our own DBS checked team brings all the equipment. Book online.",
+  "after-builders-cleaning/wandsworth": "After builders cleaning in Wandsworth: Battersea, Balham, Tooting, Putney and Earlsfield. Our own DBS checked cleaners, rated 5.0 on Google.",
+  "domestic-cleaning/greenwich": "Domestic cleaning in Greenwich, Blackheath, Charlton, Woolwich and Eltham (SE10, SE3, SE18, SE9). Our own DBS checked cleaners, rated 5.0 on Google.",
+  "domestic-cleaning/hillingdon": "Domestic cleaning in Hillingdon: Ruislip, Eastcote, Northwood, Uxbridge, Hayes and West Drayton. Our own DBS checked cleaners, 5.0 on Google.",
+  "domestic-cleaning/wandsworth": "Domestic cleaning in Wandsworth: Battersea, Putney, Balham, Tooting, Earlsfield and Southfields. Our own DBS checked cleaners, 5.0 on Google.",
 };
