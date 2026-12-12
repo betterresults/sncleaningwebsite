@@ -31,7 +31,6 @@
 
     <!--sb:quote-form--><div class="h-quote" id="quote">
       <h2 class="h-quote-title">Get a quote</h2>
-      <p class="h-quote-sub">Enter your postcode and we'll take you straight to the right booking form.</p>
 
       <%# Goes to /book/{service}?postcode=&email= (or /book when no service is
           chosen). The postcode and email are also saved to the Netlify "quote"
@@ -46,7 +45,7 @@
         <div class="h-field">
           <label for="q-service">Service <span class="h-opt">(optional)</span></label>
           <select id="q-service" name="service">
-            <option value="">Not selected</option>
+            <option value="">Choose a service</option>
             <% (bookable || []).forEach(function (s) { %>
               <option value="<%= s.slug %>"><%= s.title %></option>
             <% }); %>
@@ -57,14 +56,14 @@
           <div class="h-field">
             <label for="q-postcode">Postcode</label>
             <input id="q-postcode" name="postcode" type="text" required autocomplete="postal-code"
-                   autocapitalize="characters" placeholder="e.g. CM15 8AG"
+                   autocapitalize="characters" placeholder="Postcode"
                    pattern="\s*[A-Za-z]{1,2}[0-9][A-Za-z0-9]?\s*[0-9][A-Za-z]{2}\s*" aria-describedby="q-postcode-error" />
             <span class="h-error" id="q-postcode-error">Please enter a full UK postcode, e.g. CM15 8AG</span>
           </div>
           <div class="h-field">
             <label for="q-email">Email</label>
             <input id="q-email" name="email" type="email" required autocomplete="email"
-                   placeholder="you@example.com" aria-describedby="q-email-error" />
+                   placeholder="Email" aria-describedby="q-email-error" />
             <span class="h-error" id="q-email-error">Please enter a valid email address</span>
           </div>
         </div>

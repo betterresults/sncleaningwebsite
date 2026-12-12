@@ -93,10 +93,12 @@
 .h-quote-trust {
   list-style: none; margin: 14px 0 0; padding: 12px 0 0;
   border-top: 1px solid var(--h-line);
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px;
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px 12px;
   font-size: .78rem; line-height: 1.35; font-weight: 600; color: var(--h-ink);
 }
 .h-quote-trust li { margin: 0; }
+/* The hero already shows the rating and trust points; on phones the quote card stays short (Silvia, 12 Dec 2026). */
+@media (max-width: 767px) { .h-quote-trust { display: none; } }
 
 /* ---------- icons ---------- */
 .h-ico {
@@ -156,6 +158,15 @@
 .h-quote-title { font-family: var(--h-serif); font-weight: 500; font-size: 1.7rem; color: var(--h-ink); margin: 0 0 6px; }
 .h-quote-sub { margin: 0 0 16px; font-size: .92rem; color: var(--h-muted); }
 .h-quote-note { margin: -8px 0 16px; font-size: .92rem; line-height: 1.5; color: var(--h-text); }
+/* Compact quote card (Silvia, 12 Dec 2026): heading, two fields and the button only. */
+.h-quote { padding: clamp(18px, 2.4vw, 26px); }
+.h-quote .h-quote-title { font-size: 1.35rem; margin: 0 0 12px; }
+.h-quote .h-form { gap: 10px; }
+.h-quote .h-field { gap: 0; }
+.h-quote .h-field label:not(.h-label-show) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.h-quote .h-field input, .h-quote .h-field select { padding: 10px 14px; }
+.h-quote .h-error { margin-top: 4px; }
+.h-quote .form-consent { margin: 2px 0 0; font-size: .72rem; }
 .h-area-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .h-tag {
   display: inline-flex; align-items: center; gap: 6px;
