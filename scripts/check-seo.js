@@ -141,6 +141,7 @@ function check(dist) {
       else problems.push(`duplicate meta ${label} and ${metas.get(meta)}`);
     }
   }
+  check.lastProblems = problems;
   if (problems.length) {
     console.error(`SEO check failed (${problems.length}):`);
     problems.slice(0, 40).forEach((line) => console.error('  ' + line));

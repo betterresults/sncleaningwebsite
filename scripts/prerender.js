@@ -534,13 +534,23 @@ async function main() {
       }
 
       fixInternalLinks();
-      const seoCode = require('./check-seo').check(DIST);
-      if (seoCode) process.exitCode = seoCode;
+      const seoCheck = require('./check-seo').check;
+      const seoCode = seoCheck(DIST);
+      if (seoCode) {
+        process.exitCode = seoCode;
+        const problems = seoCheck.lastProblems || [];
+        await require('../lib/deploy-alert').recordAlert({
+          source: 'build',
+          message: `SEO check failed (${problems.length}): ${problems.slice(0, 5).join(' | ')}`,
+          details: { problems: problems.slice(0, 200) }
+        });
+      }
 
       console.log('\nStatic build complete: dist/');
     } catch (err) {
       console.error('Prerender failed:', err);
       process.exitCode = 1;
+      await require('../lib/deploy-alert').recordAlert({ source: 'build', message: `Prerender failed: ${err && err.message}` });
     } finally {
       console.log(`Content cache: ${content.contentCacheFetchCount()} unique Supabase list fetches`);
       server.close();
