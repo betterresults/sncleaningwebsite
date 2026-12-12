@@ -123,6 +123,11 @@ const DATES = {
   '/terms-and-conditions': isoDay(legal['terms-and-conditions'].updated),
   '/cookies-policy': isoDay(legal['cookies-policy'].updated),
   '/legal': '2026-12-12',
+  '/domestic-cleaning/prices': '2026-12-12',
+  '/airbnb-cleaning/prices': '2026-12-12',
+  '/carpet-cleaning-services/prices': '2026-12-12',
+  '/upholstery-cleaning/prices': '2026-12-12',
+  '/mattress-cleaning/prices': '2026-12-12',
   '/contact': '2026-12-08'
 };
 

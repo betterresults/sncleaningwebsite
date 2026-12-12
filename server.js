@@ -990,6 +990,33 @@ app.get('/after-builders-cleaning/prices', (req, res) => {
   });
 });
 
+// Prices pages for domestic, Airbnb, carpet, upholstery and mattress (Silvia, 12 Dec 2026). Data: data/service-prices.js.
+const servicePricesData = require('./data/service-prices');
+Object.keys(servicePricesData.PAGES).forEach((slug) => {
+  app.get(`/${slug}/prices`, (req, res) => {
+    const pg = servicePricesData.PAGES[slug];
+    const url = `/${slug}/prices`;
+    const breadcrumbs = [...res.locals.breadcrumbs, { name: SERVICE_TITLES[slug] || pg.name, url: `/${slug}` }, { name: 'Prices', url }];
+    res.render('service-prices', {
+      title: pg.title,
+      metaDescription: pg.metaDescription,
+      pg,
+      serviceSlug: slug,
+      breadcrumbs,
+      designV2: true,
+      ...aiPageDates(servicePricesData.PUBLISHED),
+      webPageDateModified: servicePricesData.PUBLISHED,
+      structuredData: [
+        ...res.locals.structuredData,
+        schema.buildBreadcrumbList(breadcrumbs),
+        schema.buildSimplePriceList({ service: pg.name, url, rows: pg.tables.flatMap((t) => t.rows) }),
+        schema.buildFaqPage(pg.faqs.map((i) => ({ question: i.q, answer: i.a })))
+      ]
+    });
+  });
+});
+const SERVICE_TITLES = { 'domestic-cleaning': 'Domestic Cleaning', 'airbnb-cleaning': 'Airbnb Cleaning', 'carpet-cleaning-services': 'Carpet Cleaning', 'upholstery-cleaning': 'Upholstery Cleaning', 'mattress-cleaning': 'Mattress Cleaning' };
+
 // End of tenancy prices page (Silvia, 24 Nov 2026): the one page with prices per home size and per extra.
 app.get('/end-of-tenancy-cleaning/prices', (req, res) => {
   const prices = require('./data/eot-prices');

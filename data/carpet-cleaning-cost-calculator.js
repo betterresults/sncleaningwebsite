@@ -2,7 +2,7 @@
 // Standalone Dilvon item prices for the calculator and the FAQ body only.
 // Title, meta description, H1 and the printable PDF never carry a price.
 // Visible words use spaces, never compound hyphens (Silvi, 27 Nov 2026).
-// Do not link to /carpet-cleaning-services/prices/ (that URL is a 404).
+// The calculator itself does not link to /carpet-cleaning-services/prices/ (that page was added 12 Dec 2026).
 // Do not mention oven cleaning, a 7 day reclean, or end of tenancy
 // congestion charge and parking fee notes on this page.
 

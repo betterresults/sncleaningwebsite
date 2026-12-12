@@ -1,0 +1,50 @@
+<%# Prices page for one service (domestic, Airbnb, carpet, upholstery, mattress). Data: data/service-prices.js.
+    Same styles as the end of tenancy and after builders prices pages (public/css/eot-prices.css, scoped .ep). %>
+<link rel="stylesheet" href="/css/eot-prices.css?v=<%= assetVersion %>" />
+<% const book = bookUrl({ 'upholstery-cleaning': 'carpet-cleaning-services', 'mattress-cleaning': 'carpet-cleaning-services' }[serviceSlug] || serviceSlug); %>
+<div class="ep">
+
+<header class="ep-hero"><div class="ep-wrap">
+  <h1><%= pg.name %> prices in London and Essex</h1>
+  <p class="ep-answer"><%= pg.answer %></p>
+  <ul class="ep-facts"><% pg.facts.forEach(function (f) { %><li><%= f %></li><% }); %></ul>
+  <p style="margin-top:22px"><a class="h-btn h-btn--light" href="<%= book %>">Get a Free Quote</a></p>
+</div></header>
+
+<section class="ep-band ep-sand" id="price-list"><div class="ep-wrap">
+  <h2><%= pg.name %> price list</h2>
+  <div class="ep-tables">
+    <% pg.tables.forEach(function (t) { %>
+    <div class="ep-table-card">
+      <table>
+        <caption><%= t.caption %></caption>
+        <thead><tr><% t.columns.forEach(function (c) { %><th scope="col"><%= c %></th><% }); %></tr></thead>
+        <tbody><% t.rows.forEach(function (r) { %><tr><th scope="row"><%= r[0] %></th><% r.slice(1).forEach(function (v) { %><td><%= v %></td><% }); %></tr><% }); %></tbody>
+      </table>
+      <% if (t.note) { %><p class="ep-small"><%= t.note %></p><% } %>
+    </div>
+    <% }); %>
+  </div>
+  <% if (pg.calculator) { %><p class="ep-center">Want a total first? Try our <a href="/carpet-cleaning-cost-calculator/">carpet, sofa and mattress calculator</a>.</p><% } %>
+</div></section>
+
+<section class="ep-band ep-white"><div class="ep-wrap">
+  <h2><%= pg.name %> prices: your questions</h2>
+  <div class="h-faq">
+    <% pg.faqs.forEach(function (f, i) { %>
+      <details class="h-faq-item"<%= i === 0 ? ' open' : '' %>>
+        <summary><h3><%= f.q %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+        <p><%= f.a %></p>
+      </details>
+    <% }); %>
+  </div>
+  <p class="ep-center">Read more about our <a href="/<%= serviceSlug %>/"><%= pg.name.toLowerCase() %> service</a>.</p>
+</div></section>
+
+<section class="ep-band ep-deep"><div class="ep-wrap ep-center">
+  <h2>Get your exact price online</h2>
+  <p>Choose what you need, see the total and book a day that suits you.</p>
+  <a class="h-btn h-btn--light" href="<%= book %>">Get a Free Quote</a>
+</div></section>
+
+</div>

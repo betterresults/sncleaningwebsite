@@ -54,6 +54,7 @@ async function buildRoutes() {
     { url: '/carpet-cleaning-cost-calculator', out: 'carpet-cleaning-cost-calculator/index.html', sitemap: true, lastmod: day('/carpet-cleaning-cost-calculator') },
     { url: '/after-builders-cleaning/prices', out: 'after-builders-cleaning/prices/index.html', sitemap: true, lastmod: day('/after-builders-cleaning/prices') },
     { url: '/prices', out: 'prices/index.html', sitemap: true, lastmod: day('/prices') },
+    ...Object.keys(require('../data/service-prices').PAGES).map((slug) => ({ url: `/${slug}/prices`, out: `${slug}/prices/index.html`, sitemap: true, lastmod: day(`/${slug}/prices`) })),
     { url: '/areas', out: 'areas/index.html', sitemap: true, lastmod: day('/areas') },
     { url: '/reviews', out: 'reviews/index.html', sitemap: true, lastmod: day('/reviews') },
     { url: '/our-work', out: 'our-work/index.html', sitemap: true, lastmod: day('/our-work') },
