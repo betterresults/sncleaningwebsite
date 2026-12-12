@@ -122,6 +122,7 @@ const DATES = {
   '/privacy-policy': isoDay(legal['privacy-policy'].updated),
   '/terms-and-conditions': isoDay(legal['terms-and-conditions'].updated),
   '/cookies-policy': isoDay(legal['cookies-policy'].updated),
+  '/legal': '2026-12-12',
   '/contact': '2026-12-08'
 };
 

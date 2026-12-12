@@ -81,6 +81,8 @@ app.locals.serviceImage = serviceImage;
 app.locals.schemaWebPage = schema.buildWebPage;
 app.locals.schemaReviews = schema.buildReviews;
 app.locals.customerSupport = require('./data/customer-support');
+// Customer login (small link in the header).
+app.locals.loginUrl = 'https://app.sncleaningservices.co.uk/';
 
 // Responsive photos: scripts/build-images.js writes WebP copies at 480/800/1200px
 // into public/images/_r/. rs(src, sizes) returns the srcset + sizes attributes
@@ -287,6 +289,8 @@ function buildMapLink(areaPages, regions, servicePref, { onlyThese = false } = {
 // The rest still use views/service-detail.ejs until they are redesigned.
 const serviceContent = require('./data/service-content');
 const areaMap = require('./lib/area-map');
+// Region names drawn on the coverage map, read from the generated partial.
+const COVERAGE_MAP_NAMES = [...require('fs').readFileSync(require('path').join(__dirname, 'views/partials/coverage-map.ejs'), 'utf8').matchAll(/mapLink\("([^"]+)"\)/g)].map((m) => m[1]);
 app.locals.serviceContent = serviceContent;
 const SERVICE_V2 = ['domestic-cleaning', 'end-of-tenancy-cleaning', 'airbnb-cleaning', 'deep-house-cleaning', 'after-builders-cleaning', 'carpet-cleaning-services', 'upholstery-cleaning', 'mattress-cleaning'];
 const OG_IMAGE_FILE = {
@@ -614,6 +618,19 @@ Object.keys(legalDocs).forEach((slug) => {
   });
 });
 
+// One page that lists the legal documents (header tidy up, Silvia 12 Dec 2026).
+app.get('/legal', (req, res) => {
+  const breadcrumbs = [...res.locals.breadcrumbs, { name: 'Legal', url: '/legal' }];
+  res.render('legal-index', {
+    title: 'Legal Information | SN Cleaning Services',
+    metaDescription: 'The privacy policy, cookie policy and terms and conditions for the SN Cleaning Services website and for quotes and bookings with our team.',
+    updated: '12 December 2026',
+    docs: Object.keys(legalDocs).map((slug) => ({ url: `/${slug}/`, title: legalDocs[slug].title.replace(/ for Our Website$/, ''), description: legalDocs[slug].metaDescription })),
+    breadcrumbs,
+    structuredData: [...res.locals.structuredData, schema.buildBreadcrumbList(breadcrumbs)]
+  });
+});
+
 // ---------- Why us: a hub plus one page per service ----------
 app.get('/why-us', (req, res) => {
   const breadcrumbs = [...res.locals.breadcrumbs, { name: 'Why us', url: '/why-us' }];
@@ -821,7 +838,7 @@ app.get('/about', (req, res) => {
   };
   res.render('about', {
     glance,
-    title: 'About Us — 12 Years Cleaning London & Essex',
+    title: 'About Us | 12 Years Cleaning London & Essex',
     metaDescription:
       'SN Cleaning Services has cleaned London and Essex homes for 12 years. Insured, DBS checked team, and a free re clean guarantee.',
     breadcrumbs,
@@ -1672,8 +1689,19 @@ app.get('/:slug', async (req, res, next) => {
     // This service's local area pages, for the "Areas we cover" links.
     localPages = areaPages
       .filter((p) => p.services && p.services.slug === page.slug && p.coverage_regions && p.coverage_regions.level !== 'town')
-      .map((p) => ({ name: plainPlaceName(p.coverage_regions.name), url: `/${page.slug}/${p.slug}` }))
+      .map((p) => ({ name: plainPlaceName(p.coverage_regions.name), url: `/${page.slug}/${p.slug}`, slug: p.slug }))
       .sort((a, b) => a.name.localeCompare(b.name));
+  }
+  // One short line under the map (Silvia, 12 Dec 2026): the London and Essex hubs, plus any
+  // area page the map itself does not link to (for example Leigh on Sea and Canvey Island).
+  let areaHubs = [];
+  let areaExtras = [];
+  if (mapLink) {
+    const mapped = new Set(COVERAGE_MAP_NAMES.map((n) => mapLink(n)).filter((u) => u !== '#quote'));
+    areaHubs = ['london', 'essex'].map((slug) => localPages.find((l) => l.slug === slug)).filter(Boolean)
+      .map((l) => ({ name: l.slug === 'london' ? 'London' : 'Essex', url: l.url }));
+    areaExtras = localPages.filter((l) => !mapped.has(l.url) && l.slug !== 'london' && l.slug !== 'essex')
+      .map((l) => ({ name: l.name.replace(/^Essex - /, '').replace(/\s*\/.*$/, '').replace(/-on-/g, ' on '), url: l.url }));
   }
 
   const svcJobVideos = jobVideoLib.section(jobVideoLib.forService(await content.getJobVideos(), page.slug), page.slug, service.title);
@@ -1688,6 +1716,8 @@ app.get('/:slug', async (req, res, next) => {
     mapLink,
     mapPages: mapLink ? mapLink.count : 0,
     localPages,
+    areaHubs,
+    areaExtras,
     allFaqs,
     ...(eotMain ? {
       serviceContent: pageCopy,

@@ -42,14 +42,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const reject = document.getElementById('cookie-reject');
     if (accept) accept.addEventListener('click', () => pick('accepted'));
     if (reject) reject.addEventListener('click', () => pick('rejected'));
-    const settings = document.getElementById('cookie-settings');
-    if (settings) {
+    document.querySelectorAll('#cookie-settings, #cookie-settings-legal').forEach((settings) => {
       settings.addEventListener('click', () => {
         note.hidden = false;
         const first = note.querySelector('button');
         if (first) first.focus();
       });
-    }
+    });
   }
 
   // Feedspace Wall of Love on /reviews/ (views/reviews.ejs). The Feedspace script is

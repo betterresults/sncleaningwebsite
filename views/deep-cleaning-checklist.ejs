@@ -28,7 +28,7 @@
     <% }); %>
   </nav>
   <h1><%= checklist.H1 %></h1>
-  <p class="dcc-byline">By <a href="/about/silvia-nedeva/">Silvia Nedeva</a>, SN Cleaning Services · Last updated <time datetime="<%= checklist.PUBLISHED %>"><%= checklist.PUBLISHED_LABEL %></time></p>
+  <p class="dcc-byline">By <a href="/about/silvia-nedeva/">Silvia Nedeva</a>, SN Cleaning Services<span class="date-hidden" hidden> · Last updated <time datetime="<%= checklist.PUBLISHED %>"><%= checklist.PUBLISHED_LABEL %></time></span></p>
   <div class="dcc-prose">
     <% checklist.intro.forEach(function (paragraph) { %><p><%- withLinks(paragraph) %></p><% }); %>
   </div>

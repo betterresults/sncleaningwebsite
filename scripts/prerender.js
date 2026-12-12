@@ -65,6 +65,7 @@ async function buildRoutes() {
     { url: '/privacy-policy', out: 'privacy-policy/index.html', sitemap: true, lastmod: day('/privacy-policy') },
     { url: '/terms-and-conditions', out: 'terms-and-conditions/index.html', sitemap: true, lastmod: day('/terms-and-conditions') },
     { url: '/cookies-policy', out: 'cookies-policy/index.html', sitemap: true, lastmod: day('/cookies-policy') },
+    { url: '/legal', out: 'legal/index.html', sitemap: true, lastmod: day('/legal') },
     { url: '/contact', out: 'contact/index.html', sitemap: true, lastmod: day('/contact') },
     { url: '/contact/success', out: 'contact/success/index.html', sitemap: false },
     { url: '/this-page-does-not-exist', out: '404.html', sitemap: false }

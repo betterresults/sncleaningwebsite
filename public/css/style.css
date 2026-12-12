@@ -1600,3 +1600,15 @@ body:not(.no-sticky) .wa-float { bottom: calc(92px + env(safe-area-inset-bottom,
   img, table, details, .h-card { break-inside: avoid; }
   main::after { content: "SN Cleaning Services, 020 3835 5033, sncleaningservices.co.uk"; display: block; margin-top: 24px; font-weight: 600; }
 }
+
+/* /legal/ hub */
+.legal-list { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 18px; }
+.legal-list li { padding: 18px 20px; border: 1px solid #dfe5e1; border-radius: 12px; }
+.legal-list a { font-weight: 700; font-size: 1.05rem; }
+.legal-list p { margin: 6px 0 0; color: #5b6b65; font-size: .95rem; }
+.legal-cookie-btn { color: var(--primary, #1f6b63); }
+
+/* Small customer login link next to Get a quote (Silvia, 12 Dec 2026). Hidden on mobile, where it sits in the menu. */
+.hdr-login { font-size: .86rem; font-weight: 600; color: var(--color-muted); padding: 8px 4px; white-space: nowrap; text-decoration: none; }
+.hdr-login:hover, .hdr-login:focus-visible { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1040px) { .hdr-login { display: none; } }

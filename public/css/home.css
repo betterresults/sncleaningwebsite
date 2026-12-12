@@ -714,6 +714,13 @@
 .s-article h2 { font-family: var(--h-serif); font-weight: 500; color: var(--h-ink); font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.2; margin: 34px 0 12px; }
 .s-article h2:first-of-type { margin-top: 0; }
 .s-article p { color: var(--h-text); line-height: 1.75; margin: 0 0 14px; font-size: 1.02rem; }
+/* The one cost block on a service hub (Silvia, 12 Dec 2026). */
+.s-cost-box { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 6px 0 8px; padding: 18px 20px; background: #fff; border: 1px solid var(--h-line); border-radius: var(--h-radius); }
+.s-cost-from { margin: 0 !important; font-family: var(--h-serif); font-size: 1.45rem !important; line-height: 1.2 !important; color: var(--h-ink) !important; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.s-cost-min { font-family: inherit; font-size: .9rem; font-weight: 600; color: var(--h-muted); font-family: var(--h-sans, inherit); }
+.s-cost-box .h-btn { margin-left: auto; }
+.s-cost-link { flex-basis: 100%; font-size: .92rem; font-weight: 600; color: var(--h-primary); }
+@media (max-width: 600px) { .s-cost-box .h-btn { margin-left: 0; width: 100%; justify-content: center; } }
 .s-article ul { margin: 4px 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; }
 .s-article li { position: relative; padding-left: 28px; color: var(--h-text); line-height: 1.55; }
 .s-article li::before {
@@ -759,6 +766,8 @@
 .s-capsule-links { margin: 0; color: var(--h-text); line-height: 1.6; }
 .s-capsule-links a { font-weight: 600; color: var(--h-primary-dark); }
 .s-areas { margin-top: clamp(28px, 4vw, 44px); }
+.s-areas-line { margin-top: clamp(20px, 3vw, 32px); margin-bottom: 0; text-align: center; color: var(--h-text); font-size: .98rem; line-height: 1.6; }
+.s-areas-line a { color: var(--h-primary); font-weight: 600; }
 .s-areas h3 { font-family: var(--h-serif); font-weight: 500; font-size: 1.25rem; color: var(--h-ink); margin: 0 0 12px; }
 .s-area-links { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .s-area-links a { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; min-width: 48px; padding: 12px 16px; border-radius: 999px; background: var(--h-sand); border: 1px solid var(--h-line); color: var(--h-primary-dark); font-weight: 600; font-size: .9rem; text-decoration: none; }

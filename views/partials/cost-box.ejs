@@ -1,0 +1,9 @@
+<%# The one cost block on a service hub: the single from price from data/prices.js, the domestic 3 hour minimum, one quote button and the matching prices page. %>
+<% const costFrom = servicePrice(service.slug); const costPage = pricePages.find(function (pg) { return pg.slug === service.slug; }); %>
+<% if (costFrom) { %>
+<div class="s-cost-box">
+  <p class="s-cost-from"><%= costFrom %><% if (service.slug === 'domestic-cleaning') { %><span class="s-cost-min">3 hour minimum</span><% } %></p>
+  <a href="<%= formSlug ? bookHref(service) : '#quote' %>" class="h-btn h-btn--primary">Get a Free Quote</a>
+  <% if (costPage) { %><a class="s-cost-link" href="<%= costPage.url %>">See every <%= name.toLowerCase() %> price</a><% } %>
+</div>
+<% } %>

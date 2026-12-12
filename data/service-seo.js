@@ -22,7 +22,7 @@ module.exports = {
       {
         h: 'How much does domestic cleaning cost in London and Essex?',
         p: [
-          'Our domestic cleaning starts from £23 an hour. Regular visits cost less per hour than a one off clean. Click Get a quote, enter your postcode and email, and the booking form shows your exact price before you confirm.'
+          'Our domestic cleaning starts from £23 an hour, with a 3 hour minimum a visit. Regular visits cost less per hour than a one off clean, and the booking form shows your exact price before you confirm.'
         ]
       },
       {
@@ -224,7 +224,7 @@ module.exports = {
       {
         h: 'How much does a deep clean cost?',
         p: [
-          'Deep cleaning is charged by the hour, from £27 an hour. The time needed depends on the size of the home and its condition. Tell us about your home in the form above and we will send you a price.'
+          'Deep cleaning is charged by the hour, from £27 an hour. The time needed depends on the size of the home and its condition. The booking form shows your exact price before you confirm.'
         ]
       },
       {

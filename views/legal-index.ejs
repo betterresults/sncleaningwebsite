@@ -1,0 +1,18 @@
+<%# Legal hub: links to each document in data/legal.js %>
+<section class="page-hero page-hero--plain">
+  <div class="container blog-post-inner">
+    <h1>Legal information</h1>
+    <p hidden>Last updated: <%= updated %></p>
+  </div>
+</section>
+
+<section class="section blog-post">
+  <div class="container blog-post-inner">
+    <ul class="legal-list">
+      <% docs.forEach(function (d) { %>
+        <li><a href="<%= d.url %>"><%= d.title %></a><p><%= d.description %></p></li>
+      <% }); %>
+    </ul>
+    <p><button type="button" class="footer-cookie-btn legal-cookie-btn" id="cookie-settings-legal">Change your cookie settings</button></p>
+  </div>
+</section>

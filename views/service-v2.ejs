@@ -54,7 +54,6 @@
 <%- include('partials/trust-strip') %>
 </section>
 
-<%- include('partials/answer-capsule') %>
 
 <!-- ============ HOW OFTEN ============ -->
 <section class="h-section h-sand">
@@ -109,10 +108,12 @@
   <div class="h-wrap s-guide<%= (copy.prices && copy.prices.length) ? '' : ' s-guide--solo' %>">
     <article class="s-article">
       <p class="h-eyebrow"><%= name %> guide</p>
-      <% (copy.guide || []).forEach(function (g) { %>
+      <% const costIndex = (copy.guide || []).findIndex(function (g) { return /\bcost\b/i.test(g.h); }); %>
+      <% (copy.guide || []).forEach(function (g, gi) { %>
         <h2><%= g.h %></h2>
         <% (g.p || []).forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
         <% if (g.list) { %><ul><% g.list.forEach(function (li) { %><li><%= li %></li><% }); %></ul><% } %>
+        <% if (gi === costIndex || (costIndex === -1 && gi === copy.guide.length - 1)) { %><%- include('partials/cost-box') %><% } %>
       <% }); %>
       <% const sameDayPage = (typeof sameDayFor === 'function') ? sameDayFor(service.slug) : null; %>
       <% if (sameDayPage) { %><p>Need it sooner? We also do <a href="<%= sameDayPage.url %>/">same day <%= sameDayPage.short %></a> when a team is free, and urgent cleans depending on availability.</p><% } %>
@@ -271,14 +272,12 @@
       <div class="h-cov-tip" role="status" aria-live="polite" hidden></div>
     </div>
   </div>
-  <% const _clean = function (n) { return String(n).replace(/^Essex - /, '').replace(/\s*\/.*$/, ''); }; %>
-  <% const _local = (typeof localPages !== 'undefined') ? localPages : []; const _localNames = new Set(_local.map(function (l) { return l.name; })); const _others = (typeof coverageAreas !== 'undefined' ? coverageAreas : []).filter(function (n) { return !_localNames.has(n); }); %>
-  <div class="h-wrap s-areas">
-    <% if (_local.length) { %>
-      <h3><%= name %> near you</h3>
-      <ul class="s-area-links"><% _local.forEach(function (l) { %><li><a href="<%= l.url %>"><%= name %> in <%= _clean(l.name) %></a></li><% }); %></ul>
-    <% } %>
-  </div>
+  <% const _hubs = (typeof areaHubs !== 'undefined') ? areaHubs : []; const _extras = (typeof areaExtras !== 'undefined') ? areaExtras : []; %>
+  <% if (_hubs.length || _extras.length) { %>
+  <p class="h-wrap s-areas-line">
+    <% if (_hubs.length) { %>See <%= lower %> across <% _hubs.forEach(function (h, i) { %><%= i ? ' and ' : '' %><a href="<%= h.url %>"><%= h.name %></a><% }); %><% } %><% if (_extras.length) { %><%= _hubs.length ? ', and in ' : 'See ' + lower + ' in ' %><% _extras.forEach(function (x, i) { %><%= i ? (i === _extras.length - 1 ? ' and ' : ', ') : '' %><a href="<%= x.url %>"><%= x.name %></a><% }); %><% } %>.
+  </p>
+  <% } %>
 </section>
 <% } %>
 

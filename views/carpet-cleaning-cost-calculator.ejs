@@ -25,7 +25,7 @@
     <% }); %>
   </nav>
   <h1><%= calc.H1 %></h1>
-  <p class="ccc-byline">By <a href="/about/silvia-nedeva/">Silvia Nedeva</a>, SN Cleaning Services · Last updated <time datetime="<%= calc.PUBLISHED %>"><%= calc.PUBLISHED_LABEL %></time></p>
+  <p class="ccc-byline">By <a href="/about/silvia-nedeva/">Silvia Nedeva</a>, SN Cleaning Services<span class="date-hidden" hidden> · Last updated <time datetime="<%= calc.PUBLISHED %>"><%= calc.PUBLISHED_LABEL %></time></span></p>
   <div class="ccc-lead">
     <% calc.intro.forEach(function (paragraph) { %><p><%- withLinks(paragraph) %></p><% }); %>
   </div>
