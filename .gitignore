@@ -18,3 +18,5 @@ graphify-out/
 .claude/skills/webapp-testing/
 .claude/skills/extract-design/
 design-extract-output/
+.claude/skills/hallmark/
+.claude/skills/unslop/
