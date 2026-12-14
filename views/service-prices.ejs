@@ -18,7 +18,10 @@
       <div class="ms-bed-frame"><span class="ms-bed" style="--w:<%= s.cm[0] %>;--l:<%= s.cm[1] %>" aria-hidden="true"></span></div>
       <p class="ms-size-name"><%= s.label %></p>
       <p class="ms-size-dim"><%= s.cm[0] %> x <%= s.cm[1] %> cm<br><%= s.ft %></p>
-      <p class="ms-size-price">£<%= s.price %></p>
+      <dl class="ms-size-prices">
+        <div><dt>One side</dt><dd>£<%= s.price %></dd></div>
+        <div><dt>Both sides</dt><dd>£<%= s.both %></dd></div>
+      </dl>
     </li>
     <% }); %>
   </ul>

@@ -88,10 +88,15 @@ const groups = [
     label: 'Mattresses',
     note: '',
     items: [
-      item('single', 'Single', 39, 'Single mattress'),
-      item('double', 'Double', 59, 'Double mattress'),
-      item('king', 'King', 69, 'King mattress'),
-      item('super-king', 'Super king', 89, 'Super king mattress')
+      // One side or both sides (Silvia, 14 Dec 2026; same prices as the Dilvon Mattress Cleaning table)
+      item('single', 'Single, one side', 39, 'Single mattress, one side'),
+      item('single-both', 'Single, both sides', 59, 'Single mattress, both sides'),
+      item('double', 'Double, one side', 59, 'Double mattress, one side'),
+      item('double-both', 'Double, both sides', 89, 'Double mattress, both sides'),
+      item('king', 'King, one side', 69, 'King mattress, one side'),
+      item('king-both', 'King, both sides', 99, 'King mattress, both sides'),
+      item('super-king', 'Super king, one side', 89, 'Super king mattress, one side'),
+      item('super-king-both', 'Super king, both sides', 119, 'Super king mattress, both sides')
     ]
   }
 ];
@@ -123,7 +128,7 @@ const MATTRESS_STEPS = [
   'Material check',
   'Spot treatment',
   'Dust mite treatment',
-  'Sanitising clean on both sides where it can be turned (one sided memory foam: accessible side only)',
+  'Sanitising clean on one side, or both sides when booked and the mattress can be turned (one sided memory foam: top side only)',
   'Odour treatment',
   'Fast dry',
   'Final check'
@@ -312,10 +317,14 @@ const EXPECTED_PRICES = {
   'Headboard': 29,
   'Curtains (half)': 35,
   'Curtains (full)': 49,
-  'Single': 39,
-  'Double': 59,
-  'King': 69,
-  'Super king': 89
+  'Single, one side': 39,
+  'Single, both sides': 59,
+  'Double, one side': 59,
+  'Double, both sides': 89,
+  'King, one side': 69,
+  'King, both sides': 99,
+  'Super king, one side': 89,
+  'Super king, both sides': 119
 };
 
 const seen = {};
@@ -358,7 +367,7 @@ if (MATTRESS_STEPS.join(' | ') !== [
   'Material check',
   'Spot treatment',
   'Dust mite treatment',
-  'Sanitising clean on both sides where it can be turned (one sided memory foam: accessible side only)',
+  'Sanitising clean on one side, or both sides when booked and the mattress can be turned (one sided memory foam: top side only)',
   'Odour treatment',
   'Fast dry',
   'Final check'

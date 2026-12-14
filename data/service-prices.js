@@ -92,25 +92,25 @@ const PAGES = {
     // Rebuilt 14 Dec 2026 (Silvia): sizes shown, no repeated company facts, booking close to the prices.
     layout: 'sizes',
     title: 'Mattress Cleaning Prices in London and Essex by Size',
-    metaDescription: 'Mattress cleaning prices in London and Essex for single, double, king and super king sizes. One clear price per size, total shown before you book.',
+    metaDescription: 'Mattress cleaning prices in London and Essex for single, double, king and super king sizes, cleaned on one side or both. Total shown before you book.',
     h1: 'Mattress cleaning prices in London and Essex',
-    answer: 'A mattress clean with SN Cleaning Services costs £39 for a single, £59 for a double, £69 for a king and £89 for a super king, the same in London and Essex. Every visit has a £120 minimum.',
+    answer: 'Cleaning one side of a mattress with SN Cleaning Services costs £39 for a single, £59 for a double, £69 for a king and £89 for a super king. Both sides cost £59, £89, £99 and £119. Prices are the same in London and Essex, with a £120 minimum visit.',
     proof: '5 star rating on Google',
     // Standard UK mattress sizes, Which? mattress size guide (checked 14 Dec 2026).
     sizes: [
-      { key: 'single', label: 'Single', cm: [90, 190], ft: '3ft x 6ft 3in', price: 39 },
-      { key: 'double', label: 'Double', cm: [135, 190], ft: '4ft 6in x 6ft 3in', price: 59 },
-      { key: 'king', label: 'King', cm: [150, 200], ft: '5ft x 6ft 6in', price: 69 },
-      { key: 'super-king', label: 'Super king', cm: [180, 200], ft: '6ft x 6ft 6in', price: 89 }
+      { key: 'single', label: 'Single', cm: [90, 190], ft: '3ft x 6ft 3in', price: 39, both: 59 },
+      { key: 'double', label: 'Double', cm: [135, 190], ft: '4ft 6in x 6ft 3in', price: 59, both: 89 },
+      { key: 'king', label: 'King', cm: [150, 200], ft: '5ft x 6ft 6in', price: 69, both: 99 },
+      { key: 'super-king', label: 'Super king', cm: [180, 200], ft: '6ft x 6ft 6in', price: 89, both: 119 }
     ],
     tables: [{ caption: 'Mattresses', columns: ['Size', 'Price'], rows: itemRows('mattresses') }],
     minimum: {
       h2: 'How does the £120 minimum work?',
       answer: `Every carpet, sofa and mattress visit from SN Cleaning Services has a £${MACHINE_MINIMUM} minimum, because the same machine cleans all three and our team drives it to you. If your items come to less than £${MACHINE_MINIMUM}, you pay £${MACHINE_MINIMUM} and can add more items up to that amount at no extra cost.`,
       examples: [
-        { title: 'One double mattress', lines: [['Double mattress', 59], ['Double bedroom carpet', 59]], pay: 120 },
-        { title: 'Two singles', lines: [['Single mattress', 39], ['Single mattress', 39], ['Staircase carpet', 49]], pay: 127 },
-        { title: 'King and sofa', lines: [['King mattress', 69], ['3 seater sofa', 89]], pay: 158 }
+        { title: 'One double mattress', lines: [['Double mattress, one side', 59], ['Double bedroom carpet', 59]], pay: 120 },
+        { title: 'Two singles, both sides', lines: [['Single mattress, both sides', 59], ['Single mattress, both sides', 59], ['Hallway carpet', 22]], pay: 140 },
+        { title: 'King and sofa', lines: [['King mattress, both sides', 99], ['3 seater sofa', 89]], pay: 188 }
       ]
     },
     steps: {
@@ -120,7 +120,7 @@ const PAGES = {
         'We check the material, so we use the right method for it.',
         'We treat stains.',
         'We treat for dust mites.',
-        'We give it a sanitising clean on both sides where the mattress can be turned. On one sided memory foam, we clean the side we can reach.',
+        'We give it a sanitising clean on one side, or on both sides if you booked both and the mattress can be turned.',
         'We treat odours.',
         'We dry it as quickly as possible.',
         'We do a final check before we leave.'
@@ -135,6 +135,7 @@ const PAGES = {
       ]
     },
     faqs: [
+      { q: 'Should I clean one side or both sides?', a: "One side cleans the top you sleep on. Both sides means the team turns the mattress and cleans the underside too, so the whole mattress is done. Both sides only works if the mattress can be turned: one sided memory foam is cleaned on the top only." },
       { q: 'How long until I can sleep on it?', a: "Most mattresses dry within a few hours. Put a mattress protector on, or wait until it's fully dry, before you make the bed." },
       { q: 'Will every stain come out?', a: 'Not always. Old stains, or ones treated before with other products, may not lift completely. The SN Cleaning Services team tells you honestly what to expect before starting.' },
       { q: 'Is it safe for children and pets?', a: "Yes, once it's dry. Keep children and pets off the mattress until then." },
