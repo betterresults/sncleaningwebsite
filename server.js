@@ -1793,6 +1793,7 @@ app.get('/:serviceSlug/:areaSlug', (req, res, next) => renderArea(req, res, next
 // Per-page SEO overrides (data/seo-overrides.js). Applied after the CMS row is read, so they survive the daily CMS rewrite.
 const seoOverrides = require('./data/seo-overrides');
 const { guardAirbnbPrices } = require('./lib/price-guard');
+const { stripHeroPrice } = require('./lib/hero-price');
 function applyLeadOverride(original, ov) {
   let text = original;
   if (ov && ov.leadFirst && original && !original.startsWith(ov.leadFirst)) {
@@ -1811,6 +1812,12 @@ function applyLeadOverride(original, ov) {
     }
   }
   return text;
+}
+// No prices in the hero (Silvia, 12 Dec 2026): quick_answer is the hero lead, so its "from £..." clause
+// is removed here, whatever the CMS row or seo-overrides say. The price section lower down is unchanged.
+function heroLeadWithoutPrice(page) {
+  if (!page || typeof page.quick_answer !== 'string' || page.quick_answer.indexOf('£') === -1) return page;
+  return { ...page, quick_answer: stripHeroPrice(page.quick_answer) };
 }
 function applyPageOverrides(page, ov) {
   if (!ov) return page;
@@ -1976,7 +1983,7 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
       title: plainPlaceName((ov && ov.title) || [`${service.title} ${place} | 5★ Rated on Google`, `${service.title} ${place} | 5★ Rated`, `${service.title} ${place}`].find((t) => t.length <= 60) || `${service.title} ${place}`),
       metaDescription: fitMeta(plainPlaceName((ov && ov.metaDescription) || page.meta_description || `${service.title} in ${place}.`), `${service.slug}/${page.slug}`),
       h1Override: ov && ov.h1 ? plainPlaceName(ov.h1) : null,
-      page: plainContent(applyPageOverrides(pageWithFaqs, ov)),
+      page: plainContent(heroLeadWithoutPrice(applyPageOverrides(pageWithFaqs, ov))),
       region, service: fullService, parent, place,
       servicePage: servicePage || {},
       parentLink: parentPage ? { name: areaName(parent), url: pageUrl(parentPage) } : null,

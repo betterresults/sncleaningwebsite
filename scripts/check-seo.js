@@ -107,6 +107,9 @@ function check(dist) {
     if (/£/.test(title) || /£/.test(meta)) problems.push(`price symbol ${label}`);
     if (h1s.length !== 1) problems.push(`h1 count ${h1s.length} ${label}`);
     if (h1s.some((h1) => /£/.test(h1))) problems.push(`price symbol in h1 ${label}`);
+    // No prices in service and area heroes (Silvia, 12 Dec 2026): nothing in the hero section may show "£".
+    const hero = (html.match(/<section\s+class="h-hero\b[\s\S]*?<\/section>/i) || [])[0] || '';
+    if (/£|&pound;|&#163;/i.test(hero.replace(/<script[\s\S]*?<\/script>/gi, ''))) problems.push(`price symbol in hero ${label}`);
     const canonical = decode((html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i) || [])[1]);
     if (url && !noindex) {
       if (canonical !== url) problems.push(`canonical ${canonical || 'missing'} ${label}`);
