@@ -100,7 +100,7 @@ const DATES = {
   '/airbnb-turnover-cleaning-checklist': isoDay(airbnbChecklist.PUBLISHED),
   '/after-builders-cleaning-checklist': isoDay(abChecklist.PUBLISHED),
   '/deep-cleaning-checklist': isoDay(deepChecklist.PUBLISHED),
-  '/clean-home-report': '2026-11-26',
+  '/clean-home-report': '2026-12-14',
   '/house-cleaning-time-calculator': isoDay(timeCalc.PUBLISHED),
   '/end-of-tenancy-cleaning-cost-calculator': isoDay(eotCost.PUBLISHED),
   '/carpet-cleaning-cost-calculator': isoDay(carpetCost.PUBLISHED),

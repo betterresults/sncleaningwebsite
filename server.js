@@ -1346,13 +1346,19 @@ app.get('/checklist/report/:id', (req, res) => {
 
 // Clean home report. Registered before /:slug so it is not treated as a service
 // or legacy blog slug. Research page: no quote form, no booking button.
-const CLEAN_HOME_H1 = 'The clean home: how a clean or messy home affects mood, stress, sleep and motivation';
-const CLEAN_HOME_META = 'Published research on how a clean or messy home is linked with mood, stress, sleep and motivation, with a source for every figure. Read the report.';
-const CLEAN_HOME_DATE = '2026-11-26T00:00:00+00:00';
-// Visible article (standfirst, disclaimer, ten findings and body through methodology,
-// excluding the sources list and the explorer, which repeats the findings).
-// 4,258 words at 230 per minute, rounded.
-const CLEAN_HOME_READING_MINUTES = 19;
+const CLEAN_HOME_H1 = 'The Clean Home Report: UK edition';
+const CLEAN_HOME_TITLE = 'The Clean Home Report UK Edition';
+const CLEAN_HOME_META = 'How a clean or cluttered home links to mood, stress, sleep and time in the UK, and why cleaning decides so many deposit disputes. Read the report.';
+// First published 26 Nov 2026; UK edition approved and published 14 Dec 2026 (bot task 66).
+const CLEAN_HOME_PUBLISHED = '2026-11-26T00:00:00+00:00';
+const CLEAN_HOME_UPDATED = '2026-12-14T00:00:00+00:00';
+const CLEAN_HOME_FIGURES = [
+  'chart4-yougov-tidy-or-messy',
+  'chart5-mhf-sleep-uk',
+  'chart3-ons-household-work-by-sex',
+  'chart1-dps-cleaning-share',
+  'chart2-tds-cleaning-in-disputes'
+].map((name) => `/images/clean-home-report/${name}.png`);
 
 app.get('/clean-home-report', (req, res) => {
   const breadcrumbs = [
@@ -1361,7 +1367,7 @@ app.get('/clean-home-report', (req, res) => {
     { name: 'The clean home report', url: '/clean-home-report' }
   ];
   res.render('clean-home-report', {
-    title: 'Clean home report on mood and sleep',
+    title: CLEAN_HOME_TITLE,
     metaDescription: CLEAN_HOME_META,
     ogType: 'article',
     hideQuoteCta: true,
@@ -1370,11 +1376,12 @@ app.get('/clean-home-report', (req, res) => {
     breadcrumbs,
     report: {
       h1: CLEAN_HOME_H1,
-      date: CLEAN_HOME_DATE,
-      dateLabel: '26 November 2026',
-      readingMinutes: CLEAN_HOME_READING_MINUTES
+      edition: 'December 2026 edition',
+      updated: CLEAN_HOME_UPDATED,
+      updatedLabel: '14 December 2026',
+      pdf: '/reports/clean-home-report-uk-edition.pdf'
     },
-    webPageDateModified: CLEAN_HOME_DATE,
+    webPageDateModified: CLEAN_HOME_UPDATED,
     hideUpdated: true,
     structuredData: [
       ...res.locals.structuredData.map((block) => {
@@ -1389,7 +1396,9 @@ app.get('/clean-home-report', (req, res) => {
         headline: CLEAN_HOME_H1,
         description: CLEAN_HOME_META,
         url: '/clean-home-report',
-        date: CLEAN_HOME_DATE
+        datePublished: CLEAN_HOME_PUBLISHED,
+        dateModified: CLEAN_HOME_UPDATED,
+        images: CLEAN_HOME_FIGURES
       })
     ]
   });
