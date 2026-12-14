@@ -89,12 +89,67 @@ const PAGES = {
   },
   'mattress-cleaning': {
     name: 'Mattress cleaning',
-    title: 'Mattress Cleaning Prices London & Essex | By Size',
-    metaDescription: 'Mattress cleaning prices in London and Essex for single, double, king and super king mattresses, with a minimum visit charge. Book online.',
-    answer: 'Mattress cleaning with SN Cleaning Services is priced by the size of the mattress. A visit has a £120 minimum, and you can combine mattresses with carpets and sofas to reach it.',
+    // Rebuilt 14 Dec 2026 (Silvia): sizes shown, no repeated company facts, booking close to the prices.
+    layout: 'sizes',
+    title: 'Mattress Cleaning Prices in London and Essex by Size',
+    metaDescription: 'Mattress cleaning prices in London and Essex for single, double, king and super king sizes. One clear price per size, total shown before you book.',
+    h1: 'Mattress cleaning prices in London and Essex',
+    answer: 'A mattress clean with SN Cleaning Services costs £39 for a single, £59 for a double, £69 for a king and £89 for a super king, the same in London and Essex. Every visit has a £120 minimum.',
+    proof: '5 star rating on Google',
+    // Standard UK mattress sizes, Which? mattress size guide (checked 14 Dec 2026).
+    sizes: [
+      { key: 'single', label: 'Single', cm: [90, 190], ft: '3ft x 6ft 3in', price: 39 },
+      { key: 'double', label: 'Double', cm: [135, 190], ft: '4ft 6in x 6ft 3in', price: 59 },
+      { key: 'king', label: 'King', cm: [150, 200], ft: '5ft x 6ft 6in', price: 69 },
+      { key: 'super-king', label: 'Super king', cm: [180, 200], ft: '6ft x 6ft 6in', price: 89 }
+    ],
     tables: [{ caption: 'Mattresses', columns: ['Size', 'Price'], rows: itemRows('mattresses') }],
-    facts: ['Priced by size', `£${MACHINE_MINIMUM} minimum visit`, 'Combine with carpets and sofas', 'No VAT added'],
-    faqs: machineFaqs('mattresses'),
+    minimum: {
+      h2: 'How does the £120 minimum work?',
+      answer: `Every carpet, sofa and mattress visit from SN Cleaning Services has a £${MACHINE_MINIMUM} minimum, because the same machine cleans all three and our team drives it to you. If your items come to less than £${MACHINE_MINIMUM}, you pay £${MACHINE_MINIMUM} and can add more items up to that amount at no extra cost.`,
+      examples: [
+        { title: 'One double mattress', lines: [['Double mattress', 59], ['Double bedroom carpet', 59]], pay: 120 },
+        { title: 'Two singles', lines: [['Single mattress', 39], ['Single mattress', 39], ['Staircase carpet', 49]], pay: 127 },
+        { title: 'King and sofa', lines: [['King mattress', 69], ['3 seater sofa', 89]], pay: 158 }
+      ]
+    },
+    steps: {
+      h2: 'What does a mattress clean include?',
+      lead: 'The SN Cleaning Services team cleans every mattress in the same order:',
+      items: [
+        'We check the material, so we use the right method for it.',
+        'We treat stains.',
+        'We treat for dust mites.',
+        'We give it a sanitising clean on both sides where the mattress can be turned. On one sided memory foam, we clean the side we can reach.',
+        'We treat odours.',
+        'We dry it as quickly as possible.',
+        'We do a final check before we leave.'
+      ]
+    },
+    howToBook: {
+      h2: 'How do I book a mattress clean?',
+      items: [
+        "Click Get a Free Quote and choose your mattresses, plus anything else you'd like cleaned.",
+        'Pick a day that suits you and see your total before you confirm.',
+        'Our team arrives with the machine and products and cleans everything on your list.'
+      ]
+    },
+    faqs: [
+      { q: 'How long until I can sleep on it?', a: "Most mattresses dry within a few hours. Put a mattress protector on, or wait until it's fully dry, before you make the bed." },
+      { q: 'Will every stain come out?', a: 'Not always. Old stains, or ones treated before with other products, may not lift completely. The SN Cleaning Services team tells you honestly what to expect before starting.' },
+      { q: 'Is it safe for children and pets?', a: "Yes, once it's dry. Keep children and pets off the mattress until then." },
+      { q: 'What should I tell you before the visit?', a: "Tell us about any stains, pets, parking or stairs, and whether a mattress can't be turned, so the team can plan the clean." },
+      { q: "What if I'm not happy with the result?", a: 'Tell us within 24 hours through your customer account or WhatsApp, and we come back and clean it again at no extra cost.' }
+    ],
+    related: [
+      { href: '/mattress-cleaning/', text: 'mattress cleaning service' },
+      { href: '/carpet-cleaning-services/prices/', text: 'carpet cleaning prices' },
+      { href: '/upholstery-cleaning/prices/', text: 'sofa and upholstery cleaning prices' }
+    ],
+    closing: {
+      h2: 'Get your exact price online',
+      text: "Choose your mattresses, add anything else you'd like cleaned, and see your total before you book. Questions first? Message us on WhatsApp, Monday to Friday 7am to 10pm and weekends 8am to 5pm."
+    },
     calculator: true
   }
 };

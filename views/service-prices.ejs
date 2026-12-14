@@ -2,6 +2,80 @@
     Same styles as the end of tenancy and after builders prices pages (public/css/eot-prices.css, scoped .ep). %>
 <link rel="stylesheet" href="/css/eot-prices.css?v=<%= assetVersion %>" />
 <% const book = bookUrl({ 'upholstery-cleaning': 'carpet-cleaning-services', 'mattress-cleaning': 'carpet-cleaning-services' }[serviceSlug] || serviceSlug); %>
+<% if (pg.layout === 'sizes') { %>
+<div class="ep ms">
+
+<header class="ep-hero ms-hero"><div class="ep-wrap ms-hero-grid">
+  <div class="ms-hero-text">
+    <h1><%= pg.h1 %></h1>
+    <p class="ep-answer"><%= pg.answer %></p>
+    <a class="h-btn h-btn--primary" href="<%= book %>">Get a Free Quote</a>
+    <p class="ms-proof"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg><%= pg.proof %></p>
+  </div>
+  <ul class="ms-sizes" aria-label="Mattress cleaning price by size">
+    <% pg.sizes.forEach(function (s) { %>
+    <li class="ms-size">
+      <div class="ms-bed-frame"><span class="ms-bed" style="--w:<%= s.cm[0] %>;--l:<%= s.cm[1] %>" aria-hidden="true"></span></div>
+      <p class="ms-size-name"><%= s.label %></p>
+      <p class="ms-size-dim"><%= s.cm[0] %> x <%= s.cm[1] %> cm<br><%= s.ft %></p>
+      <p class="ms-size-price">£<%= s.price %></p>
+    </li>
+    <% }); %>
+  </ul>
+</div></header>
+
+<section class="ep-band ep-white"><div class="ep-wrap">
+  <h2><%= pg.minimum.h2 %></h2>
+  <p class="ep-intro"><%= pg.minimum.answer %></p>
+  <div class="ep-receipts">
+    <% pg.minimum.examples.forEach(function (ex) { const sum = ex.lines.reduce(function (a, l) { return a + l[1]; }, 0); %>
+    <div class="ep-receipt">
+      <h3><%= ex.title %></h3>
+      <dl>
+        <% ex.lines.forEach(function (l) { %><div><dt><%= l[0] %></dt><dd>£<%= l[1] %></dd></div><% }); %>
+        <div><dt>Items add up to</dt><dd>£<%= sum %></dd></div>
+        <div class="ep-receipt-total"><dt>You pay</dt><dd>£<%= ex.pay %></dd></div>
+      </dl>
+    </div>
+    <% }); %>
+  </div>
+  <% if (pg.calculator) { %><p class="ms-calc">Want a total for your own home? Try the <a href="/carpet-cleaning-cost-calculator/">carpet, sofa and mattress calculator</a>.</p><% } %>
+</div></section>
+
+<section class="ep-band ep-sand"><div class="ep-wrap ep-two ms-two">
+  <div>
+    <h2><%= pg.steps.h2 %></h2>
+    <p><%= pg.steps.lead %></p>
+    <ol class="ms-steps"><% pg.steps.items.forEach(function (i) { %><li><%= i %></li><% }); %></ol>
+  </div>
+  <div class="ms-book">
+    <h2><%= pg.howToBook.h2 %></h2>
+    <ol class="ms-steps ms-steps--book"><% pg.howToBook.items.forEach(function (i) { %><li><%= i %></li><% }); %></ol>
+    <a class="h-btn h-btn--primary" href="<%= book %>">Get a Free Quote</a>
+  </div>
+</div></section>
+
+<section class="ep-band ep-white"><div class="ep-wrap ms-faq">
+  <h2>Mattress cleaning: your questions</h2>
+  <div class="h-faq">
+    <% pg.faqs.forEach(function (f, i) { %>
+      <details class="h-faq-item"<%= i === 0 ? ' open' : '' %>>
+        <summary><h3><%= f.q %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+        <p><%= f.a %></p>
+      </details>
+    <% }); %>
+  </div>
+  <p class="ms-related">Read more about our <a href="<%= pg.related[0].href %>"><%= pg.related[0].text %></a>, or see our <a href="<%= pg.related[1].href %>"><%= pg.related[1].text %></a> and <a href="<%= pg.related[2].href %>"><%= pg.related[2].text %></a>.</p>
+</div></section>
+
+<section class="ep-band ep-deep"><div class="ep-wrap ep-center">
+  <h2><%= pg.closing.h2 %></h2>
+  <p><%- String(pg.closing.text).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }).replace('WhatsApp', '<a href="' + site.whatsappUrl + '" target="_blank" rel="noopener">WhatsApp</a>') %></p>
+  <a class="h-btn h-btn--light" href="<%= book %>">Get a Free Quote</a>
+</div></section>
+
+</div>
+<% } else { %>
 <div class="ep">
 
 <header class="ep-hero"><div class="ep-wrap">
@@ -48,3 +122,4 @@
 </div></section>
 
 </div>
+<% } %>

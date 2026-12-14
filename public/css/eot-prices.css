@@ -114,3 +114,37 @@
 .ep-steps>div{display:grid;gap:20px}
 .ep-steps>div[hidden]{display:none}
 .ep-card-link{display:block;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}.ep-card-link:hover{border-color:var(--primary);transform:translateY(-2px)}
+
+/* Mattress prices page, sizes layout (14 Dec 2026). Same tokens as .ep. */
+.ms-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ms-hero-text h1{overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.ms-hero .ep-answer{margin-bottom:22px}
+.ms-proof{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:.95rem;font-weight:600;color:var(--ink)}
+.ms-proof svg{width:18px;height:18px;fill:var(--primary);flex:none}
+.ms-sizes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.ms-size{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 12px 14px;text-align:center;box-shadow:0 10px 24px rgba(20,48,44,.06)}
+.ms-bed-frame{height:132px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:12px}
+.ms-bed{display:block;width:calc(var(--w) / 180 * 100%);max-width:100%;aspect-ratio:var(--w) / var(--l);max-height:132px;border-radius:10px;background:var(--sage-soft);border:2px solid var(--primary);position:relative}
+.ms-bed::before{content:"";position:absolute;left:12%;right:12%;top:7%;height:13%;border-radius:6px;background:#fff;border:1.5px solid var(--primary)}
+.ms .ms-size-name{font-family:var(--serif);font-size:1.15rem;margin:0 0 4px;color:var(--ink)}
+.ms-size-dim{font-size:.82rem;line-height:1.45;color:var(--muted);margin:0 0 8px!important;font-variant-numeric:tabular-nums}
+.ms-size-price{font-family:var(--serif);font-size:1.9rem;line-height:1;color:var(--primary-dark);margin:0!important;font-variant-numeric:tabular-nums}
+.ms-calc{margin-top:22px}
+.ms-steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:ms;display:grid;gap:10px}
+.ms-steps li{counter-increment:ms;position:relative;padding-left:44px;line-height:1.55;min-height:30px}
+.ms-steps li::before{content:counter(ms);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-weight:700;font-size:.9rem}
+.ms-book{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px);align-self:start}
+.ms-book .h-btn{margin-top:22px}
+.ms-faq{max-width:860px}
+.ms-related{margin-top:22px}
+.ms ::selection{background:var(--sage);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .ms-size{animation:ms-in .6s cubic-bezier(.16,1,.3,1) both}
+  .ms-size:nth-child(2){animation-delay:.06s}.ms-size:nth-child(3){animation-delay:.12s}.ms-size:nth-child(4){animation-delay:.18s}
+  @keyframes ms-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media (max-width:900px){.ms-hero-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.ms-sizes{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-bed-frame{height:110px}.ms-bed{max-height:110px}}
+.ms-hero{padding-top:clamp(28px,4vw,56px)}
+.ms .ms-hero-text h1{font-size:clamp(2rem,4.2vw,3rem)}
+.ms .ep-receipt{border:1px solid var(--line);border-top-width:1px}
