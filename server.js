@@ -1794,6 +1794,7 @@ app.get('/:serviceSlug/:areaSlug', (req, res, next) => renderArea(req, res, next
 const seoOverrides = require('./data/seo-overrides');
 const { guardAirbnbPrices } = require('./lib/price-guard');
 const { stripHeroPrice } = require('./lib/hero-price');
+const { areaFromH1, afterBuildersTitle, afterBuildersMeta } = require('./lib/after-builders-seo');
 function applyLeadOverride(original, ov) {
   let text = original;
   if (ov && ov.leadFirst && original && !original.startsWith(ov.leadFirst)) {
@@ -1966,6 +1967,8 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
     const recentCleans = jobVideoLib.recentCleans(await content.getJobVideos(), page.postcodes, place,
       areaJobVideos.videos.map((v) => v.id), editorContent.editorPosts('case').filter((c) => !c.noindex));
     const pickedReviews = reviewsForArea(testimonials, service.slug, place);
+    // After builders area pages: one title and meta pattern (lib/after-builders-seo.js, bot task 63).
+    const abArea = service.slug === 'after-builders-cleaning' ? areaFromH1(ov && ov.h1 ? plainPlaceName(ov.h1) : '', place) : null;
         return res.render('area-v2', {
       ...serviceOg(service.slug, (fullService && fullService.title) || service.title),
       jobVideos: areaJobVideos,
@@ -1980,8 +1983,8 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
       designV2: true,
       heroPreload: serviceImage(service.slug),
       // Title format (keyword first, then trust; no price in organic titles, Silvia 16 Nov 2026): fits Google's ~60 characters.
-      title: plainPlaceName((ov && ov.title) || [`${service.title} ${place} | 5★ Rated on Google`, `${service.title} ${place} | 5★ Rated`, `${service.title} ${place}`].find((t) => t.length <= 60) || `${service.title} ${place}`),
-      metaDescription: fitMeta(plainPlaceName((ov && ov.metaDescription) || page.meta_description || `${service.title} in ${place}.`), `${service.slug}/${page.slug}`),
+      title: abArea ? afterBuildersTitle(abArea) : plainPlaceName((ov && ov.title) || [`${service.title} ${place} | 5★ Rated on Google`, `${service.title} ${place} | 5★ Rated`, `${service.title} ${place}`].find((t) => t.length <= 60) || `${service.title} ${place}`),
+      metaDescription: fitMeta(abArea ? afterBuildersMeta(abArea) : plainPlaceName((ov && ov.metaDescription) || page.meta_description || `${service.title} in ${place}.`), `${service.slug}/${page.slug}`),
       h1Override: ov && ov.h1 ? plainPlaceName(ov.h1) : null,
       page: plainContent(heroLeadWithoutPrice(applyPageOverrides(pageWithFaqs, ov))),
       region, service: fullService, parent, place,
