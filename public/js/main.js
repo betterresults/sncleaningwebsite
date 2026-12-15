@@ -367,6 +367,57 @@ document.addEventListener('DOMContentLoaded', () => {
     return () => Object.assign({}, a || {}, { page: location.pathname });
   })();
 
+  // The same source goes on to the booking form, so a visitor who skips the quote
+  // box and clicks a "Get a Free Quote" button still arrives with it (the booking
+  // form only sees our own site as the referrer). Tags and click ids pass through
+  // as they came; with none, the source is worked out from the referrer
+  // (google organic, a referring site, or direct). Existing params are never overwritten.
+  const ATTR_PASS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'ttclid', 'msclkid'];
+  window.snBookAttr = () => {
+    const a = window.snAttr();
+    const out = {};
+    ATTR_PASS.forEach((k) => { if (a[k]) out[k] = a[k]; });
+    if (!Object.keys(out).length) {
+      let host = '';
+      try { host = new URL(a.came_from).hostname.replace(/^www\./, '').toLowerCase(); } catch (_) {}
+      const engine = (host.match(/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu)\./) || [])[2];
+      if (!host || /(^|\.)sncleaningservices\.co\.uk$/.test(host)) { out.utm_source = 'direct'; out.utm_medium = 'none'; }
+      else if (engine) { out.utm_source = engine; out.utm_medium = 'organic'; }
+      else { out.utm_source = host.slice(0, 100); out.utm_medium = 'referral'; }
+    }
+    return out;
+  };
+  const ATTR_ORIGIN = 'https://app.sncleaningservices.co.uk';
+  window.snDecorate = (href) => {
+    try {
+      const u = new URL(href, location.href);
+      if (u.origin !== ATTR_ORIGIN || u.searchParams.has('preload')) return href;
+      const add = window.snBookAttr();
+      Object.keys(add).forEach((k) => { if (add[k] && !u.searchParams.has(k)) u.searchParams.set(k, add[k]); });
+      return u.toString();
+    } catch (_) { return href; }
+  };
+  // Links: tagged now (so a booking form prepared in advance has the same address)
+  // and again on click (links a calculator changes later).
+  const tagLink = (el) => { const h = el.getAttribute('href'); const t = window.snDecorate(h); if (t !== h) el.setAttribute('href', t); };
+  document.querySelectorAll('a[href^="' + ATTR_ORIGIN + '"]').forEach(tagLink);
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest && e.target.closest('a[href^="' + ATTR_ORIGIN + '"]');
+    if (el) tagLink(el);
+  }, true);
+  // Plain GET forms that post to the booking form (checklist pages): add the source as hidden fields.
+  document.addEventListener('submit', (e) => {
+    const f = e.target;
+    if (f.matches('form[data-quote-form], form[data-book-form]') || !(f.getAttribute('action') || '').startsWith(ATTR_ORIGIN)) return;
+    const add = window.snBookAttr();
+    Object.keys(add).forEach((k) => {
+      if (!add[k] || f.elements[k]) return;
+      const i = document.createElement('input');
+      i.type = 'hidden'; i.name = k; i.value = add[k];
+      f.appendChild(i);
+    });
+  }, true);
+
   // Booking forms live on our subdomain (Dilvon custom domain). Dilvon's form
   // names match our service slugs except carpet and deep. Same rule in server.js.
   const BOOK_BASE = 'https://app.sncleaningservices.co.uk/book/sn-cleaning-services/';
@@ -400,7 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (postcode) params.set('prefill_postcode', postcode);
     if (email) params.set('prefill_email', email);
     const q = params.toString();
-    window.location.href = window.snBookUrl(f.matches('[data-quote-form]') ? service : '') + (q ? '?' + q : '');
+    window.location.href = window.snDecorate(window.snBookUrl(f.matches('[data-quote-form]') ? service : '') + (q ? '?' + q : ''));
   });
 
   // Forms load in advance.

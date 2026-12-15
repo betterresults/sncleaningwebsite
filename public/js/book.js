@@ -8,6 +8,27 @@
   var FORM_ORIGIN = frame.getAttribute('data-form-origin');
   var here = new URLSearchParams(window.location.search);
 
+  var PASS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'ttclid', 'msclkid'];
+  function attr() {
+    var a = null;
+    try { a = JSON.parse(sessionStorage.getItem('sn-attr') || 'null'); } catch (e) {}
+    if (!a) {
+      a = { came_from: document.referrer || '' };
+      PASS.forEach(function (k) { if (here.get(k)) a[k] = here.get(k).slice(0, 200); });
+    }
+    var out = [];
+    PASS.forEach(function (k) { if (a[k]) out.push([k, a[k]]); });
+    if (!out.length) {
+      var host = '';
+      try { host = new URL(a.came_from).hostname.replace(/^www\./, '').toLowerCase(); } catch (e) {}
+      var engine = (host.match(/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu)\./) || [])[2];
+      if (!host || /(^|\.)sncleaningservices\.co\.uk$/.test(host)) out = [['utm_source', 'direct'], ['utm_medium', 'none']];
+      else if (engine) out = [['utm_source', engine], ['utm_medium', 'organic']];
+      else out = [['utm_source', host.slice(0, 100)], ['utm_medium', 'referral']];
+    }
+    return out;
+  }
+
   var base = frame.getAttribute('data-src') || frame.getAttribute('src');
   try {
     var src = new URL(base);
@@ -19,6 +40,9 @@
       src.searchParams.set('prefill_' + key, v);
     });
     src.searchParams.set('embed_origin', window.location.origin);
+    // Where the visitor came from, so the form inside knows the source (it only
+    // sees this page as its referrer). Same rule as window.snBookAttr in main.js.
+    attr().forEach(function (kv) { if (!src.searchParams.has(kv[0])) src.searchParams.set(kv[0], kv[1]); });
     frame.setAttribute('src', src.toString());
   } catch (e) { frame.setAttribute('src', base); }
 
@@ -55,6 +79,7 @@
           if (target.origin === window.location.origin) target.searchParams.set(k, carry[k]);
           else if (!target.searchParams.get('prefill_' + k)) target.searchParams.set('prefill_' + k, k === 'postcode' ? carry[k].toUpperCase() : carry[k]);
         });
+        if (target.origin !== window.location.origin) attr().forEach(function (kv) { if (!target.searchParams.has(kv[0])) target.searchParams.set(kv[0], kv[1]); });
         window.location.href = target.toString();
       } catch (err) { /* ignore a malformed redirect */ }
     }

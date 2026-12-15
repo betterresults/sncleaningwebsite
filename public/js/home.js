@@ -124,7 +124,8 @@
       } catch (_) { /* never block the redirect */ }
 
       const params = new URLSearchParams({ prefill_postcode: postcode, prefill_email: email });
-      window.location.href = window.snBookUrl(service) + '?' + params.toString();
+      const dest = window.snBookUrl(service) + '?' + params.toString();
+      window.location.href = window.snDecorate ? window.snDecorate(dest) : dest;
     });
   }
 
