@@ -75,10 +75,22 @@
     '.sarah-send:disabled{opacity:.4;cursor:default;transform:none;background:var(--s-teal)}',
     '.sarah-send:focus-visible{outline:2px solid var(--s-deep);outline-offset:2px}',
     '.sarah-send svg{width:20px;height:20px}',
+    '.sarah-form.can-talk.is-empty .sarah-send{display:none}.sarah-mic{display:none}.sarah-form.can-talk.is-empty .sarah-mic,.sarah-form.is-rec .sarah-mic{display:grid}.sarah-form.is-rec .sarah-send{display:none}',
+    '.sarah-mic{flex:none;place-items:center;position:relative;width:46px;height:46px;border:0;border-radius:50%;background:var(--s-teal);color:#fff;cursor:pointer;transition:background-color .2s,transform .2s}',
+    '.sarah-mic:hover{background:var(--s-deep)}.sarah-mic:active{transform:scale(.94)}.sarah-mic:focus-visible{outline:2px solid var(--s-deep);outline-offset:2px}',
+    '.sarah-mic svg{width:21px;height:21px}.sarah-mic .i-stop{display:none}',
+    '.is-rec .sarah-mic{background:#c8372d}.is-rec .sarah-mic .i-mic{display:none}.is-rec .sarah-mic .i-stop{display:block}',
+    '.is-rec .sarah-mic::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #c8372d;opacity:.5;animation:sarah-ring 1.4s ease-out infinite}',
+    '@keyframes sarah-ring{0%{transform:scale(.85);opacity:.6}100%{transform:scale(1.18);opacity:0}}',
+    '.is-rec .sarah-in{border-color:#c8372d;background:#fff}',
+    '.sarah-col{display:flex;align-items:flex-end;gap:2px;max-width:calc(82% + 34px);min-width:0}.sarah-col .sarah-msg{max-width:none;flex:0 1 auto}',
+    '.sarah-say{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--s-muted);cursor:pointer;transition:background-color .2s,color .2s}',
+    '.sarah-say:hover{background:var(--s-bot);color:var(--s-teal)}.sarah-say:focus-visible{outline:2px solid var(--s-deep);outline-offset:1px}',
+    '.sarah-say svg{width:18px;height:18px}.sarah-say .i-stop{display:none}.sarah-say.is-on{color:var(--s-teal)}.sarah-say.is-on .i-play{display:none}.sarah-say.is-on .i-stop{display:block}',
     'html.sarah-on .snc{visibility:hidden}',
     '@media (max-width:600px){.sarah{inset:0 0 auto 0;right:0;bottom:auto;width:100%;height:var(--sarah-vh,100dvh);border-radius:0;transform:translateY(24px)}',
-    '.sarah.is-open{transform:none}.sarah-head{padding-top:calc(12px + env(safe-area-inset-top,0px))}.sarah-msg{max-width:86%}html.sarah-on,html.sarah-on body{overflow:hidden}}',
-    '@media (prefers-reduced-motion:reduce){.sarah,.sarah.is-open{transition:none;transform:none}.sarah-typing i{animation:none;opacity:.6}.sarah-log{scroll-behavior:auto}}',
+    '.sarah.is-open{transform:none}.sarah-head{padding-top:calc(12px + env(safe-area-inset-top,0px))}.sarah-msg{max-width:86%}.sarah-col{max-width:calc(86% + 34px)}html.sarah-on,html.sarah-on body{overflow:hidden}}',
+    '@media (prefers-reduced-motion:reduce){.sarah,.sarah.is-open{transition:none;transform:none}.sarah-typing i,.is-rec .sarah-mic::before{animation:none;opacity:.6}.sarah-log{scroll-behavior:auto}}',
     '@media print{.sarah{display:none!important}}'
   ].join('');
 
@@ -87,6 +99,8 @@
     '<ellipse cx="22" cy="21" rx="6.8" ry="7.6" fill="#f2d3bd"/><path d="M15.2 19.6c1.6-3.8 4.4-5.6 8.3-5.3 1.9.2 3.6 1.4 5 3.6-.5-4.3-3.3-6.6-6.5-6.6-3.9 0-6.9 3.3-6.8 8.3z" fill="#1d3f3b"/>' +
     '<circle cx="19.4" cy="21.6" r=".95" fill="#1d3f3b"/><circle cx="24.6" cy="21.6" r=".95" fill="#1d3f3b"/><path d="M19.6 25c1.4 1.2 3.4 1.2 4.8 0" fill="none" stroke="#1d3f3b" stroke-width="1.1" stroke-linecap="round"/>' +
     '<path d="M10.5 40.5c1.2-5.6 5.8-9 11.5-9s10.3 3.4 11.5 9A20.9 20.9 0 0 1 22 44a20.9 20.9 0 0 1-11.5-3.5z" fill="#2c7d79"/><path d="M19 31.6l3 3.2 3-3.2" fill="none" stroke="#e9f5f4" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  var MIC = '<svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><svg class="i-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>';
+  var SPEAK = '<svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>';
 
   // ---------- state ----------
   var state = { vid: '', msgs: [] };
@@ -182,7 +196,8 @@
     '<div class="sarah-log" role="log" aria-live="polite" aria-relevant="additions"></div>' +
     '<form class="sarah-form" autocomplete="off"><label class="sr-only" for="sarah-in" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Message Sarah AI</label>' +
     '<textarea id="sarah-in" class="sarah-in" rows="1" placeholder="Type your message" enterkeyhint="send"></textarea>' +
-    '<button type="submit" class="sarah-send" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></form>';
+    '<button type="submit" class="sarah-send" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>' +
+    '<button type="button" class="sarah-mic" aria-label="Send a voice message" aria-pressed="false">' + MIC + '</button></form>';
   document.body.appendChild(box);
 
   var log = box.querySelector('.sarah-log');
@@ -190,15 +205,68 @@
   var input = box.querySelector('.sarah-in');
   var send = box.querySelector('.sarah-send');
   var closeBtn = box.querySelector('.sarah-x');
+  var micBtn = box.querySelector('.sarah-mic');
   var typingRow = null;
   var waitTimer = null;
   var returnFocus = null;
+
+  // ---------- voice (bot task 85) ----------
+  // The browser's own speech services: speech to text for voice messages, text to speech for
+  // replies. Nothing extra is downloaded. The mic only shows where the browser supports it
+  // (Chrome, Edge, Safari); the Listen button wherever speech output exists.
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var synth = window.speechSynthesis;
+  var voice = {
+    out: !!(synth && window.SpeechSynthesisUtterance),
+    auto: false,
+    btn: null,
+    pick: function () {
+      var list = synth.getVoices() || [];
+      var gb = list.filter(function (v) { return /^en[-_]GB/i.test(v.lang); });
+      var pool = gb.length ? gb : list.filter(function (v) { return /^en/i.test(v.lang); });
+      var fem = pool.filter(function (v) { return /female|libby|sonia|hazel|serena|kate|stephanie|martha|amy|emma|susan|fiona/i.test(v.name); });
+      return fem[0] || pool.filter(function (v) { return /google|natural|neural|enhanced|premium/i.test(v.name); })[0] || pool[0] || null;
+    },
+    stop: function () {
+      if (!voice.out) return;
+      try { synth.cancel(); } catch (_) {}
+      if (voice.btn) { voice.btn.classList.remove('is-on'); voice.btn.setAttribute('aria-label', 'Listen to this reply'); voice.btn = null; }
+    },
+    toggle: function (text, btn) {
+      if (!voice.out) return;
+      var again = voice.btn === btn;
+      voice.stop();
+      if (again) return;
+      var t = String(text || '').replace(/https?:\/\/\S+/g, '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/£\s?(\d+)/g, '$1 pounds').trim();
+      if (!t) return;
+      var u = new SpeechSynthesisUtterance(t);
+      var v = voice.pick();
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+      u.rate = 1.02;
+      var done = function () { if (voice.btn === btn) { btn.classList.remove('is-on'); btn.setAttribute('aria-label', 'Listen to this reply'); voice.btn = null; } };
+      u.onend = done;
+      u.onerror = done;
+      voice.btn = btn;
+      btn.classList.add('is-on');
+      btn.setAttribute('aria-label', 'Stop reading');
+      synth.speak(u);
+    }
+  };
+  if (voice.out) { try { synth.getVoices(); } catch (_) {} } // starts the voice list loading
 
   var scrollDown = function () { log.scrollTop = log.scrollHeight; };
   var addRow = function (by, html) {
     var row = document.createElement('div');
     row.className = 'sarah-row ' + by;
-    row.innerHTML = (by === 'bot' ? '<span class="sarah-mini">' + AVATAR + '</span>' : '') + '<div class="sarah-msg">' + html + '</div>';
+    if (by === 'bot' && voice.out) {
+      row.innerHTML = '<span class="sarah-mini">' + AVATAR + '</span><div class="sarah-col"><div class="sarah-msg">' + html + '</div>' +
+        '<button type="button" class="sarah-say" aria-label="Listen to this reply" title="Listen">' + SPEAK + '</button></div>';
+      var sayBtn = row.querySelector('.sarah-say');
+      var msgEl = row.querySelector('.sarah-msg');
+      sayBtn.addEventListener('click', function () { voice.toggle(msgEl.textContent, sayBtn); });
+    } else {
+      row.innerHTML = (by === 'bot' ? '<span class="sarah-mini">' + AVATAR + '</span>' : '') + '<div class="sarah-msg">' + html + '</div>';
+    }
     if (typingRow && typingRow.parentNode) log.insertBefore(row, typingRow); else log.appendChild(row);
     scrollDown();
     return row;
@@ -206,7 +274,8 @@
   var addBot = function (text, keep) {
     var t = clean(text);
     if (!t) return;
-    addRow('bot', render(t));
+    var row = addRow('bot', render(t));
+    if (keep !== false && voice.auto) { voice.auto = false; var b = row.querySelector('.sarah-say'); if (b) voice.toggle(row.querySelector('.sarah-msg').textContent, b); }
     if (keep !== false) { state.msgs.push({ by: 'bot', t: t }); save(); }
   };
   var addMe = function (text) {
@@ -291,6 +360,7 @@
     input.style.height = 'auto';
     input.style.height = Math.min(input.scrollHeight + 3, 120) + 'px';
     send.disabled = !input.value.trim();
+    form.classList.toggle('is-empty', !input.value.trim());
   };
   input.addEventListener('input', grow);
   input.addEventListener('keydown', function (e) {
@@ -304,6 +374,59 @@
     grow();
     ask(t);
   });
+
+  // Voice messages: tap the mic, speak, and the words are sent when you stop talking.
+  var rec = null;
+  var heard = '';
+  var stopRec = function () { if (rec) { try { rec.stop(); } catch (_) {} } };
+  if (Rec) {
+    form.classList.add('can-talk');
+    micBtn.addEventListener('click', function () {
+      if (rec) { stopRec(); return; }
+      voice.stop();
+      heard = '';
+      rec = new Rec();
+      rec.lang = 'en-GB';
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+      var before = input.placeholder;
+      rec.onstart = function () {
+        form.classList.add('is-rec');
+        micBtn.setAttribute('aria-pressed', 'true');
+        micBtn.setAttribute('aria-label', 'Stop and send');
+        input.placeholder = 'Listening…';
+      };
+      rec.onresult = function (e) {
+        var fin = '', mid = '';
+        for (var k = 0; k < e.results.length; k++) { if (e.results[k].isFinal) fin += e.results[k][0].transcript; else mid += e.results[k][0].transcript; }
+        heard = (fin || mid).trim();
+        input.value = heard;
+        input.style.height = 'auto';
+        input.style.height = Math.min(input.scrollHeight + 3, 120) + 'px';
+      };
+      rec.onerror = function (e) {
+        if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) {
+          heard = '';
+          addRow('bot', '<p>To send a voice message, allow the microphone for this site in your browser, or type your question below.</p>');
+        }
+      };
+      rec.onend = function () {
+        rec = null;
+        form.classList.remove('is-rec');
+        micBtn.setAttribute('aria-pressed', 'false');
+        micBtn.setAttribute('aria-label', 'Send a voice message');
+        input.placeholder = before;
+        var t = heard;
+        heard = '';
+        input.value = '';
+        grow();
+        if (t) { voice.auto = voice.out; ask(t); }
+      };
+      try { rec.start(); } catch (_) { rec = null; }
+    });
+  }
+  grow();
 
   // ---------- open and close ----------
   var mobile = window.matchMedia('(max-width: 600px)');
@@ -333,6 +456,8 @@
     else closeBtn.focus({ preventScroll: true, focusVisible: false });
   };
   var close = function () {
+    stopRec();
+    voice.stop();
     box.classList.remove('is-open');
     document.documentElement.classList.remove('sarah-on');
     try { sessionStorage.removeItem('sn-sarah-open'); } catch (_) {}
