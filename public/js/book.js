@@ -26,6 +26,11 @@
       else if (engine) out = [['utm_source', engine], ['utm_medium', 'organic']];
       else out = [['utm_source', host.slice(0, 100)], ['utm_medium', 'referral']];
     }
+    // First page of the visit, and the page they came to /book from (this page when they landed here).
+    var origin = window.location.origin, from = '';
+    try { var r = new URL(document.referrer); if (r.origin === origin) from = r.pathname; } catch (e) {}
+    out.push(['landing_url', origin + (a.landing || from || window.location.pathname)]);
+    out.push(['page_url', origin + (from || window.location.pathname)]);
     return out;
   }
 

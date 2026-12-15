@@ -385,6 +385,10 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (engine) { out.utm_source = engine; out.utm_medium = 'organic'; }
       else { out.utm_source = host.slice(0, 100); out.utm_medium = 'referral'; }
     }
+    // The first page of the visit and the page the button was on, so the booking
+    // form does not report itself as where the visit started.
+    out.landing_url = location.origin + (a.landing || location.pathname);
+    out.page_url = location.origin + location.pathname;
     return out;
   };
   const ATTR_ORIGIN = 'https://app.sncleaningservices.co.uk';
