@@ -31,12 +31,12 @@
       <a href="/areas/" class="<%= currentPath.startsWith('/areas') ? 'active' : '' %>">Areas</a>
 
       <div class="nav-dropdown">
-        <a href="/about" class="<%= ['/about', '/gallery', '/contact'].includes(currentPath) || currentPath.startsWith('/why-us') || currentPath.startsWith('/blog') ? 'active' : '' %>">
+        <a href="/about" class="<%= ['/about', '/our-work', '/contact'].includes(currentPath) || currentPath.startsWith('/why-us') || currentPath.startsWith('/blog') ? 'active' : '' %>">
           About us <span class="nav-dropdown-caret">▾</span>
         </a>
         <div class="nav-dropdown-menu">
           <a href="/about">About</a>
-          <a href="/gallery">Gallery</a>
+          <a href="/our-work/">Gallery</a>
           <a href="/why-us">Why us</a>
           <a href="/blog">Blog</a>
           <a href="/contact">Contact</a>
