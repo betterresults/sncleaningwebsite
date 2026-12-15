@@ -89,7 +89,7 @@ module.exports = {
         ...urgency.faqsFor('end-of-tenancy-cleaning').map((faq) => ({ q: faq.question, a: faq.answer })),
         {
           q: "How do you get the keys if I've already moved out?",
-          a: "We can collect and return the keys from your office, a neighbour or another place nearby. Within one mile of the property it's free, up to three miles is £15 and up to five miles is £25. If the keys are further away, get in touch first."
+          a: "We can collect and return the keys from your office, a neighbour or another place nearby. Key collection within one mile of the property is included, up to three miles is £15 and up to five miles is £25. If the keys are further away, get in touch first."
         }
       ]
     },

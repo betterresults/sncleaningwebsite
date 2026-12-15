@@ -55,13 +55,13 @@ const PAGES = {
       {
         caption: 'Hourly rates per cleaner',
         columns: ['Type of clean', 'Your hoover and mop', 'We bring equipment'],
-        rows: [['Check in and check out', '£26', '£28'], ['Mid stay', '£24', '£26'], ['Refresh clean', '£23', '£25'], ['One off clean', '£29', '£35']],
+        rows: [['Check in and check out', '£25', '£28'], ['Mid stay', '£24', '£26'], ['Refresh clean', '£23', '£25'], ['One off clean', '£29', '£35']],
         note: equipmentNote
       }
     ],
     facts: ['2 hour minimum a visit', 'Cleaning products included', 'Beds made and bathrooms reset', 'No VAT added'],
     faqs: [
-      { q: 'How much is a changeover for a one bedroom flat?', a: 'Most one bedroom changeovers take 2 to 3 hours. At £26 an hour with your hoover and mop, 2 hours is £52 and 3 hours is £78. The booking form shows the exact total before you confirm.' },
+      { q: 'How much is a changeover for a one bedroom flat?', a: 'Most one bedroom changeovers take 2 to 3 hours. At £25 an hour with your hoover and mop, 2 hours is £50 and 3 hours is £75. The booking form shows the exact total before you confirm.' },
       { q: 'What is the difference between a changeover and a refresh clean?', a: 'A check in and check out clean gets the whole property ready for the next guest. A refresh clean is for a property that was already cleaned but has stood empty for a while, so it only needs dusting, floors and a wipe of the kitchen and bathroom.' },
       { q: 'Is there a minimum number of hours?', a: 'Yes, every Airbnb visit is at least 2 hours.' },
       { q: 'Do your prices include VAT?', a: 'SN Cleaning Services is not VAT registered, so there is no VAT to add.' }

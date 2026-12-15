@@ -116,7 +116,8 @@ const extras = [
     group: 'Waste removal',
     why: 'For anything left behind that the landlord expects gone.',
     items: [
-      { label: 'Household waste', price: 89 },
+      { label: 'Waste removal, up to 10 bin bags', price: 49 },
+      { label: 'Waste removal, up to 20 bin bags', price: 89 },
       { label: 'Small van load', price: 169 }
     ]
   },
@@ -160,10 +161,9 @@ const extras = [
   }
 ];
 
-// Same day booking fee confirmed by the manager on 15 Dec 2026 (bot task 72): £49.
-// The Sunday charge stays at its current £50 until the manager confirms it separately.
+// Same day, Sunday or bank holiday booking fee: £49, added once (the manager, 15 Dec 2026, bot task 74).
+// Replaces the separate Sunday £50 line.
 const sameDayFee = 49;
-const sundayExtra = 50;
 
 // One short answer per home size (Silvia, 24 Nov 2026: two prices, unfurnished and furnished).
 const sizeAnswers = [
@@ -227,14 +227,14 @@ const faqs = [
   { q: 'Do your prices include VAT?', a: 'SN Cleaning Services is not VAT registered, so there is no VAT to add. The price you see is the price you pay.' },
   { q: 'Do you do same day cleans?', a: 'Yes. Same day cleans or urgent cleans when a team is free. Get in touch or book online and we will tell you what we can do for your dates.' },
   { q: 'When do I pay?', a: 'You add your card when you book. 48 hours before the clean the amount is authorised on your card, and it is only charged once the job is completed.' },
-  { q: 'Can you collect and return the keys?', a: 'Yes. Within one mile of the property it is free, up to three miles £15 and up to five miles £25. Further than that, get in touch first.' },
+  { q: 'Can you collect and return the keys?', a: 'Yes. Key collection within one mile of the property is included, up to three miles is £15 and up to five miles is £25. Further than that, get in touch first.' },
   { q: 'What if the agent says something is not clean enough?', a: 'Tell us through your account or on WhatsApp within 7 days, ideally with photos, and we come back and clean it again at no extra cost. Our deposit back guarantee covers everything related to the clean you booked.' },
   { q: 'Is professional carpet cleaning included?', a: "Carpets are vacuumed as standard. Professional carpet cleaning is separate, because not every home has carpets and not every agent asks for it. If yours does, add it when you book: from £45 for a single bedroom when it's done with your end of tenancy clean." },
   { q: 'Do I have to pay for a professional clean when I move out?', a: "No. Since the Tenant Fees Act 2019 a landlord in England can't make you pay for a professional clean. But you have to hand the home back as clean as it was at check in, allowing for fair wear and tear, or the landlord can claim cleaning costs from your deposit.", source: { name: 'GOV.UK Tenant Fees Act 2019 guidance', url: 'https://www.gov.uk/government/publications/tenant-fees-act-2019-guidance' } }
 ];
 
 module.exports = {
-  flats, houses, furnishing, extraRooms, ovens, extras, sameDayFee, sundayExtra, sizeAnswers, timeGuide, examples, realJobs, faqs,
+  flats, houses, furnishing, extraRooms, ovens, extras, sameDayFee, sizeAnswers, timeGuide, examples, realJobs, faqs,
   PRICES_LAST_UPDATED,
   pricesUpdatedLabel: pricesUpdatedLabel(PRICES_LAST_UPDATED),
   PRICE_LOW,

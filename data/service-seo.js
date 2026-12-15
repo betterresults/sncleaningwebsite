@@ -121,7 +121,7 @@ module.exports = {
         items: [
           {
             name: 'Check in and check out clean',
-            price: '£26 per hour',
+            price: '£25 per hour',
             text: 'Your guest has left and the next one is on the way. We clean the whole property, make the beds, reset the bathroom and kitchen, empty the bins and check for anything left behind or damaged, so it is ready for the next guest.'
           },
           {
@@ -139,8 +139,7 @@ module.exports = {
             price: '£29 per hour',
             text: 'Guests have stayed for a longer period and a normal changeover is not enough. We clean top to bottom and spend longer on limescale, kitchen grease, skirting boards and the places a quick clean misses.'
           }
-        ],
-        footer: 'Several properties? Check in and check out cleans come down to £25 per hour when we look after more than one of your properties.'
+        ]
       }
     ],
     guide: [
@@ -167,7 +166,7 @@ module.exports = {
       {
         h: 'How much does Airbnb cleaning cost?',
         p: [
-          'You pay by the hour, per cleaner, with a minimum of 2 hours a visit, so a studio or a one bedroom let only pays for the time it needs. The price depends on the type of clean: see the price list for what each one covers. Hosts with several properties pay £25 an hour for check in and check out cleans. Click Get a quote and the booking form shows your exact price before you confirm.'
+          'You pay by the hour, per cleaner, with a minimum of 2 hours a visit, so a studio or a one bedroom let only pays for the time it needs. The price depends on the type of clean: see the price list for what each one covers. Check in and check out cleans are £25 an hour. Click Get a quote and the booking form shows your exact price before you confirm.'
         ]
       },
       {
@@ -193,7 +192,7 @@ module.exports = {
     extraFaqs: [
       {
         question: 'How much is an Airbnb cleaner per hour?',
-        answer: 'A check in and check out clean is £26 an hour for one property and £25 an hour if we clean several of your properties. Mid stay cleans are £24, refresh cleans £23 and a deep clean after a long stay £29 an hour. Prices are per cleaner, include professional cleaning products and have a 2 hour minimum.'
+        answer: 'A check in and check out clean is £25 an hour. Mid stay cleans are £24, refresh cleans £23 and a deep clean after a long stay £29 an hour. Prices are per cleaner, include professional cleaning products and have a 2 hour minimum.'
       },
       {
         question: 'Do you clean Airbnb properties in Essex as well as London?',

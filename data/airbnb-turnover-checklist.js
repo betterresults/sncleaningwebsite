@@ -125,7 +125,7 @@ const faqs = [
   },
   {
     q: 'How much does Airbnb turnover cleaning cost?',
-    a: 'You pay by the hour, per cleaner, and cleaning products are included. There is a 2 hour minimum. SN Cleaning Services is not VAT registered, so there is no VAT to add. A check in and check out turnover is from £26 an hour, or £25 an hour for hosts with several properties. A mid stay clean is £24 an hour, a refresh is £23 an hour, and a deep clean after a long stay is £29 an hour. A vacuum and mop are available on request. The booking form shows the exact price before you confirm, and payment is authorised before the clean.'
+    a: 'You pay by the hour, per cleaner, and cleaning products are included. There is a 2 hour minimum. SN Cleaning Services is not VAT registered, so there is no VAT to add. A check in and check out turnover is from £25 an hour. A mid stay clean is £24 an hour, a refresh is £23 an hour, and a deep clean after a long stay is £29 an hour. A vacuum and mop are available on request. The booking form shows the exact price before you confirm, and payment is authorised before the clean.'
   },
   {
     q: 'How do linen, keys, restocking and damage photos work?',

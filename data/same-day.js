@@ -60,7 +60,7 @@ const PAGES = [
       {
         h: 'What do I need to have ready?',
         p: [
-          'The property should be empty of belongings, with the electricity on, the boiler working for hot water, and the fridge and freezer switched off and defrosting. You do not need to be there. We collect and return keys free within one mile of the property, and further afield for a small charge agreed with you first.'
+          'The property should be empty of belongings, with the electricity on, the boiler working for hot water, and the fridge and freezer switched off and defrosting. You do not need to be there. Key collection and return within one mile of the property is included, and further afield for a small charge agreed with you first.'
         ]
       },
       {
@@ -329,7 +329,7 @@ const PAGES = [
       {
         h: 'Can you cover my regular cleaner at short notice?',
         p: [
-          'Yes, that is one of the most common urgent calls we get. One visit is fine, and if it works well many hosts move their regular changeovers to us. Hosts with several properties get a slightly lower hourly rate, shown on the Airbnb cleaning page.'
+          'Yes, that is one of the most common urgent calls we get. One visit is fine, and if it works well many hosts move their regular changeovers to us.'
         ]
       }
     ],

@@ -54,7 +54,7 @@ const seed = [
 <h2>The 7 day re clean guarantee</h2>
 <p>The re clean guarantee is 7 days on an empty end of tenancy clean, because the home is empty and the agent or landlord needs time to inspect. Tell us within 7 days, through your account or on WhatsApp, ideally with a photo or the agent's note. We come back and clean that area again for free.</p>
 <p>The deposit back guarantee covers the clean you booked. If the agent says an area we cleaned is not clean enough, we return and clean it again at no extra cost. It covers what was booked. It does not cover a service you did not book. The standard clean includes vacuuming the carpets, so if the agent asks for professional carpet cleaning and it was not booked, that is not covered.</p>
-<p>Key collection is free within one mile of the property, £15 up to three miles and £25 up to five miles. There is no VAT to add, because SN Cleaning Services is not VAT registered.</p>
+<p>Key collection within one mile of the property is included, £15 up to three miles and £25 up to five miles. There is no VAT to add, because SN Cleaning Services is not VAT registered.</p>
 <p>Work through the <a href="/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a> before the inspection if you want the room by room list in your hands. <a href="/end-of-tenancy-cleaning/">See what our end of tenancy clean covers</a>, or <a href="/contact/">send the postcode and checkout date</a> and we will come back with a price.</p>
 `
   },
@@ -105,7 +105,7 @@ const seed = [
 
 <h2>What is not in a from price</h2>
 <p>The oven is included in our end of tenancy clean. Your price depends on the number of bedrooms and bathrooms and your oven type. Professional carpet cleaning is an add on you choose. Carpets are vacuumed on an end of tenancy clean. A professional carpet clean is a separate service, added when you want it or booked on its own, as with our <a href="/carpet-cleaning-services/havering/">carpet cleaning in Havering</a>.</p>
-<p>Keys are separate from the clean itself: collection and return is free within one mile of the property, £15 up to three miles, and £25 up to five miles. Further than that, get in touch first.</p>
+<p>Keys are separate from the clean itself: collection and return within one mile of the property is included, £15 up to three miles, and £25 up to five miles. Further than that, get in touch first.</p>
 
 <h2>Domestic and deep clean quotes are per hour</h2>
 <p>Domestic cleaning and deep cleaning are not priced from a size list. They are quoted per hour. Domestic cleaning starts from £23 an hour, with a 3 hour minimum, and cleaning products are included. Deep cleaning starts from £27 an hour, the same from rate whether you book <a href="/deep-house-cleaning/havering/upminster/">deep cleaning in Upminster</a> or <a href="/deep-house-cleaning/islington/">deep cleaning in Islington</a>. There is no separate prices page for those two. The booking form quotes the visit from the hours you choose, and you see the figure before you confirm. A regular weekly or fortnightly visit can cost less per hour than a one off, because we already know the property. The form shows the exact price either way.</p>

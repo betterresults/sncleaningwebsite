@@ -48,9 +48,9 @@ s += [Paragraph('Oven', h2), table([[o['label'], money(o['price'])] for o in dat
 for g in data['extras']:
     s += [Paragraph(g['group'], h2), table([[i['label'], money(i['price'])] for i in g['items']], [100*mm, 30*mm], header=False)]
 s += [Paragraph('Good to know', h2),
-      Paragraph('Same day booking fee: %s. Sunday clean: %s extra. In London the Congestion Charge (inside the zone) and parking fees are added on top. '
+      Paragraph('Same day, Sunday or bank holiday booking fee: %s. In London the Congestion Charge (inside the zone) and parking fees are added on top. '
                 'You add your card when you book; the amount is authorised 48 hours before the clean and charged once the job is done. '
-                'Key collection: free within one mile, £15 up to three miles, £25 up to five miles. Outside windows are not included.' % (money(data['sameDayFee']), money(data['sundayExtra'])), body),
+                'Key collection within one mile is included, £15 up to three miles, £25 up to five miles. Outside windows are not included.' % money(data['sameDayFee']), body),
       Spacer(1, 6),
       Paragraph('Get your exact price and book online at sncleaningservices.co.uk, call 020 3835 5033 or email info@sncleaningservices.co.uk.', body)]
 doc.build(s)
