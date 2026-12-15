@@ -26,12 +26,12 @@
 
   var css = [
     '.sarah{--s-teal:#1f6b66;--s-teal-2:#2c7d79;--s-deep:#1d3f3b;--s-ink:#2c3a36;--s-muted:#56645f;--s-bot:#eef2f1;--s-line:#e3e9e7;--s-bg:#fff;--s-gold:#f4a300;--s-online:#3ccf7a;',
-    'position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:1000;width:392px;height:min(640px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--s-bg);border-radius:20px;overflow:hidden;',
+    'position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:1000;width:392px;height:min(560px,calc(100dvh - 280px));min-height:min(440px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--s-bg);border-radius:20px;overflow:hidden;',
     'box-shadow:0 24px 60px -16px rgba(20,48,44,.45),0 0 0 1px rgba(20,48,44,.08);font-family:Inter,system-ui,sans-serif;color:var(--s-ink);',
     'opacity:0;transform:translateY(16px) scale(.97);transform-origin:bottom right;visibility:hidden;transition:opacity .22s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}',
     '.sarah.is-open{opacity:1;transform:none;visibility:visible;transition:opacity .22s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}',
     '.sarah *{box-sizing:border-box}',
-    '.sarah-head{flex:none;display:flex;align-items:center;gap:12px;padding:14px 10px 14px 16px;background:var(--s-teal);color:#fff}',
+    '.sarah-head{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:12px;padding:14px 10px 14px 16px;background:var(--s-teal);color:#fff;box-shadow:0 8px 14px -10px rgba(20,48,44,.5)}',
     '.sarah-av{position:relative;flex:none;width:44px;height:44px}',
     '.sarah-av svg{display:block;width:100%;height:100%}',
     '.sarah-av::after{content:"";position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--s-online);box-shadow:0 0 0 2.5px var(--s-teal)}',
@@ -42,7 +42,8 @@
     '.sarah-x:hover{background:rgba(255,255,255,.14)}',
     '.sarah-x:focus-visible{outline:2px solid #fff;outline-offset:-4px}',
     '.sarah-x svg{width:22px;height:22px}',
-    '.sarah-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 14px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}',
+    '.sarah-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 14px 8px;display:flex;flex-direction:column;gap:10px;scroll-padding-top:14px}',
+    '.sarah-log.is-up{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.25) 12px,#000 40px);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.25) 12px,#000 40px)}',
     '.sarah-row{display:flex;align-items:flex-end;gap:8px;max-width:100%}',
     '.sarah-row.me{justify-content:flex-end}',
     '.sarah-mini{flex:none;width:28px;height:28px}',
@@ -88,9 +89,10 @@
     '.sarah-say:hover{background:var(--s-bot);color:var(--s-teal)}.sarah-say:focus-visible{outline:2px solid var(--s-deep);outline-offset:1px}',
     '.sarah-say svg{width:18px;height:18px}.sarah-say .i-stop{display:none}.sarah-say.is-on{color:var(--s-teal)}.sarah-say.is-on .i-play{display:none}.sarah-say.is-on .i-stop{display:block}',
     'html.sarah-on .snc{visibility:hidden}',
+    '@media (min-width:601px){html.sarah-on body{padding-bottom:min(580px,calc(100dvh - 260px))}}',
     '@media (max-width:600px){.sarah{inset:0 0 auto 0;right:0;bottom:auto;width:100%;height:var(--sarah-vh,100dvh);border-radius:0;transform:translateY(24px)}',
     '.sarah.is-open{transform:none}.sarah-head{padding-top:calc(12px + env(safe-area-inset-top,0px))}.sarah-msg{max-width:86%}.sarah-col{max-width:calc(86% + 34px)}html.sarah-on,html.sarah-on body{overflow:hidden}}',
-    '@media (prefers-reduced-motion:reduce){.sarah,.sarah.is-open{transition:none;transform:none}.sarah-typing i,.is-rec .sarah-mic::before{animation:none;opacity:.6}.sarah-log{scroll-behavior:auto}}',
+    '@media (prefers-reduced-motion:reduce){.sarah,.sarah.is-open{transition:none;transform:none}.sarah-typing i,.is-rec .sarah-mic::before{animation:none;opacity:.6}}',
     '@media print{.sarah{display:none!important}}'
   ].join('');
 
@@ -254,7 +256,32 @@
   };
   if (voice.out) { try { synth.getVoices(); } catch (_) {} } // starts the voice list loading
 
-  var scrollDown = function () { log.scrollTop = log.scrollHeight; };
+  // Newest message in view: a short one sits at the bottom; a long reply opens at its first line,
+  // never cut under the header. The target is kept while the window settles (opening, phone bars).
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var target = null;
+  var go = function (top, smooth) {
+    top = Math.max(0, Math.min(top, log.scrollHeight - log.clientHeight));
+    if (smooth && !still.matches && log.scrollTo) log.scrollTo({ top: top, behavior: 'smooth' }); else log.scrollTop = top;
+  };
+  var place = function (smooth) {
+    if (target === false) return; // the visitor scrolled: leave the list where they put it
+    var row = target && target.parentNode === log ? target : null;
+    var end = log.scrollHeight - log.clientHeight;
+    if (!row) return go(end, smooth);
+    var top = row.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 14;
+    go(Math.min(top, end), smooth);
+  };
+  var scrollDown = function (smooth) { target = null; place(smooth); };
+  var showRow = function (row, smooth) { target = row; place(smooth); };
+  var settle = function () {
+    place(false);
+    requestAnimationFrame(function () { place(false); requestAnimationFrame(function () { place(false); }); });
+    setTimeout(function () { place(false); }, 360);
+  };
+  // Older messages above fade out under the header instead of looking cut off.
+  log.addEventListener('scroll', function () { log.classList.toggle('is-up', log.scrollTop > 4); }, { passive: true });
+  ['wheel', 'touchmove'].forEach(function (ev) { log.addEventListener(ev, function () { target = false; }, { passive: true }); });
   var addRow = function (by, html) {
     var row = document.createElement('div');
     row.className = 'sarah-row ' + by;
@@ -268,7 +295,7 @@
       row.innerHTML = (by === 'bot' ? '<span class="sarah-mini">' + AVATAR + '</span>' : '') + '<div class="sarah-msg">' + html + '</div>';
     }
     if (typingRow && typingRow.parentNode) log.insertBefore(row, typingRow); else log.appendChild(row);
-    scrollDown();
+    if (by === 'bot') showRow(row, true); else scrollDown(true);
     return row;
   };
   var addBot = function (text, keep) {
@@ -302,7 +329,7 @@
       typingRow.className = 'sarah-row bot';
       typingRow.innerHTML = '<span class="sarah-mini">' + AVATAR + '</span><div class="sarah-msg sarah-typing" aria-label="Sarah AI is typing"><i></i><i></i><i></i></div>';
       log.appendChild(typingRow);
-      scrollDown();
+      scrollDown(true);
     } else if (!on && typingRow) {
       typingRow.remove();
       typingRow = null;
@@ -436,7 +463,7 @@
     var vv = window.visualViewport;
     box.style.setProperty('--sarah-vh', Math.round(vv.height) + 'px');
     box.style.top = Math.round(vv.offsetTop) + 'px';
-    scrollDown();
+    place(false);
   };
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', function () { if (box.classList.contains('is-open')) fit(); });
@@ -449,7 +476,9 @@
     box.classList.add('is-open');
     box.setAttribute('aria-modal', mobile.matches ? 'true' : 'false');
     fit();
-    scrollDown();
+    var rows = log.querySelectorAll('.sarah-row');
+    if (state.msgs.length && rows.length) showRow(rows[rows.length - 1], false); else scrollDown(false);
+    settle();
     try { sessionStorage.setItem('sn-sarah-open', '1'); } catch (_) {}
     connect();
     if (!mobile.matches) setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
