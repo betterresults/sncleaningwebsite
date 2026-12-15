@@ -65,3 +65,7 @@ The Superpowers skills are committed in `.claude/skills/` too. Use them like thi
 2. systematic-debugging for any bug, instead of guessing.
 3. verification-before-completion before saying anything is done: check it live.
 4. Skip the parts that don't fit a website: no git worktrees or feature branches where this file says to publish straight to live.
+
+## Finding new skills
+
+find-skills (Vercel, MIT) is committed in `.claude/skills/`. When a task needs a skill this repo doesn't have, use it to search the open skills directory (skills.sh), check install counts and the source before recommending one, and ask Silvia before installing anything new.
