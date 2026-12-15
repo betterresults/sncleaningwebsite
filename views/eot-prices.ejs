@@ -182,7 +182,7 @@
     <% p.faqs.forEach(function (f, i) { %>
       <details class="h-faq-item"<%= i === 0 ? ' open' : '' %>>
         <summary><h3><%= f.q %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
-        <p><%= f.a %><% if (f.source) { %> Source: <a href="<%= f.source.url %>" rel="noopener" target="_blank"><%= f.source.name %></a>.<% } %></p>
+        <p><%- linkifyInternal(f.a) %><% if (f.source) { %> Source: <a href="<%= f.source.url %>" rel="noopener" target="_blank"><%= f.source.name %></a>.<% } %></p>
       </details>
     <% }); %>
   </div>

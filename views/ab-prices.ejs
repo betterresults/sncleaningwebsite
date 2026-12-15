@@ -164,7 +164,7 @@
     <% p.faqs.forEach(function (f, i) { %>
       <details class="h-faq-item"<%= i === 0 ? ' open' : '' %>>
         <summary><h3><%= f.q %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
-        <p><%= f.a %></p>
+        <p><%- linkifyInternal(f.a) %></p>
       </details>
     <% }); %>
   </div>

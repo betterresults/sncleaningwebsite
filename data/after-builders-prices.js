@@ -63,7 +63,7 @@ const faqs = [
   { q: 'What is included in an after builders clean?', a: 'Building dust removed from walls, skirting boards, light fittings, vents and sills, kitchen and bathroom fixtures, cabinets and drawers cleaned inside and out, floors vacuumed and mopped, internal windows and frames cleaned, and paint splashes and tape residue removed where possible.' },
   { q: 'Is waste removal included?', a: 'Packaging and small debris are cleared. Larger waste can be added: waste removal, up to 10 bin bags £49, waste removal, up to 20 bin bags £89, or a small van load £169.' },
   { q: 'What if something is missed?', a: 'Tell us through your account or on WhatsApp. For an empty home you have 7 days, and for a home people live in 24 hours, and we come back to clean it again at no extra cost.' },
-  { q: 'Are the prices the same in London and Essex?', a: 'Yes. In London the Congestion Charge (if the home is in the zone) and any parking fees are added on top. In Essex we can usually find free parking.' },
+  { q: 'Are the prices the same in London and Essex?', a: 'Yes. For [after builders cleaning in London](/after-builders-cleaning/london/), the Congestion Charge (if the home is in the zone) and any parking fees are added on top. For [after builders cleaning in Essex](/after-builders-cleaning/essex/), we can usually find free parking.' },
   { q: 'Do your prices include VAT?', a: 'SN Cleaning Services is not VAT registered, so there is no VAT to add.' }
 ];
 

@@ -839,7 +839,7 @@ app.get('/about', (req, res) => {
   };
   res.render('about', {
     glance,
-    title: 'About Us | 12 Years Cleaning London & Essex',
+    title: 'About SN Cleaning Services | Home Cleaners London & Essex',
     metaDescription:
       'SN Cleaning Services has cleaned London and Essex homes for 12 years. Insured, DBS checked team, and a free re clean guarantee.',
     breadcrumbs,
