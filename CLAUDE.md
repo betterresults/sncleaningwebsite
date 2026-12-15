@@ -27,11 +27,12 @@ Nine free skills help make pages look premium and not AI made, and check they wo
 
 ## Silvia's own skills (SEO, conversion, voice)
 
-Silvia's own skills are committed in `.claude/skills/` too, so every session has them: on-page-seo (with its site profiles and page checklist), seo-geo-aeo, website-conversion, sn-cleaning-conversion, buyer-psychology-and-objections, humanizer, sn-cleaning-website-agent and off-page-seo.
+Silvia's own skills are committed in `.claude/skills/`, so everyone who works on this site has them: on-page-seo, off-page-seo, seo-geo-aeo, website-conversion, buyer-psychology-and-objections, humanizer, grill-me, irresistible-offer-creator, creative-thinking, sn-cleaning-conversion, sn-cleaning-website-agent, sn-cleaning-services-quote, google-business-profile.
 
-1. Before writing or rewriting any page text, title or meta description, use on-page-seo with the SN Cleaning Services site profile, sn-cleaning-conversion and website-conversion, buyer-psychology-and-objections and seo-geo-aeo, and run humanizer as the last pass. Pass their key rules to any helper agent that writes pages.
-2. The site rules in sn-cleaning-website-agent and the SN Cleaning Services knowledge base win over the general skills.
-3. If a copy of one of these skills from Silvia's account is also loaded in the session, the account copy is newer: use it, and refresh the repo copies with `sh .claude/sync-own-skills.sh`, then commit.
+1. At the start of every session, before doing anything on the site, load on-page-seo (with the SN Cleaning Services site profile), sn-cleaning-conversion and website-conversion and buyer-psychology-and-objections. Load the others when the task needs them.
+2. Before writing or rewriting any page text, title or meta description, follow on-page-seo's page recipe and final checklist, and run humanizer as the last pass. Pass their key rules to any helper agent that writes pages.
+3. Site rules in this file and in the business brain win over the general skills.
+4. If a copy of one of these skills from Silvia's account is also loaded in the session, the account copy is newer: use it, refresh the repo copies with `sh .claude/sync-own-skills.sh`, then commit.
 
 ## Superpowers (obra, MIT)
 

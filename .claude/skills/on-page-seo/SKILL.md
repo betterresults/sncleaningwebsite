@@ -1,6 +1,6 @@
 ---
 name: "on-page-seo"
-description: 'Use for every on page SEO job on Silvia''s websites (sncleaningservices.co.uk, snclean.co.uk, dilvon.com, myzone.life): writing a new page, rebuilding or improving a page, auditing a page or the site, the daily on page run, keyword research and mapping, titles and metas, location and service area pages, internal links, schema, cannibalisation, technical checks, indexing, AI search (ChatGPT, Google AI Overviews, Perplexity) and briefs for the website builder. Any AI writing a page for these sites must follow its build recipe so the page is made for Google, local search and AI search from the start, and must pass its final checklist before publishing.'
+description: 'Use for every on page SEO job on Silvia''s websites (sncleaningservices.co.uk, snclean.co.uk, dilvon.com, myzone.life): writing a new page, rebuilding or improving a page, auditing a page or the site, the quarterly site audit, the daily on page run, the weekly keyword plan and Search Console review, keyword research and mapping, titles and metas, location and service area pages, internal links, schema, cannibalisation, technical checks, indexing, AI search (ChatGPT, Google AI Overviews, Perplexity) and briefs for the website builder. Any AI writing a page for these sites must follow its build recipe so the page is made for Google, local search and AI search from the start, and must pass its final checklist before publishing.'
 ---
 
 # On page SEO (all of Silvia's websites)
@@ -13,6 +13,7 @@ This file is the method. Detail lives in the reference files, one level down:
 4. `references/cannibalisation-and-technical.md` cannibalisation audit (with and without Search Console), technical audit, indexing
 5. `references/page-checklist.md` the pass or fail check before any page goes live
 6. `references/example-location-page.md` a worked outline for "end of tenancy cleaning Chelmsford"
+7. `references/playbooks/` five step by step playbooks for the recurring jobs (see "Playbooks" below)
 
 ## Step 0: Load the site profile
 
@@ -36,6 +37,20 @@ Ask Silvia first only when a change would delete a page, change a URL, change pr
 **Publishing.** Changes to Silvia's websites go straight to live: the builder commits to `main` and pushes so Netlify deploys, after the build passes with no broken links and the checks run, then checks the live page. Never leave finished work waiting on a branch. For dilvon.com, follow the profile on who builds; only the marketing website is ever touched, never the Dilvon app or platform code.
 
 **Design.** When a page's look changes, the builder uses impeccable, taste-skill and hallmark, runs unslop on anything that looks AI made, and tests with webapp-testing on mobile and desktop (click the buttons, fill the quote or booking form without submitting a real booking). Keep the site's current look. Speed first: no heavy scripts at page start, CSS motion only, reduced motion respected.
+
+## Playbooks: pick the one for the job
+
+This skill is shared by every on page SEO bot. It says HOW to do each job. Each bot's own task list (which job, when, for which site) lives in that bot's own instructions or memory, not here.
+
+| Job | Open |
+|---|---|
+| Weekly keyword research by service and area, top 3 competitor check, missing money pages, ranked weekly plan | `references/playbooks/keyword-plan.md` |
+| Weekly Search Console review: striking distance, weak click through, falling pages, cannibalisation, money pages not indexed | `references/playbooks/search-console-review.md` (detail in `search-console-review-detail.md`) |
+| Daily technical and indexing check, and the deeper monthly technical check | `references/playbooks/technical-checks.md` |
+| Improving one page and writing the brief for the builder, then checking it live | `references/playbooks/page-improve.md` |
+| Full site audit every 3 months, or diagnosing a drop in traffic, rankings or bookings | `references/playbooks/site-audit.md` (detail in `site-audit-detail.md`) |
+
+Open only the playbook for the job in hand. Every playbook ranks work by booking potential (money pages first) and ends in a short action list, not a long report.
 
 ## Goal and scoreboard
 
@@ -198,5 +213,7 @@ Warm, confident, practical British English, one person talking to another. Concr
 8. Mark planned work (indexing, fixes) as done before it really went through.
 
 ## Credits
+
+The five playbooks are adapted from MIT licensed skills: seo-plan, seo-technical and seo-page from AgriciDaniel/claude-seo; seo-optimizing from naveedharri/benai-skills (BenAI); seo-audit from coreyhaines31/marketingskills (Corey Haines). Their licences are in `references/licences/`.
 
 Parts of the AI search, cannibalisation and technical references are adapted from The Agency (github.com/msitarzewski/agency-agents, marketing division), MIT licence: AEO Foundations Architect, AI Citation Strategist, Agentic Search Optimizer and SEO Specialist. The local layer draws on the `seo-local` skill in AgriciDaniel/claude-seo (MIT licence) and on published 2026 guidance; sources are listed at the bottom of each reference file.
