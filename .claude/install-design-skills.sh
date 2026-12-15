@@ -24,6 +24,8 @@ fetch Manavarya09/design-extract a6e441460743aa0db478f01363b2c6876bbd761e extrac
 fetch Nutlope/hallmark 04977e15f3dfd6ee4b74c887dac3eb52665d6c92 hallmark
 fetch heydamir/unslop 896748a3220f50b16070b065941d9abba9e9b4f3 unslop
 
+fetch obra/superpowers 522986dabe61efd8bee711a6ffe30df679cf6195 superpowers
+
 copy /tmp/design-skills/anthropic/skills/frontend-design frontend-design
 copy /tmp/design-skills/taste/skills/taste-skill taste-skill
 copy /tmp/design-skills/impeccable/.claude/skills/impeccable impeccable
@@ -33,4 +35,7 @@ copy /tmp/design-skills/anthropic/skills/webapp-testing webapp-testing
 copy /tmp/design-skills/extract/skills/extract-design extract-design
 copy /tmp/design-skills/hallmark/skills/hallmark hallmark
 copy /tmp/design-skills/unslop/skills/unslop unslop
+
+# Superpowers (obra, MIT): planning, debugging and checking workflow
+for s in brainstorming diagnosing-superpowers dispatching-parallel-agents executing-plans finishing-a-development-branch receiving-code-review requesting-code-review subagent-driven-development systematic-debugging test-driven-development using-git-worktrees using-superpowers verification-before-completion writing-plans writing-skills; do copy /tmp/design-skills/superpowers/skills/$s $s; done
 echo "Design skills ready in $DEST"
