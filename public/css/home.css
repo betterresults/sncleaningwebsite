@@ -437,14 +437,7 @@
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
   /* Scroll-driven fade-up where supported (Chrome/Edge/Safari 26) */
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes h-rise { from { opacity: 0; transform: translateY(28px); } }
-    .h-reveal {
-      animation: h-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
+  /* No fade in on scroll (Silvia, 15 Dec 2026): sections show as they are. */
   /* Map: districts pop in west to east once the map is on screen (home.js adds .is-in) */
   .js .cov-area path { opacity: 0; transform: scale(.9); transform-box: fill-box; transform-origin: center; }
   .js .cov-map.is-in .cov-area path {
@@ -472,7 +465,7 @@
 }
 @media (max-width: 600px) {
   /* Photo shows at the top, fading into the dark panel behind the form */
-  .h-hero { padding-top: 110px; }
+  .h-hero { padding-top: 84px; }
   .h-hero-bg { height: 560px; object-position: 55% 60%; }
   .h-hero::before {
     background: linear-gradient(180deg,
@@ -913,3 +906,11 @@
   .h-hero .h-display { min-height: 2.2em; }
   .s-hero .h-display { min-height: 3.3em; }
 }
+
+/* Plan your clean: tools and checklists as one tidy list (Silvia, 15 Dec 2026) */
+.h-tools-title { margin: 0 0 24px; }
+.h-tools-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px 32px; }
+.h-tools-list li { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid var(--h-line); }
+.h-tools-list a { color: var(--h-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--h-line); text-underline-offset: 4px; transition: text-decoration-color .2s ease, color .2s ease; }
+.h-tools-list a:hover { color: var(--h-primary); text-decoration-color: currentColor; }
+.h-tools-list span { color: var(--h-muted); font-size: .92rem; }

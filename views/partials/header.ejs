@@ -45,7 +45,7 @@
 
       <div class="nav-mobile-actions">
         <% if (!(typeof hideQuoteCta !== 'undefined' && hideQuoteCta)) { %>
-        <a href="<%= bookUrl() %>" class="btn btn-primary">Get a quote</a>
+        <a href="<%= bookUrl() %>" class="btn btn-primary">Get a Free Quote</a>
         <% } %>
         <a href="<%= loginUrl %>" class="nav-mobile-link nav-login">Login</a>
         <a href="tel:<%= site.phone.replace(/\s+/g, '') %>" class="nav-mobile-link"><span class="hdr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.2-2 1.3a11 11 0 0 0 6.4 6.4l1.3-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg></span>Call <%= site.phone %></a>
@@ -59,7 +59,7 @@
       </a>
       <a href="<%= loginUrl %>" class="hdr-login">Login</a>
       <% if (!(typeof hideQuoteCta !== 'undefined' && hideQuoteCta)) { %>
-      <a href="<%= bookUrl() %>" class="btn btn-primary header-quote-btn">Get a quote</a>
+      <a href="<%= bookUrl() %>" class="btn btn-primary header-quote-btn">Get a Free Quote</a>
       <% } %>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-controls="main-nav">
         <span></span><span></span><span></span>

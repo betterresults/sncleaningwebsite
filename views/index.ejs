@@ -18,14 +18,11 @@
         Choose your service, tell us about the property and get your price online.
       </p>
       <ul class="h-hero-points">
-        <li>Our own cleaners, never subcontractors</li>
-        <li>We bring professional products to every clean</li>
         <li>Missed something? We come back and re clean it free</li>
       </ul>
       <% if (site.googleBusinessUrl) { %>
       <p class="h-rating"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google reviews</p>
       <% } %>
-      <a href="#quote" class="h-btn h-btn--primary h-hero-cta">Get a quote</a>
     </div>
 
     <!--sb:quote-form--><div class="h-quote" id="quote">
@@ -67,7 +64,7 @@
           </div>
         </div>
 
-        <button type="submit" class="h-btn h-btn--primary h-btn--block">Get my quote <span aria-hidden="true">→</span></button>
+        <button type="submit" class="h-btn h-btn--primary h-btn--block">Get a Free Quote</button>
         <%- include('partials/submit-consent') %>
       </form>
     </div><!--/sb-->
@@ -88,10 +85,9 @@
   <div class="h-wrap">
     <div class="h-head h-head--split">
       <div>
-        <p class="h-eyebrow">Our services</p>
         <h2 class="h-title">The cleans people book us for</h2>
       </div>
-      <a href="/our-services" class="h-textlink">See all services <span aria-hidden="true">→</span></a>
+      <a href="/our-services" class="h-textlink">See all services</a>
     </div>
 
     <!--sb:services--><div class="h-svc-grid<%= services.length === 5 ? ' h-svc-grid--5' : '' %>">
@@ -119,7 +115,6 @@
         <img src="/images/silvia.webp?v=<%= assetVersion %>"<%- rs('/images/silvia.webp', '(max-width: 1000px) 90vw, 560px') %> alt="Silvia Nedeva of SN Cleaning Services" loading="lazy" decoding="async" width="720" height="960" />
       </div>
       <div class="h-why-copy">
-        <p class="h-eyebrow h-eyebrow--light">Why SN</p>
         <h2 class="h-title h-title--light">A local team you can leave a key with</h2>
         <ul class="h-principles">
           <li class="h-reveal">
@@ -135,11 +130,11 @@
             <div><strong>End of tenancy that passes inspection</strong><p>We work to the checklist landlords and agents actually use. <a href="/end-of-tenancy-cleaning/prices/">See end of tenancy cleaning prices</a>.</p></div>
           </li>
           <li class="h-reveal">
-            <span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3Z"/><path d="M18.5 15.5l.8 2 2 .7-2 .7-.8 2-.8-2-2-.7 2-.7.8-2Z"/></svg></span>
+            <span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7.5 5-2.5 5 2.5-1.5-7.5"/></svg></span>
             <div><strong>Trained to a professional standard</strong><p>Not someone sent to wipe and dust, but cleaners with the knowledge and tools to get results you can see.</p></div>
           </li>
         </ul>
-        <a href="/about" class="h-textlink h-textlink--light">About the company <span aria-hidden="true">→</span></a>
+        <a href="/about" class="h-textlink h-textlink--light">About SN Cleaning Services</a>
       </div>
     </div>
   </div>
@@ -154,7 +149,6 @@
 <section class="h-section h-white h-rounded-top">
   <div class="h-wrap">
     <div class="h-head h-head--center">
-      <p class="h-eyebrow">Three simple steps</p>
       <h2 class="h-title">Getting a clean booked is easy</h2>
     </div>
     <ol class="h-steps">
@@ -174,9 +168,9 @@
         <p>Our team arrives on time with professional products, and we re clean anything missed.</p>
       </li>
     </ol>
-    <p class="h-center" style="margin-top:14px">In a hurry? See <a href="/same-day-cleaning/">same day and urgent cleaning</a>: same day cleans when a team is free, and urgent cleans depending on availability.</p>
+    <p class="h-center" style="margin-top:14px">Need a clean urgently? We do <a href="/same-day-cleaning/">urgent cleans</a> when a team is free.</p>
     <div class="h-center">
-      <a href="#quote" class="h-btn h-btn--primary">Get a quote</a>
+      <a href="#quote" class="h-btn h-btn--primary">Get a Free Quote</a>
     </div>
   </div>
 </section>
@@ -186,12 +180,11 @@
   <div class="h-wrap">
     <div class="h-head h-head--split">
       <div>
-        <p class="h-eyebrow">Google reviews</p>
         <h2 class="h-title">Trusted by homes like yours</h2>
-        <p class="h-rating h-rating--dark"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google · real reviews, word for word</p>
+        <p class="h-rating h-rating--dark"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google</p>
       </div>
       <% if (site.googleBusinessUrl) { %>
-        <a href="<%= site.googleBusinessUrl %>" class="h-textlink" target="_blank" rel="noopener">Read all reviews on Google <span aria-hidden="true">→</span></a>
+        <a href="<%= site.googleBusinessUrl %>" class="h-textlink" target="_blank" rel="noopener">Read all reviews on Google</a>
       <% } %>
     </div>
     <div class="h-reviews">
@@ -199,7 +192,7 @@
         <figure class="h-review h-reveal">
           <div class="h-stars" role="img" aria-label="<%= t.rating %> out of 5 stars"><%= '★'.repeat(t.rating) %></div>
           <blockquote>“<%= t.quote %>”</blockquote>
-          <figcaption><strong><%= t.name %></strong> · <%= t.location %></figcaption>
+          <figcaption><strong><%= t.name %></strong>, <%= t.location %></figcaption>
         </figure>
       <% }); %>
     </div>
@@ -210,7 +203,6 @@
 <section class="h-section h-white h-guarantees">
   <div class="h-wrap">
     <div class="h-head h-head--center">
-      <p class="h-eyebrow">Our guarantees</p>
       <h2 class="h-title">If something isn't right, we put it right</h2>
     </div>
     <ul class="h-steps">
@@ -228,7 +220,7 @@
       </li>
     </ul>
     <div class="h-center">
-      <a href="#quote" class="h-btn h-btn--primary">Get a quote</a>
+      <a href="#quote" class="h-btn h-btn--primary">Get a Free Quote</a>
     </div>
   </div>
 </section>
@@ -236,12 +228,16 @@
 <!-- ============ PLANNING TOOLS ============ -->
 <section class="h-section h-sand h-section--tight h-tools">
   <div class="h-wrap">
-    <p class="h-center" style="margin-top:0">Moving out? <a href="/end-of-tenancy-cleaning/prices/">See our end of tenancy cleaning prices</a> for every flat and house size.</p>
-    <p class="h-center" style="margin-top:12px">Not sure how long a clean will take? Try our <a href="/house-cleaning-time-calculator/">house cleaning time calculator</a>, or price a move out clean with the <a href="/end-of-tenancy-cleaning-cost-calculator/">end of tenancy cleaning cost calculator</a>.</p>
-    <p class="h-center" style="margin-top:12px">Cleaning carpets, sofas or mattresses? Try our <a href="/carpet-cleaning-cost-calculator/">carpet cleaning cost calculator</a>.</p>
-    <p class="h-center" style="margin-top:12px">Hosting a short let? Use our <a href="/airbnb-turnover-cleaning-checklist/">Airbnb turnover cleaning checklist</a>.</p>
-    <p class="h-center" style="margin-top:12px">Finishing a renovation? Use our <a href="/after-builders-cleaning-checklist/">after builders cleaning checklist</a>.</p>
-    <p class="h-center" style="margin-top:12px">Planning a deep or spring clean? Use our <a href="/deep-cleaning-checklist/">deep cleaning checklist</a>.</p>
+    <h2 class="h-title h-tools-title">Plan your clean</h2>
+    <ul class="h-tools-list">
+      <li><a href="/end-of-tenancy-cleaning/prices/">End of tenancy cleaning prices</a><span>Every flat and house size</span></li>
+      <li><a href="/end-of-tenancy-cleaning-cost-calculator/">End of tenancy cleaning cost calculator</a><span>Price a move out clean</span></li>
+      <li><a href="/house-cleaning-time-calculator/">House cleaning time calculator</a><span>How long your clean will take</span></li>
+      <li><a href="/carpet-cleaning-cost-calculator/">Carpet cleaning cost calculator</a><span>Carpets, sofas and mattresses</span></li>
+      <li><a href="/airbnb-turnover-cleaning-checklist/">Airbnb turnover cleaning checklist</a><span>For short let hosts</span></li>
+      <li><a href="/after-builders-cleaning-checklist/">After builders cleaning checklist</a><span>When the renovation is finished</span></li>
+      <li><a href="/deep-cleaning-checklist/">Deep cleaning checklist</a><span>For a deep or spring clean</span></li>
+    </ul>
   </div>
 </section>
 
@@ -249,14 +245,13 @@
 <section class="h-section h-white" id="areas">
   <div class="h-wrap h-cov">
     <div class="h-cov-copy">
-      <p class="h-eyebrow">Areas we cover</p>
       <h2 class="h-title">Across London and Essex, close to home</h2>
       <div class="h-cov-stats">
         <div><strong>32</strong><span>London boroughs</span></div>
         <div><strong>7</strong><span>Essex areas</span></div>
       </div>
-      <p class="h-cov-hint">Tap an area on the map to see our local page. Not sure if we cover you? Send your postcode and we'll tell you.</p>
-      <a href="#quote" class="h-btn h-btn--primary">Check your postcode</a>
+      <p class="h-cov-hint">Tap an area on the map to see our local page. Not sure if we cover you? Put your postcode in the quote form and we'll tell you.</p>
+      <a href="#quote" class="h-btn h-btn--primary">Get a Free Quote</a>
       <ul class="h-legend" aria-hidden="true">
         <li><span class="h-swatch h-swatch--london"></span>London</li>
         <li><span class="h-swatch h-swatch--essex"></span>Essex</li>
@@ -275,7 +270,6 @@
 <section class="h-section h-sand">
   <div class="h-wrap h-faq-wrap">
     <div class="h-head">
-      <p class="h-eyebrow">FAQs</p>
       <h2 class="h-title">Before you book</h2>
     </div>
     <div class="h-faq">
@@ -298,7 +292,7 @@
         <h2 class="h-title h-title--light">Ready for a cleaner home?</h2>
         <p>Choose your service, add a few details about the property and get your price online.</p>
       </div>
-      <a href="<%= bookUrl() %>" class="h-btn h-btn--light">Get a quote</a>
+      <a href="<%= bookUrl() %>" class="h-btn h-btn--light">Get a Free Quote</a>
     </div>
   </div>
 </section>
