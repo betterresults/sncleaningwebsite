@@ -1612,3 +1612,11 @@ body:not(.no-sticky) .wa-float { bottom: calc(92px + env(safe-area-inset-bottom,
 .hdr-login { font-size: .86rem; font-weight: 600; color: var(--color-muted); padding: 8px 4px; white-space: nowrap; text-decoration: none; }
 .hdr-login:hover, .hdr-login:focus-visible { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1040px) { .hdr-login { display: none; } }
+
+/* Website chat bubble (Insighto, loads only after cookies are accepted): main.js measures
+   our WhatsApp button and quote bar and lifts the closed bubble just above them, and it is
+   hidden while the cookie banner is open again. The open chat window keeps its own place. */
+[data-sn-chat].sn-chat-lift { right: 20px !important; left: auto !important; top: auto !important; bottom: var(--sn-chat-b, 96px) !important; transform: none !important; }
+@media (max-width: 600px) { [data-sn-chat].sn-chat-lift { right: 14px !important; } }
+.sn-cookie-open [data-sn-chat].sn-chat-lift { visibility: hidden !important; }
+@media print { [data-sn-chat] { display: none !important; } }

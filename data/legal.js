@@ -2,7 +2,7 @@
 // Plain HTML content rendered by views/legal.ejs. Keep every statement true to
 // how the site and business actually work; update the "Last updated" date when editing.
 const UPDATED = '27 September 2026';
-const PRIVACY_UPDATED = '26 November 2026';
+const PRIVACY_UPDATED = '15 December 2026';
 const EMAIL = 'info@sncleaningservices.co.uk';
 
 module.exports = {
@@ -48,6 +48,7 @@ module.exports = {
   <li><strong>Our booking system:</strong> stores the bookings made through our online booking form so we can manage your clean.</li>
   <li><strong>Our invoicing software:</strong> used to create quotes and invoices.</li>
   <li><strong>WhatsApp:</strong> if you choose to message us there.</li>
+  <li><strong>Insighto (insighto.ai):</strong> runs the chat assistant on our website, which only loads if you accept cookies. It receives the messages you type into the chat and any details you choose to share there.</li>
   <li><strong>Google Fonts:</strong> our website loads its fonts from Google, which receives your IP address when the page loads.</li>
   <li><strong>Visitor Tracking (visitortracking.com):</strong> a website analytics service that records how visitors use our site, such as the pages viewed, the device and browser used, and the approximate location and organisation linked to the IP address.</li>
   <li><strong>AI assistance:</strong> job applications may be reviewed with the help of an AI tool to summarise and score them. A person at SN Cleaning Services makes every hiring decision.</li>
@@ -80,7 +81,7 @@ module.exports = {
   'cookies-policy': {
     title: 'Cookie Policy for Our Website',
     metaDescription: 'Which cookies and similar technology the SN Cleaning Services website uses, what each is for, and how to accept, refuse or change your choice at any time.',
-    updated: '9 December 2026',
+    updated: '15 December 2026',
     content: `
 <p>Cookies are small files a website saves in your browser. This page explains what our website uses and why.</p>
 
@@ -94,6 +95,7 @@ module.exports = {
   <li><strong>Analytics (Visitor Tracking):</strong> only if you accept cookies, we use visitortracking.com to understand how visitors use our website. It may set cookies or use similar technology to recognise returning visitors and record the pages viewed.</li>
   <li><strong>Meta (Facebook and Instagram) advertising:</strong> only if you accept cookies, our quote pages use the Meta Pixel and Meta's Conversions API. These tell Meta when someone who saw our advert asks for a quote or books, so we can measure our adverts and show them to people more likely to need us. Your email and phone number are scrambled (hashed) before they are sent. If you reject cookies, nothing about you is sent to Meta.</li>
   <li><strong>Customer reviews (Feedspace):</strong> only if you accept cookies, our reviews page loads a wall of customer reviews from feedspace.io. It may set its own cookies or use similar technology. If you reject cookies, nothing is loaded from Feedspace and you see a plain link to our reviews instead.</li>
+  <li><strong>Website chat (Insighto):</strong> only if you accept cookies, our website loads a chat assistant from insighto.ai (cdn.insighto.ai and other insighto.ai addresses) that answers questions about our services, prices, areas and booking. It may set its own cookies or use browser storage to keep your conversation open as you move between pages. If you reject cookies, nothing is loaded from Insighto and you can still reach us by phone, email or WhatsApp.</li>
   <li><strong>Booking form:</strong> our online booking form comes from our booking system. It may use cookies or browser storage that it needs to work, for example to keep your answers while you fill it in.</li>
   <li><strong>Google Fonts:</strong> our fonts load from Google's servers. Google receives your IP address but does not set cookies for this.</li>
   <li><strong>Links to other sites:</strong> if you click through to WhatsApp or Google reviews, those sites use their own cookies under their own policies.</li>

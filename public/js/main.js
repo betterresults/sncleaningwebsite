@@ -26,12 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const pick = (value) => {
       const prev = choice;
       note.hidden = true;
+      document.documentElement.classList.remove('sn-cookie-open');
       try { localStorage.setItem('sn-consent', value); } catch (_) {}
       choice = value;
       if (value === 'accepted') {
         if (window.snLoadTracker) window.snLoadTracker();
         if (window.snLoadAnalytics) window.snLoadAnalytics();
         if (window.snLoadFeedspace) window.snLoadFeedspace();
+        if (window.snLoadChat) window.snLoadChat();
       } else if (value === 'rejected' && prev === 'accepted') {
         clearTrackingCookies();
         location.reload();
@@ -45,11 +47,111 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#cookie-settings, #cookie-settings-legal').forEach((settings) => {
       settings.addEventListener('click', () => {
         note.hidden = false;
+        document.documentElement.classList.add('sn-cookie-open');
         const first = note.querySelector('button');
         if (first) first.focus();
       });
     });
   }
+
+  // Website chat (Insighto, bot task 76). Third party, so it loads only after optional
+  // cookies are accepted: straight after Accept, or for a returning visitor who accepted
+  // before, once the page has loaded. Either way it waits for the browser to be idle.
+  // Never on the /go/ ad pages, the /book page, inside the hidden form frames or while
+  // Chrome prepares a page in advance. The bubble is lifted above our WhatsApp button
+  // (and the quote bar) with CSS, and hidden while the cookie banner is open again.
+  window.snLoadChat = () => {
+    if (window.__snChat || window.self !== window.top) return;
+    if (document.body.dataset.chat === 'off' || /^\/book(\/|$)/.test(location.pathname)) return;
+    let ok = false;
+    try { ok = localStorage.getItem('sn-consent') === 'accepted'; } catch (_) {}
+    if (!ok) return;
+    window.__snChat = true;
+    const ours = new Set(Array.from(document.body.children));
+    // Sit the closed bubble 12px above whichever of our bottom buttons reaches highest.
+    const place = () => {
+      let top = innerHeight;
+      document.querySelectorAll('.sticky-bar, .wa-float').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.height > 0 && r.top < innerHeight) top = Math.min(top, r.top);
+      });
+      document.documentElement.style.setProperty('--sn-chat-b', Math.max(16, Math.round(innerHeight - top + 12)) + 'px');
+    };
+    const mark = () => {
+      place();
+      Array.from(document.body.children).forEach((top) => {
+        if (ours.has(top)) return;
+        [top].concat(Array.from(top.querySelectorAll('*'))).forEach((el) => {
+          if (getComputedStyle(el).position !== 'fixed') return;
+          el.setAttribute('data-sn-chat', '');
+          const r = el.getBoundingClientRect();
+          // Only the small closed bubble is moved; the open chat window keeps its own place.
+          const small = r.width > 0 && r.width <= 140 && r.height <= 140 && r.left > innerWidth / 2;
+          el.classList.toggle('sn-chat-lift', small);
+        });
+      });
+    };
+    const start = () => {
+      window.widget_id = '01a2792d-32d8-7844-9bab-c4fae6e4f51b';
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://cdn.insighto.ai/assets/widget.min.css';
+      document.head.appendChild(css);
+      // The page has loaded already, so handlers the widget adds for DOMContentLoaded or
+      // load would never fire. Catch them while the script runs and call them at once.
+      const caught = [];
+      const winAdd = window.addEventListener;
+      const docAdd = document.addEventListener;
+      const wrap = (target, add) => function (type, fn, opts) {
+        if (this === target && fn && (type === 'DOMContentLoaded' || type === 'load' || type === 'readystatechange')) caught.push({ target, fn, type });
+        return add.call(this, type, fn, opts);
+      };
+      window.addEventListener = wrap(window, winAdd);
+      document.addEventListener = wrap(document, docAdd);
+      const restore = () => {
+        if (window.addEventListener !== winAdd) window.addEventListener = winAdd;
+        if (document.addEventListener !== docAdd) document.addEventListener = docAdd;
+      };
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://cdn.insighto.ai/assets/widget.min.js';
+      s.onload = () => {
+        restore();
+        const seen = new Set();
+        caught.forEach(({ target, fn, type }) => {
+          if (seen.has(fn)) return;
+          seen.add(fn);
+          try {
+            const ev = new Event(type);
+            if (typeof fn === 'function') fn.call(target, ev);
+            else if (typeof fn.handleEvent === 'function') fn.handleEvent(ev);
+          } catch (_) { /* the chat simply does not show */ }
+        });
+        let queued = false;
+        const mo = new MutationObserver(() => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(() => { queued = false; mark(); });
+        });
+        mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+        mark();
+        window.addEventListener('resize', place, { passive: true });
+      };
+      s.onerror = restore;
+      document.body.appendChild(s);
+    };
+    const idle = () => {
+      if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 3000 });
+      else setTimeout(start, 3000);
+    };
+    const afterLoad = () => {
+      if (document.readyState === 'complete') idle();
+      else window.addEventListener('load', idle, { once: true });
+    };
+    if (document.prerendering) document.addEventListener('prerenderingchange', afterLoad, { once: true });
+    else afterLoad();
+  };
+  window.snLoadChat();
 
   // Feedspace Wall of Love on /reviews/ (views/reviews.ejs). The Feedspace script is
   // third party, so it loads only after optional cookies are accepted (now, or when the
