@@ -11,8 +11,8 @@
   var WIDGET = '01a2792d-32d8-7844-9bab-c4fae6e4f51b';
   var SOCKET = 'wss://ragify-be.azurewebsites.net/chat/';
   var STORE = 'sn-sarah-v1';
-  // The welcome message. Change these words only (bot task 84: Silvia is choosing the final wording).
-  var WELCOME = "Hi, I'm Sarah AI \uD83D\uDC4B How can I help today?";
+  // The welcome message. Change these words only (Silvia's final wording, bot task 87).
+  var WELCOME = 'Hi there \uD83D\uDC4B How can I help you today?';
   var QUICK = [
     { label: 'Get a price', ask: 'How much would my clean cost?' },
     { label: 'Book a clean', ask: 'How do I book a clean?' },
