@@ -160,7 +160,10 @@ const extras = [
   }
 ];
 
-const sameDaySunday = 50;
+// Same day booking fee confirmed by the manager on 15 Dec 2026 (bot task 72): £49.
+// The Sunday charge stays at its current £50 until the manager confirms it separately.
+const sameDayFee = 49;
+const sundayExtra = 50;
 
 // One short answer per home size (Silvia, 24 Nov 2026: two prices, unfurnished and furnished).
 const sizeAnswers = [
@@ -231,7 +234,7 @@ const faqs = [
 ];
 
 module.exports = {
-  flats, houses, furnishing, extraRooms, ovens, extras, sameDaySunday, sizeAnswers, timeGuide, examples, realJobs, faqs,
+  flats, houses, furnishing, extraRooms, ovens, extras, sameDayFee, sundayExtra, sizeAnswers, timeGuide, examples, realJobs, faqs,
   PRICES_LAST_UPDATED,
   pricesUpdatedLabel: pricesUpdatedLabel(PRICES_LAST_UPDATED),
   PRICE_LOW,
