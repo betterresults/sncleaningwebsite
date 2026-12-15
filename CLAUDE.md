@@ -25,6 +25,14 @@ Nine free skills help make pages look premium and not AI made, and check they wo
 8. Use extract-design only when Silvia gives a website as inspiration. Take ideas from it, never copy a whole site, its logo, text or images. Run it as `npx designlang@13.4.1`. Keep its output out of the repo.
 9. No small unnecessary text. No subtitles, tags, hints or labels that repeat what the page already makes obvious (for example "Show" next to a period drop down, or a line explaining a section). Keep only text visitors need.
 
+## Silvia's own skills (SEO, conversion, voice)
+
+Silvia's own skills are committed in `.claude/skills/` too, so every session has them: on-page-seo (with its site profiles and page checklist), seo-geo-aeo, website-conversion, sn-cleaning-conversion, buyer-psychology-and-objections, humanizer, sn-cleaning-website-agent and off-page-seo.
+
+1. Before writing or rewriting any page text, title or meta description, use on-page-seo with the SN Cleaning Services site profile, sn-cleaning-conversion and website-conversion, buyer-psychology-and-objections and seo-geo-aeo, and run humanizer as the last pass. Pass their key rules to any helper agent that writes pages.
+2. The site rules in sn-cleaning-website-agent and the SN Cleaning Services knowledge base win over the general skills.
+3. If a copy of one of these skills from Silvia's account is also loaded in the session, the account copy is newer: use it, and refresh the repo copies with `sh .claude/sync-own-skills.sh`, then commit.
+
 ## Superpowers (obra, MIT)
 
 The Superpowers skills are committed in `.claude/skills/` too. Use them like this:
