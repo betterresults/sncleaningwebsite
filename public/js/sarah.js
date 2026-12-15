@@ -11,13 +11,18 @@
   var WIDGET = '01a2792d-32d8-7844-9bab-c4fae6e4f51b';
   var SOCKET = 'wss://ragify-be.azurewebsites.net/chat/';
   var STORE = 'sn-sarah-v1';
-  var WELCOME = "Hi, I'm Sarah from SN Cleaning Services. Ask me about prices, availability or booking a clean in London or Essex.";
+  // The welcome message. Change these words only (bot task 84: Silvia is choosing the final wording).
+  var WELCOME = "Hi, I'm Sarah AI \uD83D\uDC4B How can I help today?";
   var QUICK = [
     { label: 'Get a price', ask: 'How much would my clean cost?' },
     { label: 'Book a clean', ask: 'How do I book a clean?' },
-    { label: 'Areas we cover', ask: 'Which areas do you cover?' }
+    { label: 'Areas we cover', ask: 'Which areas do you cover?' },
+    { label: 'Check availability', ask: 'Can you check availability for a clean?' }
   ];
   var waLink = (document.querySelector('.snc-wa') || {}).href || 'https://wa.me/';
+  // Someone asking for a real person is handed to the team on WhatsApp, without asking the bot.
+  var HUMAN = /\b(real|actual|live)\s+(person|human|people|agent)\b|\bhuman\b|\b(speak|talk|chat)\s+(to|with)\s+(a\s+|an\s+|the\s+|your\s+|some\s+)?(real\s+|actual\s+|live\s+)?(person|human|someone|somebody|anyone|people|team|staff|agent|manager|office|adviser|advisor|representative)\b|\b(call|ring|phone)\s+me\b|\b(can|could)\s+(you|someone|somebody)\s+(call|ring|phone)\b|\bcustomer\s+service\b|\boperator\b/i;
+  var HANDOVER = 'Of course. Message our team on WhatsApp and a real person will help you: [Chat with our team on WhatsApp](' + waLink + ')';
 
   var css = [
     '.sarah{--s-teal:#1f6b66;--s-teal-2:#2c7d79;--s-deep:#1d3f3b;--s-ink:#2c3a36;--s-muted:#56645f;--s-bot:#eef2f1;--s-line:#e3e9e7;--s-bg:#fff;--s-gold:#f4a300;--s-online:#3ccf7a;',
@@ -56,8 +61,7 @@
     '.sarah-chip:hover{background:var(--s-teal);color:#fff}',
     '.sarah-chip:active{transform:scale(.97)}',
     '.sarah-chip:focus-visible{outline:2px solid var(--s-deep);outline-offset:2px}',
-    '.sarah-chip svg{width:16px;height:16px;flex:none}',
-    '.sarah-typing{display:inline-flex;gap:5px;padding:14px 16px}',
+        '.sarah-typing{display:inline-flex;gap:5px;padding:14px 16px}',
     '.sarah-typing i{width:7px;height:7px;border-radius:50%;background:#8a9893;animation:sarah-dot 1.2s ease-in-out infinite}',
     '.sarah-typing i:nth-child(2){animation-delay:.15s}.sarah-typing i:nth-child(3){animation-delay:.3s}',
     '@keyframes sarah-dot{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}',
@@ -83,7 +87,6 @@
     '<ellipse cx="22" cy="21" rx="6.8" ry="7.6" fill="#f2d3bd"/><path d="M15.2 19.6c1.6-3.8 4.4-5.6 8.3-5.3 1.9.2 3.6 1.4 5 3.6-.5-4.3-3.3-6.6-6.5-6.6-3.9 0-6.9 3.3-6.8 8.3z" fill="#1d3f3b"/>' +
     '<circle cx="19.4" cy="21.6" r=".95" fill="#1d3f3b"/><circle cx="24.6" cy="21.6" r=".95" fill="#1d3f3b"/><path d="M19.6 25c1.4 1.2 3.4 1.2 4.8 0" fill="none" stroke="#1d3f3b" stroke-width="1.1" stroke-linecap="round"/>' +
     '<path d="M10.5 40.5c1.2-5.6 5.8-9 11.5-9s10.3 3.4 11.5 9A20.9 20.9 0 0 1 22 44a20.9 20.9 0 0 1-11.5-3.5z" fill="#2c7d79"/><path d="M19 31.6l3 3.2 3-3.2" fill="none" stroke="#e9f5f4" stroke-width="1.3" stroke-linejoin="round"/></svg>';
-  var WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 
   // ---------- state ----------
   var state = { vid: '', msgs: [] };
@@ -171,13 +174,13 @@
   var box = document.createElement('section');
   box.className = 'sarah';
   box.setAttribute('role', 'dialog');
-  box.setAttribute('aria-label', 'Chat with Sarah from SN Cleaning Services');
+  box.setAttribute('aria-label', 'Chat with Sarah AI from SN Cleaning Services');
   box.innerHTML =
     '<header class="sarah-head"><span class="sarah-av">' + AVATAR + '</span>' +
-    '<div class="sarah-who"><p class="sarah-name">Sarah</p><p class="sarah-sub">SN Cleaning Services</p></div>' +
+    '<div class="sarah-who"><p class="sarah-name">Sarah AI</p><p class="sarah-sub">SN Cleaning Services</p></div>' +
     '<button type="button" class="sarah-x" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>' +
     '<div class="sarah-log" role="log" aria-live="polite" aria-relevant="additions"></div>' +
-    '<form class="sarah-form" autocomplete="off"><label class="sr-only" for="sarah-in" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Message Sarah</label>' +
+    '<form class="sarah-form" autocomplete="off"><label class="sr-only" for="sarah-in" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Message Sarah AI</label>' +
     '<textarea id="sarah-in" class="sarah-in" rows="1" placeholder="Type your message" enterkeyhint="send"></textarea>' +
     '<button type="submit" class="sarah-send" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></form>';
   document.body.appendChild(box);
@@ -222,20 +225,13 @@
       b.addEventListener('click', function () { ask(q.ask); });
       wrap.appendChild(b);
     });
-    var wa = document.createElement('a');
-    wa.className = 'sarah-chip';
-    wa.href = waLink;
-    wa.target = '_blank';
-    wa.rel = 'noopener';
-    wa.innerHTML = WA + 'Talk to a person';
-    wrap.appendChild(wa);
     log.appendChild(wrap);
   };
   var typing = function (on) {
     if (on && !typingRow) {
       typingRow = document.createElement('div');
       typingRow.className = 'sarah-row bot';
-      typingRow.innerHTML = '<span class="sarah-mini">' + AVATAR + '</span><div class="sarah-msg sarah-typing" aria-label="Sarah is typing"><i></i><i></i><i></i></div>';
+      typingRow.innerHTML = '<span class="sarah-mini">' + AVATAR + '</span><div class="sarah-msg sarah-typing" aria-label="Sarah AI is typing"><i></i><i></i><i></i></div>';
       log.appendChild(typingRow);
       scrollDown();
     } else if (!on && typingRow) {
@@ -276,6 +272,11 @@
     text = String(text || '').trim();
     if (!text) return;
     addMe(text);
+    if (HUMAN.test(text)) {
+      addBot(HANDOVER);
+      try { if (window.gtag) window.gtag('event', 'sarah_handover'); } catch (_) {}
+      return;
+    }
     typing(true);
     var payload = JSON.stringify({ message: text });
     connect();
