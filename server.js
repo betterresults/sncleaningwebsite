@@ -548,7 +548,8 @@ function renderCase(req, res, cs) {
     noindex: !!cs.noindex,
     post: shown,
     breadcrumbs,
-    ogImage: cs.cover_image ? schema.absoluteUrl(cs.cover_image) : res.locals.ogImage,
+    ogImageAlt: (cs.cover_image || cs.share_image) ? visibleCopy(cs.title) : undefined,
+    ogImage: (cs.cover_image || cs.share_image) ? schema.absoluteUrl(cs.cover_image || cs.share_image) : res.locals.ogImage,
     structuredData: [
       ...res.locals.structuredData,
       schema.buildBreadcrumbList(breadcrumbs),

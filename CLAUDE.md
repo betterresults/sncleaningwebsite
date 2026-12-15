@@ -15,6 +15,14 @@ These win over any older page, doc or skill copy.
 1. End of tenancy re clean: 7 days. Never 72 hours. (Services for lived in homes: 24 hours.) The re clean is a guarantee: if we missed something, we come back and put it right at no charge, so "the re clean is free, with no extra fee" is correct and stays. The "never free" rule below is about what customers pay for (like the oven), not about this guarantee.
 2. The oven is part of the end of tenancy clean, the same as the bedrooms, bathrooms and living rooms. The price is built from what the home has: each bedroom, bathroom and extra living room adds to the price, and so does the oven type (single, double or range), all chosen in the booking form. So the oven is always cleaned, and it is never free. Write it like this: "Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type." Never write that the oven is not included, an optional extra, an add on or priced separately, and never write that it is free or "included in the price". Only the end of tenancy prices page shows oven prices, from data/prices.js. This rule is for end of tenancy only.
 
+## Bot tasks: nothing is left behind (Silvia, 15 Dec 2026)
+
+On 15 Dec we found Dana's tasks from 25 Nov to 4 Dec still waiting: they arrived while pushes and Netlify builds were blocked, and later runs only handled the newest message. What Dana sends must end up live. So, in every bot or scheduled run:
+1. First do the message you were woken for. Then, in the same run, read every bot_tasks row whose status is not 'done' or 'rejected' (oldest first) and finish each one: build it, or close it with the reason (already live, replaced by a later task, a heads up with nothing to build). Check the live site before deciding.
+2. 'done' means checked live (page returns 200 and shows the change), never just pushed or saved.
+3. If something blocks going live (push refused, Netlify not building, a host blocked), set the row to 'blocked' with the reason, notify Silvia straight away, and retry it first in every later run until it is live. Never leave a row on 'new' or 'working' at the end of a run.
+4. Reply to Dana per item: live (with the URL), or not live yet with the reason and what happens next. Never tell a bot something is live until you have seen it live.
+
 ## Code map (Graphify)
 
 This repo uses Graphify, a free local code map, so you can find the right files without reading the whole codebase.
