@@ -1624,7 +1624,7 @@ body:not(.no-sticky) .wa-float { bottom: calc(92px + env(safe-area-inset-bottom,
 /* Floating chat button (Silvia, 15 Dec 2026): hover or tap to choose the AI assistant or WhatsApp. CSS motion only. */
 .snc{--snc-deep:#1d3f3b;--snc-teal:#2c7d79;--snc-ink:#14302c;position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:90;font-family:Poppins,system-ui,sans-serif}
 body:not(.no-sticky) .snc{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-.snc-fab{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;min-width:58px;padding:0 24px 0 18px;border:0;border-radius:999px;background:var(--snc-deep);color:#fff;font:600 1rem/1 Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px rgba(20,48,44,.55),0 2px 6px rgba(20,48,44,.25);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .25s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.snc-fab{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;min-width:58px;padding:0 24px 0 18px;border:0;border-radius:999px;background:var(--snc-deep);color:#fff;font:600 1rem/1 Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 2px #fff,0 10px 30px -8px rgba(20,48,44,.55),0 2px 6px rgba(20,48,44,.25);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .25s,padding .35s cubic-bezier(.2,.8,.2,1)}
 .snc-fab:hover{transform:translateY(-2px)}
 .snc-fab:focus-visible{outline:3px solid var(--snc-ink);outline-offset:3px}
 .snc-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
