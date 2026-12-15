@@ -5,8 +5,9 @@
 //   3. Builders and developers, bigger homes or builders still on site: a number of cleaners for the day.
 //   Hourly and daily work is £29 per cleaner per hour.
 // The size grid, extra rooms and extras are identical to the end of tenancy price list in Dilvon, so they are reused.
-// The oven prices differ: the Dilvon "After Builders Cleaning" form charges Single £69 and Double £97
-// (bot task 51, 11 Dec 2026, approved by Silvia). End of tenancy keeps its own oven list.
+// Oven prices: Single £69 and Double £97 from the Dilvon "After Builders Cleaning" form (bot task 51,
+// 11 Dec 2026). Since bot task 70 (15 Dec 2026) the end of tenancy oven list matches Dilvon too, so
+// this override now gives the same values; the other oven types come from the end of tenancy list.
 const eot = require('./eot-prices');
 
 const abOvenPrices = { single: 69, double: 97 };

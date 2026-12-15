@@ -88,11 +88,11 @@ const extraRooms = [
 
 const ovens = [
   { key: 'none', label: 'No oven to clean', price: 0 },
-  { key: 'single', label: 'Single oven', price: 49 },
-  { key: 'double', label: 'Double oven', price: 79 },
-  { key: 'convection', label: 'Single and convection oven', price: 79 },
-  { key: 'range', label: 'Range oven', price: 98 },
-  { key: 'aga', label: 'AGA', price: 129 }
+  { key: 'single', label: 'Single oven', price: 69 },
+  { key: 'double', label: 'Double oven', price: 97 },
+  { key: 'convection', label: 'Single and convection oven', price: 89 },
+  { key: 'range', label: 'Range oven', price: 129 },
+  { key: 'aga', label: 'AGA', price: 179 }
 ];
 
 const extras = [
@@ -192,7 +192,7 @@ const timeGuide = [
 const examples = [
   {
     title: 'Furnished 2 bedroom flat, single oven',
-    lines: [['2 bedroom flat, furnished', 275], ['Single oven', 49]],
+    lines: [['2 bedroom flat, furnished', 275], ['Single oven', 69]],
     note: 'One of the cleans we do most.'
   },
   {
@@ -202,7 +202,7 @@ const examples = [
   },
   {
     title: 'Furnished 3 bedroom house, two bathrooms, double oven, 4 medium blinds',
-    lines: [['3 bedroom house, furnished', 365], ['Second bathroom, furnished', 42], ['Double oven', 79], ['4 medium blinds', 48]],
+    lines: [['3 bedroom house, furnished', 365], ['Second bathroom, furnished', 42], ['Double oven', 97], ['4 medium blinds', 48]],
     note: 'Each extra is only added because the home has it.'
   }
 ];
