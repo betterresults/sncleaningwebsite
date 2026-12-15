@@ -9,6 +9,12 @@ Before you change, build or rewrite anything on the site, load these skills with
 
 Skip this only when a run makes no change at all (for example no bot task is waiting). Say in the outcome or report which skills were loaded.
 
+## Two business rules that keep being written wrong (Silvia, 15 Dec 2026)
+
+These win over any older page, doc or skill copy.
+1. End of tenancy re clean: 7 days. Never 72 hours. (Services for lived in homes: 24 hours.)
+2. The oven is part of the end of tenancy clean, the same as the bedrooms, bathrooms and living rooms. The price is built from what the home has: each bedroom, bathroom and extra living room adds to the price, and so does the oven type (single, double or range), all chosen in the booking form. So the oven is always cleaned, and it is never free. Write it like this: "Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type." Never write that the oven is not included, an optional extra, an add on or priced separately, and never write that it is free or "included in the price". Only the end of tenancy prices page shows oven prices, from data/prices.js. This rule is for end of tenancy only.
+
 ## Code map (Graphify)
 
 This repo uses Graphify, a free local code map, so you can find the right files without reading the whole codebase.

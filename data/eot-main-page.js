@@ -18,7 +18,7 @@ const SWAPS = [
   [/The price depends on bedrooms and whether the home is furnished\. Cleaning inside the oven is an optional add on, not a standalone oven cleaning service\. A single oven add on is £[\d.,]+\./,
     'The price depends on bedrooms, bathrooms, oven type and whether the home is furnished. Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms.'],
   // B2: capsule fact chip.
-  [/^Oven cleaning is an add on only$/, 'Oven included'],
+  [/^Oven cleaning is an add on only$/, 'Oven cleaned inside'],
   // B3: Kitchen card in "What's included".
   [/^Oven cleaning is an optional extra \(professional internal kitchen appliance cleaning\)$/, 'Inside the oven cleaned'],
   // B4: "How much does end of tenancy cleaning cost?" section.

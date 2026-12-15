@@ -107,7 +107,7 @@ function endOfTenancyCapsule() {
     facts: [
       'Own DBS checked team',
       '7 day re clean on empty homes',
-      'Oven included',
+      'Oven cleaned inside',
       'No VAT added'
     ],
     links: [

@@ -40,7 +40,7 @@ Load these with the Skill tool and use them on every page, every time; say in th
 1. Writing and SEO: on-page-seo (with its SN Cleaning Services site profile, build recipe and final checklist), seo-geo-aeo.
 2. Converting visitors into bookings: sn-cleaning-conversion, website-conversion, buyer-psychology-and-objections. A prices page is also a booking page: someone checking prices is often ready to book, so the "Get a Free Quote" button sits next to the prices and is repeated down the page.
 3. Voice: humanizer as the last pass on every page.
-4. Design, whenever a page is built or its look changes: install them with `sh .claude/install-design-skills.sh` in the repo, then use impeccable (with polish, bolder, quieter and audit), taste-skill, hallmark and frontend-design; ui-ux-pro-max when choosing colours, fonts or layout; unslop on anything that looks AI made; design-motion-principles for small CSS motion only; webapp-testing to check mobile and desktop and click every button. Keep the site's current look unless Silvia asks for a redesign.
+4. Design, whenever a page is built or its look changes: they are already in `.claude/skills/`; load impeccable (with polish, bolder, quieter and audit), taste-skill, hallmark and frontend-design; ui-ux-pro-max when choosing colours, fonts or layout; unslop on anything that looks AI made; design-motion-principles for small CSS motion only; webapp-testing to check mobile and desktop and click every button. Keep the site's current look unless Silvia asks for a redesign.
 
 ## The daily run
 
@@ -124,8 +124,8 @@ Write as Silvia: warm, confident, straightforward and practical, in British Engl
 ## Website rules
 
 - **Prices:** only the one "from" price per service, exactly as in `data/prices.js`: domestic from £23 per hour, deep cleaning from £27 per hour, Airbnb from £24 per hour, end of tenancy from £179, after builders from £179, carpet from £49, upholstery from £69, mattress from £39. Never write prices for rooms, bedrooms, ovens, rugs or extras. Customers get the exact price through Get a quote.
-- **Re clean:** 72 hours for end of tenancy, 24 hours for everything else.
-- **Oven on end of tenancy:** it is NOT included in the price. It is an optional extra the customer chooses when booking, priced by the size of the oven. Describe it as "professional internal kitchen appliance cleaning" (the oven can be named too). Never write "oven included" and never write an oven price.
+- **Re clean:** End of tenancy re clean: 7 days. Never 72 hours. (Services for lived in homes: 24 hours.)
+- **Oven on end of tenancy:** The oven is part of the end of tenancy clean, the same as the bedrooms, bathrooms and living rooms. The price is built from what the home has: each bedroom, bathroom and extra living room adds to the price, and so does the oven type (single, double or range), all chosen in the booking form. So the oven is always cleaned, and it is never free. Write it like this: "Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type." Never write that the oven is not included, an optional extra, an add on or priced separately, and never write that it is free or "included in the price". Only the end of tenancy prices page shows oven prices, from data/prices.js. This rule is for end of tenancy only.
 - **End of tenancy price** depends on the number of bedrooms and bathrooms. Only show "from £179"; the exact price comes through Get a quote.
 - **End of tenancy guarantees:** a show up guarantee (the clean happens on the booked day; if something outside our control happens, it is done within 12 hours or it is free) and a deposit back guarantee covering everything related to the cleaning.
 - Say "professional products", never "eco friendly". Silvia's own product is called Limescale Remover.
