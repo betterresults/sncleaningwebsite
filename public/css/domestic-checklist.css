@@ -142,7 +142,7 @@
   .dc-progress { top: 0; }
 }
 @media print {
-  .site-header, .site-footer, .cookie-note, .wa-float, .dc-form, .dc-hand, .dc-noprint, .dc-actions { display: none !important; }
+  .site-header, .site-footer, .cookie-note, .wa-float, .snc, .dc-form, .dc-hand, .dc-noprint, .dc-actions { display: none !important; }
   .dc, .dc-white, .dc-sand, .dc-room, .dc-tick { background: #fff !important; color: #000 !important; }
   .dc-progress { position: static; }
   .dc-room, .dc-task { break-inside: avoid; }

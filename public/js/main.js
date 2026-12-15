@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Sit the closed bubble 12px above whichever of our bottom buttons reaches highest.
     const place = () => {
       let top = innerHeight;
-      document.querySelectorAll('.sticky-bar, .wa-float').forEach((el) => {
+      document.querySelectorAll('.sticky-bar, .snc-fab').forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.height > 0 && r.top < innerHeight) top = Math.min(top, r.top);
       });
@@ -136,6 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
         mark();
         window.addEventListener('resize', place, { passive: true });
+        if (window.__snChatWanted && window.snOpenChat) window.snOpenChat();
       };
       s.onerror = restore;
       document.body.appendChild(s);
@@ -152,6 +153,78 @@ document.addEventListener('DOMContentLoaded', () => {
     else afterLoad();
   };
   window.snLoadChat();
+
+  // Floating chat button (views/partials/chat-button.ejs, Silvia 15 Dec 2026). Hover opens it
+  // with a mouse, a tap or click toggles it. "Chat with our AI assistant" opens the Insighto
+  // chat above (its own bubble stays hidden). Before cookies are accepted the chat cannot
+  // load, so the cookie banner is shown and the chat opens straight after Accept. If the
+  // chat cannot be opened by script, its own bubble is shown and pulses next to our button.
+  const snc = document.getElementById('snc');
+  if (snc) {
+    const fab = document.getElementById('snc-fab');
+    const ai = document.getElementById('snc-ai');
+    let hoverAt = 0;
+    let leaveTimer;
+    const isOpen = () => snc.classList.contains('open');
+    const setOpen = (open) => {
+      snc.classList.toggle('open', open);
+      fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    snc.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(leaveTimer);
+      if (!isOpen()) { hoverAt = Date.now(); setOpen(true); }
+    });
+    snc.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      leaveTimer = setTimeout(() => setOpen(false), 300);
+    });
+    fab.addEventListener('click', () => {
+      if (isOpen() && Date.now() - hoverAt < 600) return;
+      setOpen(!isOpen());
+    });
+    document.addEventListener('click', (e) => { if (isOpen() && !snc.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { setOpen(false); fab.focus(); } });
+
+    const chatAllowed = window.self === window.top && document.body.dataset.chat !== 'off' && !/^\/book(\/|$)/.test(location.pathname);
+    if (!chatAllowed && ai) ai.hidden = true;
+    const chatOpen = () => Array.from(document.querySelectorAll('[data-sn-chat]')).some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 200 && r.height > 250 && getComputedStyle(el).visibility !== 'hidden';
+    });
+    window.snOpenChat = () => {
+      window.__snChatWanted = false;
+      let tries = 0;
+      const attempt = () => {
+        const bubble = document.querySelector('[data-sn-chat].sn-chat-lift');
+        if (!bubble) { if (++tries < 40) setTimeout(attempt, 250); return; }
+        const r = bubble.getBoundingClientRect();
+        const target = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        const el = target && bubble.contains(target) ? target : (bubble.querySelector('button, [role="button"], a') || bubble);
+        try { el.click(); } catch (_) {}
+        setTimeout(() => {
+          if (chatOpen()) return;
+          bubble.classList.add('sn-chat-show');
+        }, 700);
+      };
+      attempt();
+    };
+    if (ai) {
+      ai.addEventListener('click', (e) => {
+        e.preventDefault();
+        setOpen(false);
+        if (window.__snChat) { window.snOpenChat(); return; }
+        window.__snChatWanted = true;
+        const cookieNote = document.getElementById('cookie-note');
+        if (cookieNote) {
+          cookieNote.hidden = false;
+          document.documentElement.classList.add('sn-cookie-open');
+          const accept = document.getElementById('cookie-accept');
+          if (accept) accept.focus();
+        }
+      });
+    }
+  }
 
   // Feedspace Wall of Love on /reviews/ (views/reviews.ejs). The Feedspace script is
   // third party, so it loads only after optional cookies are accepted (now, or when the

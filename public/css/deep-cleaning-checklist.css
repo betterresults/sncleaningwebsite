@@ -139,7 +139,7 @@
   .dcc-wrap { padding: 0 16px; }
 }
 @media print {
-  .site-header, .site-footer, .cookie-note, .wa-float, .dcc-hand, .dcc-noprint, .dcc-actions { display: none !important; }
+  .site-header, .site-footer, .cookie-note, .wa-float, .snc, .dcc-hand, .dcc-noprint, .dcc-actions { display: none !important; }
   .dcc, .dcc-white, .dcc-sand, .dcc-room, .dcc-tick { background: #fff !important; color: #000 !important; }
   .dcc-progress { position: static; }
   .dcc-room, .dcc-task { break-inside: avoid; }

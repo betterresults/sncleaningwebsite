@@ -135,7 +135,7 @@
   .atc-wrap { padding: 0 16px; }
 }
 @media print {
-  .site-header, .site-footer, .cookie-note, .wa-float, .atc-hand, .atc-noprint, .atc-actions { display: none !important; }
+  .site-header, .site-footer, .cookie-note, .wa-float, .snc, .atc-hand, .atc-noprint, .atc-actions { display: none !important; }
   .atc, .atc-white, .atc-sand, .atc-room, .atc-tick { background: #fff !important; color: #000 !important; }
   .atc-progress { position: static; }
   .atc-room, .atc-task { break-inside: avoid; }

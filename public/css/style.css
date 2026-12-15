@@ -1620,3 +1620,57 @@ body:not(.no-sticky) .wa-float { bottom: calc(92px + env(safe-area-inset-bottom,
 @media (max-width: 600px) { [data-sn-chat].sn-chat-lift { right: 14px !important; } }
 .sn-cookie-open [data-sn-chat].sn-chat-lift { visibility: hidden !important; }
 @media print { [data-sn-chat] { display: none !important; } }
+
+/* Floating chat button (Silvia, 15 Dec 2026): hover or tap to choose the AI assistant or WhatsApp. CSS motion only. */
+.snc{--snc-deep:#1d3f3b;--snc-teal:#2c7d79;--snc-ink:#14302c;position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:90;font-family:Poppins,system-ui,sans-serif}
+body:not(.no-sticky) .snc{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.snc-fab{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;min-width:58px;padding:0 24px 0 18px;border:0;border-radius:999px;background:var(--snc-deep);color:#fff;font:600 1rem/1 Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px rgba(20,48,44,.55),0 2px 6px rgba(20,48,44,.25);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .25s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.snc-fab:hover{transform:translateY(-2px)}
+.snc-fab:focus-visible{outline:3px solid var(--snc-ink);outline-offset:3px}
+.snc-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.snc-ico{position:relative;width:26px;height:26px;flex:none}
+.snc-ico svg{position:absolute;inset:0;width:26px;height:26px;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s}
+.snc-x{opacity:0;transform:rotate(-90deg) scale(.4)}
+.snc-label{display:inline-block;max-width:80px;overflow:hidden;white-space:nowrap;transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.snc-menu{position:absolute;right:0;bottom:72px;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
+.snc-opt{display:flex;align-items:center;gap:14px;width:372px;max-width:calc(100vw - 28px);padding:12px 18px 12px 12px;border-radius:18px;background:#fff;color:var(--snc-ink);text-decoration:none;visibility:hidden;opacity:0;transform:translateY(18px) scale(.92);transform-origin:bottom right;box-shadow:0 14px 36px -12px rgba(20,48,44,.45),0 0 0 1px rgba(20,48,44,.06);transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .3s,visibility 0s .5s,box-shadow .25s}
+.snc-opt:hover,.snc-opt:focus-visible{color:var(--snc-ink);box-shadow:0 18px 40px -12px rgba(20,48,44,.55),0 0 0 2px var(--snc-teal);outline:0}
+.snc-badge{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#fff;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.snc-badge svg{width:26px;height:26px}
+.snc-ai .snc-badge{background:linear-gradient(135deg,#2c7d79,#1d3f3b)}
+.snc-wa .snc-badge{background:#25d366}
+.snc-opt:hover .snc-badge{transform:scale(1.08) rotate(-6deg)}
+.snc-txt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.snc-txt b{font-size:15px;font-weight:600;line-height:1.3}
+.snc-txt small{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:1.35;color:#55635f}
+.snc-live{flex:none;width:8px;height:8px;border-radius:50%;background:#25d366}
+.snc-go{flex:none;width:18px;height:18px;color:var(--snc-teal);opacity:.5;transition:transform .3s,opacity .3s}
+.snc-opt:hover .snc-go{transform:translateX(3px);opacity:1}
+.snc.open .snc-menu{pointer-events:auto}
+.snc.open .snc-opt{visibility:visible;opacity:1;transform:none;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .3s,visibility 0s,box-shadow .25s}
+.snc.open .snc-opt:first-child{transition-delay:.06s}
+.snc.open .snc-fab{background:var(--snc-teal);padding:0;width:58px;gap:0}
+.snc.open .snc-chat{opacity:0;transform:rotate(90deg) scale(.4)}
+.snc.open .snc-x{opacity:1;transform:none}
+.snc.open .snc-label{max-width:0;opacity:0}
+.snc-ai[hidden]{display:none}
+.sn-cookie-open .snc{visibility:hidden}
+@media (max-width:600px){.snc{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}body:not(.no-sticky) .snc{bottom:calc(78px + env(safe-area-inset-bottom,0px))}.snc-fab{height:56px;width:56px;min-width:56px;padding:0;gap:0}.snc-label{max-width:0;opacity:0}.snc-menu{bottom:68px}}
+@media (prefers-reduced-motion:no-preference){
+.snc{animation:snc-in .5s .8s both cubic-bezier(.2,.8,.2,1)}
+.snc-fab::before{animation:snc-ring 2.4s cubic-bezier(.2,.8,.2,1) 1.6s 3}
+.snc-dots circle{animation:snc-dot 1.6s ease-in-out infinite}
+.snc-dots circle:nth-child(2){animation-delay:.15s}.snc-dots circle:nth-child(3){animation-delay:.3s}
+.snc-spark{transform-origin:center;transform-box:fill-box;animation:snc-spark 2.8s ease-in-out infinite}
+.snc-live{animation:snc-live 1.8s infinite}
+}
+@media (prefers-reduced-motion:reduce){.snc *{transition-duration:.01ms!important}}
+@keyframes snc-in{from{opacity:0;transform:translateY(16px) scale(.9)}}
+@keyframes snc-ring{0%{box-shadow:0 0 0 0 rgba(44,125,121,.55)}70%{box-shadow:0 0 0 16px rgba(44,125,121,0)}100%{box-shadow:0 0 0 0 rgba(44,125,121,0)}}
+@keyframes snc-dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-2px)}}
+@keyframes snc-spark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.8) rotate(20deg)}}
+@keyframes snc-live{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 7px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+/* The Insighto bubble is replaced by our button; it only shows if the AI card cannot open the chat itself. */
+[data-sn-chat].sn-chat-lift:not(.sn-chat-show){opacity:0!important;pointer-events:none!important}
+[data-sn-chat].sn-chat-show{animation:snc-ring 1.2s 3}
+@media print{.snc{display:none!important}}

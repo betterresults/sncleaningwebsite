@@ -138,7 +138,7 @@
   .abc-wrap { padding: 0 16px; }
 }
 @media print {
-  .site-header, .site-footer, .cookie-note, .wa-float, .abc-hand, .abc-noprint, .abc-actions { display: none !important; }
+  .site-header, .site-footer, .cookie-note, .wa-float, .snc, .abc-hand, .abc-noprint, .abc-actions { display: none !important; }
   .abc, .abc-white, .abc-sand, .abc-room, .abc-tick { background: #fff !important; color: #000 !important; }
   .abc-progress { position: static; }
   .abc-room, .abc-task { break-inside: avoid; }

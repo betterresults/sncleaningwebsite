@@ -141,7 +141,7 @@
   .ec-progress { top: 0; }
 }
 @media print {
-  .site-header, .site-footer, .cookie-note, .wa-float, .ec-form, .ec-hand, .ec-noprint, .ec-actions { display: none !important; }
+  .site-header, .site-footer, .cookie-note, .wa-float, .snc, .ec-form, .ec-hand, .ec-noprint, .ec-actions { display: none !important; }
   .ec, .ec-white, .ec-sand, .ec-room, .ec-tick { background: #fff !important; color: #000 !important; }
   .ec-progress { position: static; }
   .ec-room, .ec-task { break-inside: avoid; }
