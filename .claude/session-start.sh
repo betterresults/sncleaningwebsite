@@ -13,8 +13,8 @@ if ! command -v graphify >/dev/null 2>&1; then
   pip install --break-system-packages -q graphifyy >/dev/null 2>&1 || pip install -q graphifyy >/dev/null 2>&1 || true
 fi
 if command -v graphify >/dev/null 2>&1 && graphify update . >/dev/null 2>&1; then
-  echo "Graphify code map is ready (graphify-out/GRAPH_REPORT.md). Design, Superpowers and Silvia's own SEO and conversion skills are in .claude/skills."
+  echo "Graphify code map is ready (graphify-out/GRAPH_REPORT.md). Before any work on the site, load these skills with the Skill tool: on-page-seo, sn-cleaning-conversion, website-conversion, buyer-psychology-and-objections, impeccable, taste-skill, hallmark, frontend-design (see CLAUDE.md)."
 else
-  echo "Graphify could not be built this session; read the code directly. Design, Superpowers and Silvia's own SEO and conversion skills are in .claude/skills."
+  echo "Graphify could not be built this session; read the code directly. Before any work on the site, load these skills with the Skill tool: on-page-seo, sn-cleaning-conversion, website-conversion, buyer-psychology-and-objections, impeccable, taste-skill, hallmark, frontend-design (see CLAUDE.md)."
 fi
 exit 0

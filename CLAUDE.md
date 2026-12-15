@@ -1,5 +1,14 @@
 # Notes for Claude
 
+## Before any work on the site (load these first)
+
+Before you change, build or rewrite anything on the site, load these skills with the Skill tool, in one go, even for small changes. Do this in every session, whether it was typed, scheduled or started by a bot:
+1. On page and conversion: on-page-seo (with the SN Cleaning Services site profile), sn-cleaning-conversion, website-conversion, buyer-psychology-and-objections.
+2. Design: impeccable, taste-skill, hallmark, frontend-design.
+3. Load the others when the task needs them: ui-ux-pro-max (colours, fonts, layout), unslop (anything that looks AI made), design-motion-principles (motion), webapp-testing (testing), humanizer (last pass on any text), seo-geo-aeo.
+
+Skip this only when a run makes no change at all (for example no bot task is waiting). Say in the outcome or report which skills were loaded.
+
 ## Code map (Graphify)
 
 This repo uses Graphify, a free local code map, so you can find the right files without reading the whole codebase.
