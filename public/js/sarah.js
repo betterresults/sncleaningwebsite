@@ -37,7 +37,6 @@
     '.sarah-av::after{content:"";position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--s-online);box-shadow:0 0 0 2.5px var(--s-teal)}',
     '.sarah-who{flex:1;min-width:0;line-height:1.25}',
     '.sarah-name{margin:0;font:600 17px/1.2 Poppins,system-ui,sans-serif;color:#fff}',
-    '.sarah-sub{margin:2px 0 0;font-size:13px;color:rgba(255,255,255,.82)}',
     '.sarah-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#fff;cursor:pointer;transition:background-color .2s}',
     '.sarah-x:hover{background:rgba(255,255,255,.14)}',
     '.sarah-x:focus-visible{outline:2px solid #fff;outline-offset:-4px}',
@@ -193,7 +192,7 @@
   box.setAttribute('aria-label', 'Chat with Sarah AI from SN Cleaning Services');
   box.innerHTML =
     '<header class="sarah-head"><span class="sarah-av">' + AVATAR + '</span>' +
-    '<div class="sarah-who"><p class="sarah-name">Sarah AI</p><p class="sarah-sub">SN Cleaning Services</p></div>' +
+    '<div class="sarah-who"><p class="sarah-name">Sarah AI</p></div>' +
     '<button type="button" class="sarah-x" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>' +
     '<div class="sarah-log" role="log" aria-live="polite" aria-relevant="additions"></div>' +
     '<form class="sarah-form" autocomplete="off"><label class="sr-only" for="sarah-in" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Message Sarah AI</label>' +
