@@ -15,6 +15,10 @@ These win over any older page, doc or skill copy.
 1. End of tenancy re clean: 7 days. Never 72 hours. (Services for lived in homes: 24 hours.) The re clean is a guarantee: if we missed something, we come back and put it right at no charge, so "the re clean is free, with no extra fee" is correct and stays. The "never free" rule below is about what customers pay for (like the oven), not about this guarantee.
 2. The oven is part of the end of tenancy clean, the same as the bedrooms, bathrooms and living rooms. The price is built from what the home has: each bedroom, bathroom and extra living room adds to the price, and so does the oven type (single, double or range), all chosen in the booking form. So the oven is always cleaned, and it is never free. Write it like this: "Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type." Never write that the oven is not included, an optional extra, an add on or priced separately, and never write that it is free or "included in the price". Only the end of tenancy prices page shows oven prices, from data/prices.js. This rule is for end of tenancy only.
 
+## Urgent cleans wording (Silvia, 15 Dec 2026)
+
+Across the site write "urgent cleans" (for example "We do urgent cleans when a team is free"), not "same day cleans". "Same day" may stay only on the urgent cleaning pages (/same-day-cleaning/ and its service pages) and on the prices pages (the "Same day, Sunday or bank holiday booking fee" line). Don't add it anywhere else, and don't bring back a sitewide top bar with availability lines.
+
 ## Bot tasks: nothing is left behind (Silvia, 15 Dec 2026)
 
 On 15 Dec we found Dana's tasks from 25 Nov to 4 Dec still waiting: they arrived while pushes and Netlify builds were blocked, and later runs only handled the newest message. What Dana sends must end up live. So, in every bot or scheduled run:
