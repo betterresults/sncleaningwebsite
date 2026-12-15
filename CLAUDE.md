@@ -22,6 +22,7 @@ On 15 Dec we found Dana's tasks from 25 Nov to 4 Dec still waiting: they arrived
 2. 'done' means checked live (page returns 200 and shows the change), never just pushed or saved.
 3. If something blocks going live (push refused, Netlify not building, a host blocked), set the row to 'blocked' with the reason, notify Silvia straight away, and retry it first in every later run until it is live. Never leave a row on 'new' or 'working' at the end of a run.
 4. Reply to Dana per item: live (with the URL), or not live yet with the reason and what happens next. Never tell a bot something is live until you have seen it live.
+5. When any run rewrites CMS text (area_pages intro, local_intro, quick_answer, content_sections), keep every existing internal link `[label](/path/)`: re-wrap the label if it is still in the new text, otherwise keep the sentence that held it (Dana, bot task 14).
 
 ## Code map (Graphify)
 
