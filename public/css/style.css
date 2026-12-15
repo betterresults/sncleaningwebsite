@@ -1612,14 +1612,6 @@ body:not(.no-sticky) .wa-float { bottom: calc(92px + env(safe-area-inset-bottom,
 .hdr-login:hover, .hdr-login:focus-visible { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1040px) { .hdr-login { display: none; } }
 
-/* Website chat bubble (Insighto, loads only after cookies are accepted): main.js measures
-   our WhatsApp button and quote bar and lifts the closed bubble just above them, and it is
-   hidden while the cookie banner is open again. The open chat window keeps its own place. */
-[data-sn-chat].sn-chat-lift { right: 20px !important; left: auto !important; top: auto !important; bottom: var(--sn-chat-b, 96px) !important; transform: none !important; }
-@media (max-width: 600px) { [data-sn-chat].sn-chat-lift { right: 14px !important; } }
-.sn-cookie-open [data-sn-chat].sn-chat-lift { visibility: hidden !important; }
-@media print { [data-sn-chat] { display: none !important; } }
-
 /* Floating chat button (Silvia, 15 Dec 2026): hover or tap to choose the AI assistant or WhatsApp. CSS motion only. */
 .snc{--snc-deep:#1d3f3b;--snc-teal:#2c7d79;--snc-ink:#14302c;position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:90;font-family:Poppins,system-ui,sans-serif}
 body:not(.no-sticky) .snc{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -1669,7 +1661,4 @@ body:not(.no-sticky) .snc{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @keyframes snc-dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-2px)}}
 @keyframes snc-spark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.8) rotate(20deg)}}
 @keyframes snc-live{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 7px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-/* The Insighto bubble is replaced by our button; it only shows if the AI card cannot open the chat itself. */
-[data-sn-chat].sn-chat-lift:not(.sn-chat-show){opacity:0!important;pointer-events:none!important}
-[data-sn-chat].sn-chat-show{animation:snc-ring 1.2s 3}
 @media print{.snc{display:none!important}}

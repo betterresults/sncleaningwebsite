@@ -54,111 +54,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Website chat (Insighto, bot task 76). Third party, so it loads only after optional
-  // cookies are accepted: straight after Accept, or for a returning visitor who accepted
-  // before, once the page has loaded. Either way it waits for the browser to be idle.
-  // Never on the /go/ ad pages, the /book page, inside the hidden form frames or while
-  // Chrome prepares a page in advance. The bubble is lifted above our WhatsApp button
-  // (and the quote bar) with CSS, and hidden while the cookie banner is open again.
-  window.snLoadChat = () => {
-    if (window.__snChat || window.self !== window.top) return;
-    if (document.body.dataset.chat === 'off' || /^\/book(\/|$)/.test(location.pathname)) return;
-    let ok = false;
-    try { ok = localStorage.getItem('sn-consent') === 'accepted'; } catch (_) {}
-    if (!ok) return;
-    window.__snChat = true;
-    const ours = new Set(Array.from(document.body.children));
-    // Sit the closed bubble 12px above whichever of our bottom buttons reaches highest.
-    const place = () => {
-      let top = innerHeight;
-      document.querySelectorAll('.sticky-bar, .snc-fab').forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.height > 0 && r.top < innerHeight) top = Math.min(top, r.top);
+  // Website chat: Sarah (public/js/sarah.js, bot task 82, Silvia 15 Dec 2026). Our own chat
+  // window talking to the same Insighto assistant. Nothing loads at page start: sarah.js is
+  // fetched only when a visitor opens the chat, and only after optional cookies are accepted
+  // (it connects to Insighto). A visitor who had Sarah open on the last page gets her back
+  // once this page is idle. Never on the /book page, inside the hidden form frames or while
+  // Chrome prepares a page in advance.
+  const chatAllowed = () => window.self === window.top && document.body.dataset.chat !== 'off' && !/^\/book(\/|$)/.test(location.pathname);
+  const consented = () => { try { return localStorage.getItem('sn-consent') === 'accepted'; } catch (_) { return false; } };
+  let sarahLoading = null;
+  window.snOpenChat = () => {
+    window.__snChatWanted = false;
+    if (!chatAllowed() || !consented()) return;
+    if (window.snSarah) { window.snSarah.open(); return; }
+    if (!sarahLoading) {
+      sarahLoading = new Promise((resolve, reject) => {
+        const own = document.querySelector('script[src*="/js/main.js"]');
+        const v = own ? (own.getAttribute('src').split('?')[1] || '') : '';
+        const s = document.createElement('script');
+        s.src = '/js/sarah.js' + (v ? '?' + v : '');
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = () => { sarahLoading = null; reject(); };
+        document.body.appendChild(s);
       });
-      document.documentElement.style.setProperty('--sn-chat-b', Math.max(16, Math.round(innerHeight - top + 12)) + 'px');
-    };
-    const mark = () => {
-      place();
-      Array.from(document.body.children).forEach((top) => {
-        if (ours.has(top)) return;
-        [top].concat(Array.from(top.querySelectorAll('*'))).forEach((el) => {
-          if (getComputedStyle(el).position !== 'fixed') return;
-          el.setAttribute('data-sn-chat', '');
-          const r = el.getBoundingClientRect();
-          // Only the small closed bubble is moved; the open chat window keeps its own place.
-          const small = r.width > 0 && r.width <= 140 && r.height <= 140 && r.left > innerWidth / 2;
-          el.classList.toggle('sn-chat-lift', small);
-        });
-      });
-    };
-    const start = () => {
-      window.widget_id = '01a2792d-32d8-7844-9bab-c4fae6e4f51b';
-      const css = document.createElement('link');
-      css.rel = 'stylesheet';
-      css.href = 'https://cdn.insighto.ai/assets/widget.min.css';
-      document.head.appendChild(css);
-      // The page has loaded already, so handlers the widget adds for DOMContentLoaded or
-      // load would never fire. Catch them while the script runs and call them at once.
-      const caught = [];
-      const winAdd = window.addEventListener;
-      const docAdd = document.addEventListener;
-      const wrap = (target, add) => function (type, fn, opts) {
-        if (this === target && fn && (type === 'DOMContentLoaded' || type === 'load' || type === 'readystatechange')) caught.push({ target, fn, type });
-        return add.call(this, type, fn, opts);
-      };
-      window.addEventListener = wrap(window, winAdd);
-      document.addEventListener = wrap(document, docAdd);
-      const restore = () => {
-        if (window.addEventListener !== winAdd) window.addEventListener = winAdd;
-        if (document.addEventListener !== docAdd) document.addEventListener = docAdd;
-      };
-      const s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://cdn.insighto.ai/assets/widget.min.js';
-      s.onload = () => {
-        restore();
-        const seen = new Set();
-        caught.forEach(({ target, fn, type }) => {
-          if (seen.has(fn)) return;
-          seen.add(fn);
-          try {
-            const ev = new Event(type);
-            if (typeof fn === 'function') fn.call(target, ev);
-            else if (typeof fn.handleEvent === 'function') fn.handleEvent(ev);
-          } catch (_) { /* the chat simply does not show */ }
-        });
-        let queued = false;
-        const mo = new MutationObserver(() => {
-          if (queued) return;
-          queued = true;
-          requestAnimationFrame(() => { queued = false; mark(); });
-        });
-        mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
-        mark();
-        window.addEventListener('resize', place, { passive: true });
-        if (window.__snChatWanted && window.snOpenChat) window.snOpenChat();
-      };
-      s.onerror = restore;
-      document.body.appendChild(s);
-    };
-    const idle = () => {
-      if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 3000 });
-      else setTimeout(start, 3000);
-    };
-    const afterLoad = () => {
-      if (document.readyState === 'complete') idle();
-      else window.addEventListener('load', idle, { once: true });
-    };
+    }
+    sarahLoading.then(() => { if (window.snSarah) window.snSarah.open(); }, () => {
+      const wa = document.querySelector('.snc-wa');
+      if (wa) window.open(wa.href, '_blank', 'noopener');
+    });
+  };
+  // Called straight after Accept on the cookie banner.
+  window.snLoadChat = () => { if (window.__snChatWanted) window.snOpenChat(); };
+  (() => {
+    let reopen = false;
+    try { reopen = sessionStorage.getItem('sn-sarah-open') === '1'; } catch (_) {}
+    if (!reopen || !chatAllowed() || !consented()) return;
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(window.snOpenChat, { timeout: 3000 }) : setTimeout(window.snOpenChat, 1500));
+    const afterLoad = () => (document.readyState === 'complete' ? idle() : window.addEventListener('load', idle, { once: true }));
     if (document.prerendering) document.addEventListener('prerenderingchange', afterLoad, { once: true });
     else afterLoad();
-  };
-  window.snLoadChat();
+  })();
 
   // Floating chat button (views/partials/chat-button.ejs, Silvia 15 Dec 2026). Hover opens it
-  // with a mouse, a tap or click toggles it. "Chat with our AI assistant" opens the Insighto
-  // chat above (its own bubble stays hidden). Before cookies are accepted the chat cannot
-  // load, so the cookie banner is shown and the chat opens straight after Accept. If the
-  // chat cannot be opened by script, its own bubble is shown and pulses next to our button.
+  // with a mouse, a tap or click toggles it. "Chat with our AI assistant" opens Sarah (above).
+  // Before cookies are accepted the chat cannot load, so the cookie banner is shown and Sarah
+  // opens straight after Accept.
   const snc = document.getElementById('snc');
   if (snc) {
     const fab = document.getElementById('snc-fab');
@@ -186,34 +127,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', (e) => { if (isOpen() && !snc.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { setOpen(false); fab.focus(); } });
 
-    const chatAllowed = window.self === window.top && document.body.dataset.chat !== 'off' && !/^\/book(\/|$)/.test(location.pathname);
-    if (!chatAllowed && ai) ai.hidden = true;
-    const chatOpen = () => Array.from(document.querySelectorAll('[data-sn-chat]')).some((el) => {
-      const r = el.getBoundingClientRect();
-      return r.width > 200 && r.height > 250 && getComputedStyle(el).visibility !== 'hidden';
-    });
-    window.snOpenChat = () => {
-      window.__snChatWanted = false;
-      let tries = 0;
-      const attempt = () => {
-        const bubble = document.querySelector('[data-sn-chat].sn-chat-lift');
-        if (!bubble) { if (++tries < 40) setTimeout(attempt, 250); return; }
-        const r = bubble.getBoundingClientRect();
-        const target = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        const el = target && bubble.contains(target) ? target : (bubble.querySelector('button, [role="button"], a') || bubble);
-        try { el.click(); } catch (_) {}
-        setTimeout(() => {
-          if (chatOpen()) return;
-          bubble.classList.add('sn-chat-show');
-        }, 700);
-      };
-      attempt();
-    };
+    if (!chatAllowed() && ai) ai.hidden = true;
     if (ai) {
       ai.addEventListener('click', (e) => {
         e.preventDefault();
         setOpen(false);
-        if (window.__snChat) { window.snOpenChat(); return; }
+        if (consented()) { window.snOpenChat(); return; }
         window.__snChatWanted = true;
         const cookieNote = document.getElementById('cookie-note');
         if (cookieNote) {
