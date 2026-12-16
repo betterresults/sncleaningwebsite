@@ -104,7 +104,7 @@ const DATES = {
   '/house-cleaning-time-calculator': isoDay(timeCalc.PUBLISHED),
   '/end-of-tenancy-cleaning-cost-calculator': isoDay(eotCost.PUBLISHED),
   '/carpet-cleaning-cost-calculator': isoDay(carpetCost.PUBLISHED),
-  '/after-builders-cleaning/prices': isoDay(abPrices.PUBLISHED),
+  '/after-builders-cleaning/prices': isoDay(abPrices.MODIFIED),
   '/prices': '2026-12-08',
   '/areas': '2026-11-28',
   '/reviews': '2026-12-09',

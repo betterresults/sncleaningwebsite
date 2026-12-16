@@ -12,6 +12,11 @@
 .ep-eyebrow{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 .ep-answer{font-size:clamp(1.08rem,1.6vw,1.28rem);max-width:46em;color:var(--ink)}
 .ep-answer-sub{max-width:46em}
+.ep-lead-q{font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.45rem);color:var(--ink);margin:4px 0 6px!important}
+.ep-lead-q strong{font-weight:600}
+.ep-factors{list-style:none;padding:0;margin:22px 0 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.ep-factors li{background:var(--sand);border-radius:18px;padding:18px 20px;border-left:4px solid var(--primary)}
+.ep-factors p{margin:0}
 .ep-answer-sub a{color:#0e332f;text-decoration:underline;text-underline-offset:.15em}
 .ep-hero .h-btn{margin-top:10px}
 .ep-facts{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -19,6 +24,7 @@
 .ep-facts b{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--ink)}
 .ep-band{padding:clamp(48px,7vw,88px) 0}
 .ep-white{background:#fff}
+.ep-white+.ep-white{border-top:1px solid var(--line)}
 .ep-sand{background:var(--sand)}
 .ep-deep{background:var(--deep);color:#e6efe8}
 .ep-deep h2{color:#fff}

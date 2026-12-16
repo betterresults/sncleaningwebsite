@@ -69,9 +69,12 @@ const faqs = [
 
 // Page built 25 Nov 2026 (file header). Used as WebPage datePublished.
 const PUBLISHED = '2026-11-25';
+// Last real content change: direct answer and cost factors section (bot task 93, Dana, 16 Dec 2026).
+const MODIFIED = '2026-12-16';
 
 module.exports = {
   PUBLISHED,
+  MODIFIED,
   hourlyRate,
   fullDayHours,
   methods,

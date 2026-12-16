@@ -973,7 +973,7 @@ app.get('/after-builders-cleaning/prices', (req, res) => {
     breadcrumbs,
     designV2: true,
     ...aiPageDates(prices.PUBLISHED),
-    webPageDateModified: pageDates.isoDay(prices.PUBLISHED),
+    webPageDateModified: pageDates.isoDay(prices.MODIFIED),
     structuredData: [
       ...res.locals.structuredData,
       schema.buildBreadcrumbList(breadcrumbs),

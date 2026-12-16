@@ -7,12 +7,15 @@
   const book = bookUrl('after-builders-cleaning');
   const opt = (name, value, label, checked) => '<label class="ep-opt"><input type="radio" name="' + name + '" value="' + value + '"' + (checked ? ' checked' : '') + '><span>' + label + '</span></label>';
   const day = p.hourlyRate * p.fullDayHours;
+  const studioFrom = p.flats.find(function (f) { return f.key === 'studio'; }).prices[0];
 %>
 <div class="ep">
 
 <header class="ep-hero"><div class="ep-wrap">
   <h1>After builders cleaning prices in London and Essex</h1>
-  <p class="ep-answer">There are three ways to price an after builders clean, depending on the job: by the size of the home when it's empty, by the hour when only one area was done, or by the day for builders and developers. Hourly and daily work is <%= money(p.hourlyRate) %> per cleaner per hour.</p>
+  <p class="ep-lead-q"><strong>How much does after builders cleaning cost?</strong></p>
+  <p class="ep-answer">At SN Cleaning Services, an after builders clean of an empty home starts from <%= money(studioFrom) %> for an unfurnished studio flat, and the price grows with the size of the home and what it has. Cleaning one room or area costs <%= money(p.hourlyRate) %> per cleaner per hour, and a cleaner for a full <%= p.fullDayHours %> hour day costs <%= money(day) %>.</p>
+  <p class="ep-answer-sub">There are three ways to price an after builders clean, depending on the job: by the size of the home when it's empty, by the hour when only one area was done, or by the day for builders and developers. Hourly and daily work is <%= money(p.hourlyRate) %> per cleaner per hour.</p>
   <p class="ep-answer-sub">These prices are the same for <a href="/after-builders-cleaning/london/">after builders cleaning in London</a> and in Essex.</p>
 
   <div class="ep-three ep-methods">
@@ -52,6 +55,19 @@
     </aside>
   </form>
 </div></header>
+
+<section class="ep-band ep-white" id="cost-factors"><div class="ep-wrap">
+  <h2>What affects the cost of an after builders clean?</h2>
+  <p class="ep-intro">The price of an after builders clean from SN Cleaning Services depends on the size of the home, whether it is empty or furnished, how much of the home the work touched, and how many cleaners and hours the job needs. Extras such as extra rooms are added in the booking form.</p>
+  <ul class="ep-factors">
+    <li><h3>Size and type of home</h3><p>A flat or a house, and the number of bedrooms. Each size has its own price in the <a href="#price-list">price list below</a>, starting with a studio flat.</p></li>
+    <li><h3>Unfurnished, part furnished or furnished</h3><p>Furniture means more to dust and clean around, so the price list has a column for each.</p></li>
+    <li><h3>Whole home or one area</h3><p>An empty home is priced by its size. If you live there and only one room or area was renovated, you pay by the hour, at <%= money(p.hourlyRate) %> per cleaner per hour.</p></li>
+    <li><h3>Cleaners and hours</h3><p>For bigger homes, or when builders are still on site, you book cleaners by the day: <%= money(day) %> per cleaner for <%= p.fullDayHours %> hours.</p></li>
+    <li><h3>Extras</h3><p>Extra bathrooms and rooms, waste removal and the other <a href="#extras">extras listed further down</a>. You choose them in the booking form, so you only pay for what the job needs.</p></li>
+  </ul>
+  <p class="ep-center"><a class="h-btn h-btn--primary" href="<%= book %>">Get a Free Quote</a></p>
+</div></section>
 
 <section class="ep-band ep-white"><div class="ep-wrap">
   <h2>Real after builders cleans and what they cost</h2>
