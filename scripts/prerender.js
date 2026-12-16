@@ -171,6 +171,13 @@ async function buildRoutes() {
     if (m.updatedAt) r.lastmod = pageDates.laterDay(r.lastmod, m.updatedAt);
   }
   blogPosts.filter((p) => p.noindex).forEach((p) => { const r = all.find((x) => x.url === `/blog/${p.slug}`); if (r) r.sitemap = false; });
+  // Static pages built from code and data files: lastmod also moves when what the
+  // page is built from really changed (lib/content-dates.js, Dana bot task 95).
+  const codeDates = require('../lib/content-dates').contentDates();
+  for (const r of all) {
+    const key = r.url === '/' ? '/' : r.url.replace(/\/$/, '');
+    if (codeDates[key]) r.lastmod = pageDates.laterDay(r.lastmod, codeDates[key]);
+  }
   return all;
 }
 

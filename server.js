@@ -34,6 +34,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Page edits, SEO and colours saved in the website editor (/admin).
 const editorContent = require('./lib/editor-content');
 const pageDates = require('./data/page-dates');
+const contentDates = require('./lib/content-dates');
 const areasList = require('./lib/areas-list');
 // Pages whose business schema lists every town we cover (Silvia, 9 Dec 2026).
 const TOWN_LIST_PATHS = new Set(['/', '/areas', '/about', '/contact']);
@@ -176,10 +177,20 @@ app.use(async (req, res, next) => {
     let date = locals.webPageDateModified || res.locals.webPageDateModified || pageDates.staticDate(req.path);
     const meta = editorContent.pageMeta(req.path);
     if (meta && meta.updatedAt) date = pageDates.laterDay(date, meta.updatedAt);
+    // Static pages: the day what the page is built from last changed (lib/content-dates.js).
+    if (res.statusCode === 200) date = pageDates.laterDay(date, contentDates.codeDate(req.path));
     const day = pageDates.isoDay(date);
     if (day) {
       locals.webPageDateModified = day;
       res.locals.webPageDateModified = day;
+      // A guide or tool block about this same page carries the same modified day.
+      if (Array.isArray(locals.structuredData)) {
+        const here = String(res.locals.canonicalUrl || '').replace(/\/$/, '');
+        const samePage = (b) => [b.url, b.mainEntityOfPage].some((u) => typeof u === 'string' && u.replace(/\/$/, '') === here);
+        locals.structuredData = locals.structuredData.map((b) =>
+          b && b.dateModified && samePage(b) && pageDates.isoDay(b.dateModified) < day ? { ...b, dateModified: day } : b
+        );
+      }
     }
     return render(view, locals, cb);
   };
@@ -1022,6 +1033,8 @@ const SERVICE_TITLES = { 'domestic-cleaning': 'Domestic Cleaning', 'airbnb-clean
 app.get('/end-of-tenancy-cleaning/prices', (req, res) => {
   const prices = require('./data/eot-prices');
   const url = '/end-of-tenancy-cleaning/prices';
+  // The prices date follows the last real change to this page (lib/content-dates.js).
+  const pricesDay = pageDates.laterDay(prices.PRICES_LAST_UPDATED, contentDates.codeDate(url));
   const breadcrumbs = [
     ...res.locals.breadcrumbs,
     { name: 'End of Tenancy Cleaning', url: '/end-of-tenancy-cleaning' },
@@ -1031,12 +1044,12 @@ app.get('/end-of-tenancy-cleaning/prices', (req, res) => {
     title: 'End of Tenancy Cleaning Prices London & Essex | Calculator',
     metaDescription:
       'End of tenancy cleaning prices for every flat and house size in London and Essex, with a calculator, extras and what is included. Book online.',
-    p: prices,
+    p: Object.assign(Object.create(prices), { PRICES_LAST_UPDATED: pricesDay, pricesUpdatedLabel: prices.formatUpdated(pricesDay) }),
     breadcrumbs,
     designV2: true,
     hideUpdated: true,
     ...aiPageDates(prices.PRICES_LAST_UPDATED),
-    webPageDateModified: prices.PRICES_LAST_UPDATED,
+    webPageDateModified: pricesDay,
     structuredData: [
       ...res.locals.structuredData,
       schema.buildBreadcrumbList(breadcrumbs),

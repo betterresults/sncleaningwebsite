@@ -73,3 +73,7 @@ The Superpowers skills are committed in `.claude/skills/` too. Use them like thi
 ## Finding new skills
 
 find-skills (Vercel, MIT) is committed in `.claude/skills/`. When a task needs a skill this repo doesn't have, use it to search the open skills directory (skills.sh), check install counts and the source before recommending one, and ask Silvia before installing anything new.
+
+## Sitemap dates for code built pages (Dana, bot task 95, 16 Dec 2026)
+
+Static pages (prices pages, calculators, checklists, About and so on) get their sitemap lastmod from `lib/content-dates.js`, which fingerprints what each page is built from. When `npm run build` says "updated data/content-dates.json", commit that file with your change, so the date of the changed pages is right. A new static page needs a line in `pageSources()` there.

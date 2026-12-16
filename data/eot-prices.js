@@ -237,6 +237,7 @@ module.exports = {
   flats, houses, furnishing, extraRooms, ovens, extras, sameDayFee, sizeAnswers, timeGuide, examples, realJobs, faqs,
   PRICES_LAST_UPDATED,
   pricesUpdatedLabel: pricesUpdatedLabel(PRICES_LAST_UPDATED),
+  formatUpdated: pricesUpdatedLabel,
   PRICE_LOW,
   PRICE_HIGH,
   priceAnswer
