@@ -69,6 +69,25 @@
   </div>
 </section>
 
+<% if (page.frequency) { %>
+<!-- ============ HOW OFTEN (optional, data: page.frequency) ============ -->
+<section class="h-section h-sand">
+  <div class="h-wrap w-understand">
+    <div class="h-head">
+      <p class="h-eyebrow">How often</p>
+      <h2 class="h-title"><%= page.frequency.heading %></h2>
+    </div>
+    <div class="w-prose">
+      <% page.frequency.paragraphs.forEach(function (p) { %><p><%= p %></p><% }); %>
+      <% (page.frequency.questions || []).forEach(function (q) { %>
+        <h3><%= q.heading %></h3>
+        <% q.paragraphs.forEach(function (p) { %><p><%= p %></p><% }); %>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
 <!-- ============ PROMISE ============ -->
 <section class="h-section h-sand h-section--tight">
   <div class="h-wrap">

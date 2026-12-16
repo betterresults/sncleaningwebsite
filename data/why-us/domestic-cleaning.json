@@ -2,10 +2,10 @@
  "service_slug": "domestic-cleaning",
  "service_name": "Domestic cleaning",
  "nav_label": "Domestic cleaning",
- "meta_title": "Regular Home Cleaning, Done Properly | SN Cleaning Services",
- "meta_description": "Regular home cleaning in London and Essex by our own trained team, with a show up guarantee. We clean the areas that get missed day to day.",
+ "meta_title": "Regular Home Cleaning in London & Essex | Domestic Cleaners",
+ "meta_description": "Looking for a regular cleaner? Our own DBS checked domestic cleaners keep London and Essex homes clean weekly, fortnightly or monthly. Get a quote.",
  "h1": "Come home to the clean house you booked",
- "intro": "A lot of our regular customers are busy families. They leave early in the morning, come back in the evening, and on cleaning day they expect to open the door to a clean house. We understand what it means if that doesn't happen, and we make sure it does.",
+ "intro": "A lot of our regular customers are busy families. They leave early in the morning, come back in the evening, and on cleaning day they expect to open the door to a clean house. We understand what it means if that doesn't happen, and we make sure it does. Our domestic cleaning services cover regular house cleaning, weekly or fortnightly, and one off cleans when you need them.",
  "understand": {
   "heading": "Regular cleaning isn't light cleaning",
   "paragraphs": [
@@ -69,6 +69,27 @@
    }
   ]
  },
+ "frequency": {
+  "heading": "How often should you book a regular cleaner?",
+  "paragraphs": [
+   "Most homes choose a weekly clean or fortnightly domestic cleaning, and some choose monthly. A weekly cleaning service suits busy families and homes with pets or children, because dust, kitchen grease and bathroom marks never get long to build up. A fortnightly clean suits smaller homes or people who keep on top of things between visits.",
+   "Regular cleaning alone isn't enough for every area, though. Some areas need a deeper clean, ideally monthly or every 2 or 3 months, and a deeper clean usually takes about double the time. Tell us the size of your home and your cleaning needs, and we plan the time around them."
+  ],
+  "questions": [
+   {
+    "heading": "What can a cleaner do in 3 hours?",
+    "paragraphs": [
+     "A 3 hour clean covers your home plus the cleaning tasks that get missed day to day: the tops and the outside of the kitchen cupboards, the microwave, taking the rubbish out and cleaning the bin, as well as bathroom cleaning and the rest of your home. That's why we plan the time for each home instead of rushing through."
+    ]
+   },
+   {
+    "heading": "Do you offer one off cleans as well as regular cleaning?",
+    "paragraphs": [
+     "Yes. As well as regular domestic cleaning, you can book one off cleans, and deep cleaning when your home needs more. One off and deep cleans are priced differently from regular cleaning, and the booking form shows your exact price before you book."
+    ]
+   }
+  ]
+ },
  "promise": {
   "heading": "Our promise to you",
   "paragraphs": [
@@ -103,6 +124,18 @@
   {
    "question": "How much does domestic cleaning cost?",
    "answer": "Domestic cleaning starts from £23 per hour."
+  },
+  {
+   "question": "How much does regular weekly or fortnightly cleaning cost?",
+   "answer": "Regular cleaning is priced by the hour, and weekly regular cleaning starts from £23 per hour. The price depends on how often we come and whether we bring the hoover and mop, and your exact price shows in the booking form before you book."
+  },
+  {
+   "question": "Do your cleaners bring their own products?",
+   "answer": "Yes. Our cleaners always bring the cleaning products and cloths, and they're professional products, so you see the difference in the bathroom and kitchen straight away. In the booking form you tell us whether you have a hoover and mop at home or want us to bring them too."
+  },
+  {
+   "question": "How often should I have a regular cleaner?",
+   "answer": "Weekly or fortnightly suits most homes, with monthly as another option. Some areas also need a deeper clean, ideally monthly or every 2 or 3 months."
   },
   {
    "question": "What is your show up guarantee?",

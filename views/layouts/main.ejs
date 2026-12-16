@@ -26,7 +26,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Open Graph / Twitter -->
-  <% const ogTitle = (typeof title !== 'undefined' ? title : site.name) + ' | ' + site.name; %>
+  <% const ogBase = (typeof title !== 'undefined' ? title : site.name); const ogTitle = ogBase.indexOf(site.name) !== -1 ? ogBase : ogBase + ' | ' + site.name; /* never repeat the business name (Dana, bot task 100) */ %>
   <% const ogDesc = (typeof metaDescription !== 'undefined' && metaDescription) ? metaDescription : site.name + ', domestic cleaning in London and Essex.'; %>
   <% const ogAlt = (typeof ogImageAlt !== 'undefined' && ogImageAlt) ? ogImageAlt : 'SN Cleaning Services, domestic cleaning in London and Essex'; %>
   <meta property="og:type" content="<%= (typeof ogType !== 'undefined' && ogType) ? ogType : (typeof post !== 'undefined' ? 'article' : 'website') %>" />
