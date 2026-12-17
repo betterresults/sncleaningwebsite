@@ -890,6 +890,22 @@
 .jv-case { font-size: .88rem; font-weight: 600; color: var(--h-primary); text-decoration: underline; }
 @media (max-width: 560px) { .jv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 
+/* ============ BEFORE AND AFTER PHOTOS (views/partials/before-after-gallery.ejs) ============ */
+.ba-intro { font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.65; color: var(--h-text); margin: 14px 0 0; max-width: 40em; }
+.ba-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px); }
+.ba-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; min-width: 0; }
+.ba-shot { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.ba-frame { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: var(--h-line); }
+.ba-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ba-label { position: absolute; left: 10px; top: 10px; padding: 4px 11px; border-radius: 999px; font-size: .8rem; font-weight: 600; line-height: 1.4; color: #fff; background: rgba(20, 48, 44, .82); }
+.ba-label--after { background: var(--h-primary); }
+.ba-shot figcaption { font-size: .9rem; line-height: 1.45; color: var(--h-muted); overflow-wrap: break-word; }
+@media (max-width: 700px) {
+  .ba-grid { grid-template-columns: minmax(0, 1fr); }
+  .ba-pair { gap: 10px; }
+  .ba-shot figcaption { font-size: .84rem; }
+}
+
 /* ============ REVIEWS page: Feedspace Wall of Love (views/reviews.ejs) ============ */
 .w-wall .h-title { margin: 0; }
 .w-wall-lead { font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.7; color: var(--h-text); margin: 14px 0 0; max-width: 40em; }

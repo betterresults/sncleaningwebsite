@@ -68,6 +68,7 @@ const whyUs = require('./data/why-us');
 const sameDay = require('./data/same-day');
 app.locals.sameDayFor = sameDay.forService;
 const jobVideoLib = require('./lib/videos');
+const baGalleryLib = require('./lib/before-after-gallery');
 const checklist = require('./data/checklist');
 const faqs = require('./data/faqs');
 const urgency = require('./data/urgency-copy');
@@ -1758,8 +1759,10 @@ app.get('/:slug', async (req, res, next) => {
   const pickedReviews = reviewsForService(testimonials, page.slug);
   const caseStudies = editorContent.editorPosts('case').filter((c) => !c.noindex && c.service && service.title && c.service.toLowerCase() === service.title.toLowerCase());
   const share = serviceOg(page.slug, service.title);
+  const baGallery = v2 ? baGalleryLib.forService(page.slug) : null;
   res.render(v2 ? 'service-v2' : 'service-detail', {
     jobVideos: svcJobVideos,
+    baGallery,
     caseStudies,
     designV2: v2,
     heroPreload: v2 ? ((page.images && page.images.length) ? page.images[0] : serviceImage(page.slug)) : null,
@@ -1794,7 +1797,8 @@ app.get('/:slug', async (req, res, next) => {
       schema.buildBreadcrumbList(breadcrumbs),
       schema.buildService({ service, page, coverageAreas }),
       ...(faqPage ? [faqPage] : []),
-      ...jobVideoLib.buildVideoSchema(svcJobVideos.videos)
+      ...jobVideoLib.buildVideoSchema(svcJobVideos.videos),
+      ...baGalleryLib.buildImageSchema(baGallery)
     ], pickedReviews)
   });
 });
@@ -1995,9 +1999,11 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
     const abArea = service.slug === 'after-builders-cleaning' ? areaFromH1(ov && ov.h1 ? plainPlaceName(ov.h1) : '', place) : null;
     // Seven more services: one title and meta pattern each (lib/area-seo-patterns.js, bot task 65).
     const patArea = areaSeo.PATTERNS[service.slug] ? areaSeo.areaFromH1(ov && ov.h1 ? plainPlaceName(ov.h1) : '', place) : null;
+        const baGallery = baGalleryLib.forService(service.slug);
         return res.render('area-v2', {
       ...serviceOg(service.slug, (fullService && fullService.title) || service.title),
       jobVideos: areaJobVideos,
+      baGallery,
       recentCleans,
       ...areaPageDates(page),
       mapLink,
@@ -2028,7 +2034,8 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
         schema.buildServiceAreaPage({ service, page: pageWithCopy, region }),
         ...(faq ? [faq] : []),
         ...jobVideoLib.buildVideoSchema(areaJobVideos.videos),
-        ...jobVideoLib.buildVideoSchema(recentCleans)
+        ...jobVideoLib.buildVideoSchema(recentCleans),
+        ...baGalleryLib.buildImageSchema(baGallery)
       ], pickedReviews)
     });
   }

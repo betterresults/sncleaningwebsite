@@ -1,0 +1,28 @@
+<%# Before and after photo gallery (bot task 121). Shows only when baGallery has pairs whose files are all in place.
+    Expects: baGallery = { heading, intro, pairs: [{ before, after }] } from lib/before-after-gallery.js. %>
+<% if (typeof baGallery !== 'undefined' && baGallery && baGallery.pairs && baGallery.pairs.length) {
+  const afterVideos = typeof jobVideos !== 'undefined' && jobVideos && jobVideos.videos && jobVideos.videos.length; %>
+<section class="h-section <%= afterVideos ? 'h-sand' : 'h-white' %>" id="before-after-photos" aria-labelledby="ba-gallery-title">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title" id="ba-gallery-title"><%= baGallery.heading %></h2>
+      <p class="ba-intro"><%= baGallery.intro %></p>
+    </div>
+    <ul class="ba-grid">
+      <% baGallery.pairs.forEach(function (p) { %>
+        <li class="ba-pair">
+          <% [['Before', p.before], ['After', p.after]].forEach(function (s) { const img = s[1]; %>
+            <figure class="ba-shot">
+              <div class="ba-frame">
+                <img src="<%= img.thumb %>" srcset="<%= img.thumb %> 600w, <%= img.src %> 1440w" sizes="(min-width: 1100px) 280px, (min-width: 700px) 24vw, 46vw" width="600" height="800" alt="<%= img.alt %>" title="<%= img.title %>" loading="lazy" decoding="async" />
+                <span class="ba-label ba-label--<%= s[0].toLowerCase() %>"><%= s[0] %></span>
+              </div>
+              <figcaption><%= img.caption %></figcaption>
+            </figure>
+          <% }); %>
+        </li>
+      <% }); %>
+    </ul>
+  </div>
+</section>
+<% } %>
