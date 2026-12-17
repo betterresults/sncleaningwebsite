@@ -188,7 +188,7 @@
       <% page.faqs.forEach(function (faq) { %>
         <details class="h-faq-item">
           <summary><h3><%= faq.question %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
-          <p><%= faq.answer %></p>
+          <p><%- linkifyInternal(faq.answer) %></p>
         </details>
       <% }); %>
       <% const wTeaser = serviceFaqTeaser(page.slug); %>
