@@ -1,5 +1,7 @@
 <%# Why us page for one service. Content: data/why-us/{slug}.json. Styles: h- and a- classes plus w- classes at the end of public/css/home.css %>
 
+<% const wText = function (t) { return linkifyInternal(t).replace(/\[([^\]]+)\]\(book:\)/g, function (m, label) { return '<a href="' + bookUrl() + '">' + label + '</a>'; }); }; %>
+
 <!-- ============ HERO ============ -->
 <section class="a-hero w-hero">
   <div class="h-wrap w-hero-inner">
@@ -49,6 +51,24 @@
     </ul>
   </div>
 </section>
+
+<% if (page.local) { %>
+<!-- ============ LOCAL TEAM (optional, data: page.local; [label](/path/) and [label](book:) become links) ============ -->
+<section class="h-section h-white">
+  <div class="h-wrap w-understand">
+    <div class="h-head">
+      <h2 class="h-title"><%= page.local.heading %></h2>
+    </div>
+    <div class="w-prose">
+      <% page.local.paragraphs.forEach(function (p) { %><p><%- wText(p) %></p><% }); %>
+      <% if (page.local.sub) { %>
+        <h3><%= page.local.sub.heading %></h3>
+        <% page.local.sub.paragraphs.forEach(function (p) { %><p><%- wText(p) %></p><% }); %>
+      <% } %>
+    </div>
+  </div>
+</section>
+<% } %>
 
 <!-- ============ HOW IT WORKS ============ -->
 <section class="h-section h-white">
@@ -142,6 +162,20 @@
 </section>
 
 <%- include('partials/job-videos') %>
+
+<% if (page.more_services) { %>
+<!-- ============ MORE SERVICES (optional, data: page.more_services) ============ -->
+<section class="h-section h-sand">
+  <div class="h-wrap w-understand">
+    <div class="h-head">
+      <h2 class="h-title"><%= page.more_services.heading %></h2>
+    </div>
+    <div class="w-prose">
+      <% page.more_services.paragraphs.forEach(function (p) { %><p><%- wText(p) %></p><% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
 
 <!-- ============ FAQ ============ -->
 <section class="h-section h-white" id="faqs">

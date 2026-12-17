@@ -9,7 +9,7 @@
  "understand": {
   "heading": "Regular cleaning isn't light cleaning",
   "paragraphs": [
-   "People often say regular cleaning is just a light clean. I don't see it that way. Anyone can wipe a bit of dust and run the hoover round. Even if you're really busy, you can find 30 minutes to do that yourself.",
+   "People often say domestic cleaning is just a light clean. I don't see it that way. Anyone can wipe a bit of dust and run the hoover round. Even if you're really busy, you can find 30 minutes to do that yourself.",
    "When you book a professional cleaning service, you should get more than you could do on your own: better results, and the areas that usually get skipped.",
    "You already tidy up and clean every day. What you need is a cleaner who does the jobs that take more time and more trouble: the tops and the outside of the kitchen cupboards, the microwave, taking the rubbish out and cleaning the bin. Many cleaning companies see these as unimportant on a regular clean. We see them as the reason you booked us.",
    "And I know what it means when a cleaner doesn't turn up. You open the door after a long day and the house hasn't been cleaned. That's why our show up guarantee covers your regular clean too."
@@ -20,7 +20,7 @@
   "items": [
    {
     "title": "Our show up guarantee",
-    "text": "We have systems in place so our cleaners arrive on the day and at the time you booked. We check on them early in the morning and again in the late afternoon. If something outside our control happens, your clean is still done within 12 hours, or it's free."
+    "text": "We have systems in place so we arrive on the day and at the time you booked. We check on the team early in the morning and again in the late afternoon. If something outside our control happens, your clean is still done within 12 hours, or it's free."
    },
    {
     "title": "A true clean, every visit",
@@ -35,14 +35,26 @@
     "text": "We usually send a team only on jobs of 6 hours or more. Two cleaners for an hour and a half never get through what one cleaner does in 3 hours."
    },
    {
-    "title": "Cleaners we train ourselves",
-    "text": "Every new cleaner goes through a trial, then works alongside one of our cleaners for two to four weeks. After that we check their work at least three times a week until we're confident in them."
+    "title": "A team we train ourselves",
+    "text": "Every new cleaner goes through a trial, then works alongside an experienced member of our team for two to four weeks. After that we check their work at least three times a week until we're confident in them."
    },
    {
     "title": "Tell us within 24 hours",
     "text": "If anything isn't right after your clean, tell us within 24 hours and we'll deal with it."
    }
   ]
+ },
+ "local": {
+  "heading": "Local domestic cleaners, not a cleaning agency",
+  "paragraphs": [
+   "Many house cleaning services are agencies that pass your home to whoever is free, or apps that connect you with an independent cleaner. We work differently. Our domestic cleaners are our own team of local cleaners in London and Essex, trained by us and managed by us, so the house cleaners who come to your home know how we want every room done. If your usual cleaner is away, we send another member of our own team, so your home cleaning service doesn't stop."
+  ],
+  "sub": {
+   "heading": "Find a house cleaner near you",
+   "paragraphs": [
+    "We cover homes across London and Essex. Check your area on our [areas page](/areas/), then choose the day and how often you want us in the [booking form](book:)."
+   ]
+  }
  },
  "process": {
   "heading": "How your regular clean works",
@@ -73,7 +85,7 @@
   "heading": "How often should you book a regular cleaner?",
   "paragraphs": [
    "Most homes choose a weekly clean or fortnightly domestic cleaning, and some choose monthly. A weekly cleaning service suits busy families and homes with pets or children, because dust, kitchen grease and bathroom marks never get long to build up. A fortnightly clean suits smaller homes or people who keep on top of things between visits.",
-   "Regular cleaning alone isn't enough for every area, though. Some areas need a deeper clean, ideally monthly or every 2 or 3 months, and a deeper clean usually takes about double the time. Tell us the size of your home and your cleaning needs, and we plan the time around them."
+   "Your weekly clean alone isn't enough for every area, though. Some areas need a deeper clean, ideally monthly or every 2 or 3 months, and a deeper clean usually takes about double the time. Tell us the size of your home and your cleaning needs, and we plan the time around them."
   ],
   "questions": [
    {
@@ -85,7 +97,7 @@
    {
     "heading": "Do you offer one off cleans as well as regular cleaning?",
     "paragraphs": [
-     "Yes. As well as regular domestic cleaning, you can book one off cleans, and deep cleaning when your home needs more. One off and deep cleans are priced differently from regular cleaning, and the booking form shows your exact price before you book."
+     "Yes. As well as regular domestic cleaning, you can book one off cleans, and deep cleaning when your home needs more. One off and deep cleans are priced differently from regular house cleaning, and the booking form shows your exact price before you book."
     ]
    }
   ]
@@ -93,7 +105,7 @@
  "promise": {
   "heading": "Our promise to you",
   "paragraphs": [
-   "Our cleaners arrive on the day and at the time you booked. If something outside our control happens, your clean is still done within 12 hours, or it's free. If your clean was booked for the afternoon, it would move to first thing the next morning.",
+   "We arrive on the day and at the time you booked. If something outside our control happens, your clean is still done within 12 hours, or it's free. If your clean was booked for the afternoon, it would move to first thing the next morning.",
    "You're not a one off transaction to us. Customer satisfaction comes first, and I want you to feel heard and looked after, every time we come."
   ]
  },
@@ -127,27 +139,27 @@
   },
   {
    "question": "How much does regular weekly or fortnightly cleaning cost?",
-   "answer": "Regular cleaning is priced by the hour, and weekly regular cleaning starts from £23 per hour. The price depends on how often we come and whether we bring the hoover and mop, and your exact price shows in the booking form before you book."
+   "answer": "Home cleaning is priced by the hour, and weekly house cleaning starts from £23 per hour. The price depends on how often we come and whether we bring the hoover and mop, and your exact price shows in the booking form before you book."
   },
   {
-   "question": "Do your cleaners bring their own products?",
-   "answer": "Yes. Our cleaners always bring the cleaning products and cloths, and they're professional products, so you see the difference in the bathroom and kitchen straight away. In the booking form you tell us whether you have a hoover and mop at home or want us to bring them too."
+   "question": "Do you bring your own products?",
+   "answer": "Yes. We always bring the cleaning products and cloths, and they're professional products, so you see the difference in the bathroom and kitchen straight away. In the booking form you tell us whether you have a hoover and mop at home or want us to bring them too."
   },
   {
-   "question": "How often should I have a regular cleaner?",
+   "question": "How often should I have a house cleaner?",
    "answer": "Weekly or fortnightly suits most homes, with monthly as another option. Some areas also need a deeper clean, ideally monthly or every 2 or 3 months."
   },
   {
    "question": "What is your show up guarantee?",
-   "answer": "We have systems in place so our cleaners arrive on the day and at the time you booked. If something outside our control happens, your clean is still done within 12 hours, or we do it for free."
+   "answer": "We have systems in place so we arrive on the day and at the time you booked. If something outside our control happens, your clean is still done within 12 hours, or we do it for free."
   },
   {
    "question": "What happens if my cleaner can't make it?",
    "answer": "We don't just cancel. We still handle your booking within 12 hours. If your clean was booked for the afternoon, for example, it would move to first thing the next morning."
   },
   {
-   "question": "How do you make sure your cleaners turn up?",
-   "answer": "We check on our cleaners early in the morning and again in the late afternoon, so we know they're on track. If something happens outside our control, our show up guarantee is there."
+   "question": "How do you make sure the team turns up?",
+   "answer": "We check on the team early in the morning and again in the late afternoon, so we know they're on track. If something happens outside our control, our show up guarantee is there."
   },
   {
    "question": "What if I'm not happy with a clean?",
@@ -155,7 +167,7 @@
   },
   {
    "question": "Will the same cleaner come each time?",
-   "answer": "That's how we like regular cleaning to work. A cleaner who comes to you regularly learns your house and what you want, and works to it every time."
+   "answer": "That's how we like regular house cleaning to work. A cleaner who comes to you regularly learns your house and what you want, and works to it every time."
   },
   {
    "question": "Will you send two cleaners to finish faster?",
@@ -163,7 +175,7 @@
   },
   {
    "question": "Why does a team lose time on a short clean?",
-   "answer": "Every cleaner needs time to settle in at the start and to finish off at the end, 10 minutes here, 10 minutes there. If two cleaners each lose 20 minutes, that's 40 minutes, almost an hour of your clean."
+   "answer": "Every cleaner needs time to settle in at the start and to finish off at the end, 10 minutes here, 10 minutes there. If two people each lose 20 minutes, that's 40 minutes, almost an hour of your clean."
   },
   {
    "question": "How long can one cleaner work?",
@@ -174,11 +186,15 @@
    "answer": "Yes. Every cleaner is part of our own trained, insured and DBS checked team. We don't post a job and send whoever answers."
   },
   {
-   "question": "How do you train your cleaners?",
-   "answer": "Everyone who applies fills in a form and gets scored. The right people are invited to a trial. After that they work alongside one of our cleaners, usually for two to four weeks. Once they work on their own, we check their work at least three times a week for the first one to two months."
+   "question": "Are your house cleaners employed by you or an agency?",
+   "answer": "They are our own domestic cleaners. We don't use agency staff or pass your home on to an independent cleaner, so the team that cleans your home is trained and managed by us."
   },
   {
-   "question": "Do you only hire experienced cleaners?",
+   "question": "How do you train your team?",
+   "answer": "Everyone who applies fills in a form and gets scored. The right people are invited to a trial. After that they work alongside an experienced member of our team, usually for two to four weeks. Once they work on their own, we check their work at least three times a week for the first one to two months."
+  },
+  {
+   "question": "Do you only hire people with cleaning experience?",
    "answer": "No. In my experience a cleaner who has learned to work the wrong way is very hard to teach. We look for people who are happy and open to learn, and we train them our way."
   },
   {
@@ -198,5 +214,11 @@
   "heading": "Tell us which day suits you",
   "text": "Book your regular clean and come home to a clean house."
  },
- "notes": "SOURCES: busy family example, 'regular cleaning isn't light cleaning', the jobs list, the 3 hour story, team sizing, 24 hour complaints, show up guarantee, training and 'your guys are amazing, so hard working' are all from her voice notes. LEFT OUT OR UNCLEAR: the customer's name in the story is garbled ('client is marway') and she said 'every Thursday, I believe', so I left out the name and the day. I wrote the story as 'one of our regular customers'; please confirm she came to us because of that cleaner. 'Hundreds of 5 star reviews' left out (needs her OK). For the 24 hour window I wrote 'we'll deal with it' because she didn't say whether occupied homes get a free return visit. QUESTIONS FOR SILVIA: Do we promise the same cleaner every time, or is it 'where possible'? For lived in homes, is the fix a free return visit? Do customers supply products and equipment for regular cleans, or do we bring them? How often can people book (weekly, fortnightly, monthly) and is there a minimum number of hours? What is the notice period to cancel or skip a clean? Can ironing or laundry be added? Are there recurring discounts?"
+ "notes": "SOURCES: busy family example, 'regular cleaning isn't light cleaning', the jobs list, the 3 hour story, team sizing, 24 hour complaints, show up guarantee, training and 'your guys are amazing, so hard working' are all from her voice notes. LEFT OUT OR UNCLEAR: the customer's name in the story is garbled ('client is marway') and she said 'every Thursday, I believe', so I left out the name and the day. I wrote the story as 'one of our regular customers'; please confirm she came to us because of that cleaner. 'Hundreds of 5 star reviews' left out (needs her OK). For the 24 hour window I wrote 'we'll deal with it' because she didn't say whether occupied homes get a free return visit. QUESTIONS FOR SILVIA: Do we promise the same cleaner every time, or is it 'where possible'? For lived in homes, is the fix a free return visit? Do customers supply products and equipment for regular cleans, or do we bring them? How often can people book (weekly, fortnightly, monthly) and is there a minimum number of hours? What is the notice period to cancel or skip a clean? Can ironing or laundry be added? Are there recurring discounts?",
+ "more_services": {
+  "heading": "Other cleaning services you can book with us",
+  "paragraphs": [
+   "As well as regular house cleaning, our cleaning services include [deep house cleaning](/deep-house-cleaning/), [end of tenancy cleaning](/end-of-tenancy-cleaning/), which includes oven cleaning, and [carpet cleaning](/carpet-cleaning-services/), [upholstery cleaning](/upholstery-cleaning/) and [mattress cleaning](/mattress-cleaning/). You can book a deep clean or carpet cleaning first, then keep your home clean and tidy with a weekly or fortnightly clean from our home cleaners."
+  ]
+ }
 }
