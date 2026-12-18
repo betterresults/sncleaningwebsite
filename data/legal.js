@@ -1,8 +1,8 @@
 // Legal pages: /privacy-policy, /terms-and-conditions, /cookies-policy.
 // Plain HTML content rendered by views/legal.ejs. Keep every statement true to
 // how the site and business actually work; update the "Last updated" date when editing.
-const UPDATED = '27 September 2026';
-const PRIVACY_UPDATED = '15 December 2026';
+const UPDATED = '18 December 2026';
+const PRIVACY_UPDATED = '18 December 2026';
 const EMAIL = 'info@sncleaningservices.co.uk';
 
 module.exports = {
@@ -59,6 +59,9 @@ module.exports = {
 <h2>How long we keep it</h2>
 <p>We keep enquiry details for as long as we need them to deal with your request. We keep customer and booking records while you use our services and afterwards for as long as we need them for tax and accounting purposes. We keep application details for as long as the recruitment process needs them. After that we delete them.</p>
 <p>If you use our end of tenancy cleaning checklist, we also collect your name, email address, phone number and postcode, plus any notes and photos you add. We use this to save your checklist and to send you a private link to your report by email, and by text only if you asked us to. We keep this information for 12 months, then delete it. We will only email you about a cleaning quote if you tick the marketing box. You can ask us to delete your details, or opt out of emails or texts, at any time by emailing <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+
+<h2>Quote requests and follow up emails</h2>
+<p>When you enter your postcode and email address in a quote form on our website, we keep your email address, postcode, the service and page you used, the date and time, and your IP address. We use these to reply to your enquiry and, if you do not finish your booking, to send you a small number of follow up emails about that enquiry. Our legal basis is that you asked us to follow up when you submitted the form, and our legitimate interest in responding to an enquiry you started with us. You can object or unsubscribe at any time using the link in every email, or by emailing <a href="mailto:${EMAIL}">${EMAIL}</a>. We use Emailit, an email service provider, to send these emails. It only receives what it needs to send them. If you do not book, we keep your enquiry details for up to 12 months, then delete them, unless you ask us to delete them sooner.</p>
 
 <h2>Your rights</h2>
 <p>Under UK data protection law you can ask us to:</p>
@@ -151,6 +154,9 @@ module.exports = {
 
 <h2>Personal information</h2>
 <p>How we handle your information is explained in our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+
+<h2>Quote follow up emails</h2>
+<p>When you enter your email address in a quote form on our website and click the button, you ask us to save your quote and to contact you about that enquiry. This includes emails to help you finish your booking, answer your questions or send your price. These are follow up emails about the cleaning you asked us about. They are not a newsletter, and we do not email people who have not contacted us. You can stop these emails at any time by clicking the unsubscribe link in any of them, or by emailing <a href="mailto:${EMAIL}">${EMAIL}</a>. Unsubscribing does not affect a booking you have already made.</p>
 `
   }
 };
