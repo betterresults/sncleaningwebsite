@@ -13,8 +13,8 @@ const WIDTHS = [480, 800, 1200];
 
 function walk(dir, out = []) {
   for (const name of fs.readdirSync(dir)) {
-    // _r holds the derivatives; the gallery photos are served exactly as delivered (bot task 121).
-    if (name === '_r' || name === 'after-builders-gallery') continue;
+    // _r holds the derivatives; the gallery photos are served exactly as delivered (bot tasks 121 and 122).
+    if (name === '_r' || name === 'after-builders-gallery' || name === 'deep-cleaning-gallery') continue;
     const file = path.join(dir, name);
     if (fs.statSync(file).isDirectory()) walk(file, out);
     else if (/\.(jpe?g|png|webp)$/i.test(name)) out.push(file);
