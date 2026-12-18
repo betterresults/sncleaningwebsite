@@ -10,11 +10,11 @@
     </div>
     <ul class="ba-grid">
       <% baGallery.pairs.forEach(function (p) { %>
-        <li class="ba-pair">
+        <li class="ba-pair<%= p.landscape ? ' ba-pair--landscape' : '' %>">
           <% [['Before', p.before], ['After', p.after]].forEach(function (s) { const img = s[1]; %>
             <figure class="ba-shot">
               <div class="ba-frame">
-                <img src="<%= img.thumb %>" srcset="<%= img.thumb %> 600w, <%= img.src %> 1440w" sizes="(min-width: 1100px) 280px, (min-width: 700px) 24vw, 46vw" width="600" height="800" alt="<%= img.alt %>" title="<%= img.title %>" loading="lazy" decoding="async" />
+                <img src="<%= img.thumb %>" srcset="<%= img.thumb %> <%= img.thumbWidth %>w, <%= img.src %> <%= img.width %>w" sizes="(min-width: 1100px) 280px, (min-width: 700px) 24vw, 46vw" width="<%= img.thumbWidth %>" height="<%= img.thumbHeight %>" alt="<%= img.alt %>" title="<%= img.title %>" loading="lazy" decoding="async" />
                 <span class="ba-label ba-label--<%= s[0].toLowerCase() %>"><%= s[0] %></span>
               </div>
               <figcaption><%= img.caption %></figcaption>
