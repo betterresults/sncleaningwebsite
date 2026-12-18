@@ -2001,6 +2001,7 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
     const patArea = areaSeo.PATTERNS[service.slug] ? areaSeo.areaFromH1(ov && ov.h1 ? plainPlaceName(ov.h1) : '', place) : null;
         const baGallery = baGalleryLib.forService(service.slug);
         return res.render('area-v2', {
+      otherServicesNote: (ov && ov.otherServicesNote) || '',
       ...serviceOg(service.slug, (fullService && fullService.title) || service.title),
       jobVideos: areaJobVideos,
       baGallery,

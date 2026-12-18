@@ -593,6 +593,18 @@ const botTask37 = {
 };
 for (const [key, v] of Object.entries(botTask37)) pages[key] = Object.assign(pages[key] || {}, v);
 
+// Bot task 127 (Dana, 18 Dec 2026, tracker 6dc6c3c66951): internal links pilot for "cleaners {area}".
+// otherServicesNote: one plain paragraph (markdown internal links allowed) under the "Other services we offer in {area}" heading.
+// Judge on 15 Jan 2027 before rolling out wider. Delete a key to remove the line from that page.
+const botTask127 = {
+  'deep-house-cleaning/basildon': { otherServicesNote: 'Looking for weekly or fortnightly home help? See our [regular cleaners in Basildon](/domestic-cleaning/basildon/).' },
+  'end-of-tenancy-cleaning/billericay': { otherServicesNote: 'Looking for weekly or fortnightly home help? See our [regular cleaners in Billericay](/domestic-cleaning/billericay/).' },
+  'deep-house-cleaning/ingatestone': { otherServicesNote: 'Looking for weekly or fortnightly home help? See our [regular cleaners in Ingatestone](/domestic-cleaning/ingatestone/).' },
+  'end-of-tenancy-cleaning/havering/hornchurch': { otherServicesNote: 'Looking for weekly or fortnightly home help? See our [regular cleaners in Hornchurch](/domestic-cleaning/hornchurch/).' },
+  'end-of-tenancy-cleaning/essex/brentwood': { otherServicesNote: 'Looking for weekly or fortnightly home help? See our [regular cleaners in Brentwood](/domestic-cleaning/essex/brentwood/).' }
+};
+for (const [key, v] of Object.entries(botTask127)) pages[key] = Object.assign(pages[key] || {}, v);
+
 const shortMetas = require('./short-metas');
 for (const [key, metaDescription] of Object.entries(shortMetas)) {
   if (!pages[key]) pages[key] = {};

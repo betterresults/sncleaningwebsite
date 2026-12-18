@@ -798,6 +798,10 @@
 .s-areas .h-title { margin: 0 0 16px; }
 .s-area-up a { color: var(--h-primary-dark); font-weight: 600; }
 .s-svc-grid--area { grid-template-columns: repeat(4, 1fr); }
+.h-svc-note { color: var(--h-text); line-height: 1.65; margin: 14px 0 0; max-width: 40em; }
+.h-svc-note a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.h-svc-note a:hover { text-decoration-thickness: 2px; }
+.h-svc-note a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 1000px) {
   .s-local { grid-template-columns: 1fr; }
   .s-addons { grid-template-columns: 1fr; }

@@ -251,6 +251,7 @@
     <div class="h-head">
       <p class="h-eyebrow">Also in <%= place %></p>
       <h2 class="h-title">Other services we offer in <%= place %></h2>
+      <% if (typeof otherServicesNote !== 'undefined' && otherServicesNote) { %><p class="h-svc-note"><%- linkifyInternal(otherServicesNote) %></p><% } %>
     </div>
     <div class="h-svc-grid s-svc-grid--area">
       <% otherServices.forEach(function (s) { %>
