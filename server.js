@@ -2019,7 +2019,7 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
       designV2: true,
       heroPreload: serviceImage(service.slug),
       // Title format (keyword first, then trust; no price in organic titles, Silvia 16 Nov 2026): fits Google's ~60 characters.
-      title: abArea ? afterBuildersTitle(abArea) : patArea ? areaSeo.patternTitle(service.slug, patArea) : plainPlaceName((ov && ov.title) || [`${service.title} ${place} | 5★ Rated on Google`, `${service.title} ${place} | 5★ Rated`, `${service.title} ${place}`].find((t) => t.length <= 60) || `${service.title} ${place}`),
+      title: abArea ? afterBuildersTitle(abArea) : patArea ? (areaSeo.PAGE_TITLES[`${service.slug}/${page.slug}`] || areaSeo.patternTitle(service.slug, patArea)) : plainPlaceName((ov && ov.title) || [`${service.title} ${place} | 5★ Rated on Google`, `${service.title} ${place} | 5★ Rated`, `${service.title} ${place}`].find((t) => t.length <= 60) || `${service.title} ${place}`),
       metaDescription: shownMeta,
       h1Override: ov && ov.h1 ? plainPlaceName(ov.h1) : null,
       page: plainContent(heroLeadWithoutPrice(applyPageOverrides(pageWithFaqs, ov))),
