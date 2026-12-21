@@ -1998,13 +1998,14 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
     // After builders area pages: one title and meta pattern (lib/after-builders-seo.js, bot task 63).
     const abArea = service.slug === 'after-builders-cleaning' ? areaFromH1(ov && ov.h1 ? plainPlaceName(ov.h1) : '', place) : null;
     // Seven more services: one title and meta pattern each (lib/area-seo-patterns.js, bot task 65).
-    const patArea = areaSeo.PATTERNS[service.slug] ? areaSeo.areaFromH1(ov && ov.h1 ? plainPlaceName(ov.h1) : '', place) : null;
+    const patArea = areaSeo.PATTERNS[service.slug] && !(ov && ov.ownSeo) ? areaSeo.areaFromH1(ov && ov.h1 ? plainPlaceName(ov.h1) : '', place) : null;
     // The meta shown on the page; the Service schema uses the same text so it never
     // carries an older CMS meta (bare ratings were left there, daily run 19 Dec 2026).
     const shownMeta = fitMeta(abArea ? afterBuildersMeta(abArea) : patArea ? areaSeo.patternMeta(service.slug, patArea) : plainPlaceName((ov && ov.metaDescription) || page.meta_description || `${service.title} in ${place}.`), `${service.slug}/${page.slug}`);
         const baGallery = baGalleryLib.forService(service.slug);
         return res.render('area-v2', {
       otherServicesNote: (ov && ov.otherServicesNote) || '',
+      areasHeading: (ov && ov.areasHeading) || '',
       ...serviceOg(service.slug, (fullService && fullService.title) || service.title),
       jobVideos: areaJobVideos,
       baGallery,

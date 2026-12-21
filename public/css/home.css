@@ -939,3 +939,22 @@
 .h-tools-list a { color: var(--h-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--h-line); text-underline-offset: 4px; transition: text-decoration-color .2s ease, color .2s ease; }
 .h-tools-list a:hover { color: var(--h-primary); text-decoration-color: currentColor; }
 .h-tools-list span { color: var(--h-muted); font-size: .92rem; }
+
+/* Comparison table inside an area page guide section (partials/area-compare-table.ejs). */
+.s-compare { margin: 8px 0 20px; background: #fff; border: 1px solid var(--h-line); border-radius: 16px; overflow: hidden; }
+.s-compare table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.5; }
+.s-compare th, .s-compare td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--h-line); }
+.s-compare thead th { background: var(--h-deep); color: #fff; font-weight: 600; font-size: .92rem; }
+.s-compare tbody th { width: 24%; font-weight: 600; color: var(--h-ink); }
+.s-compare td { color: var(--h-text); }
+.s-compare tbody td:last-child { background: var(--h-sage-soft); color: var(--h-ink); }
+.s-compare tbody tr:last-child th, .s-compare tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 640px) {
+  .s-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .s-compare tr { display: block; border-bottom: 1px solid var(--h-line); }
+  .s-compare tbody tr:last-child { border-bottom: 0; }
+  .s-compare tbody th, .s-compare td { display: block; width: auto; border-bottom: 0; padding: 10px 16px; }
+  .s-compare tbody th { padding-top: 16px; font-size: 1rem; }
+  .s-compare td::before { content: attr(data-label); display: block; font-size: .85rem; font-weight: 600; color: var(--h-muted); margin-bottom: 2px; }
+  .s-compare tbody td:last-child { margin: 0 12px 14px; border-radius: 10px; }
+}

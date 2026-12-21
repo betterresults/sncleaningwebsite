@@ -605,6 +605,20 @@ const botTask127 = {
 };
 for (const [key, v] of Object.entries(botTask127)) pages[key] = Object.assign(pages[key] || {}, v);
 
+// Bot task 136 (Dana, 21 Dec 2026, task ba353ffe735c): deep cleaning London striking distance fix.
+// ownSeo: this page uses the title and meta below instead of the deep cleaning area pattern (lib/area-seo-patterns.js).
+// areasHeading: the map section heading, so it no longer repeats the local section's "Deep House Cleaning across London".
+const botTask136 = {
+  'deep-house-cleaning/london': {
+    ownSeo: true,
+    title: 'Deep Cleaning London | Thorough One Off House & Flat Clean',
+    metaDescription: 'Book thorough deep cleaning in London for flats and houses. Trained, insured, DBS checked cleaners from SN Cleaning Services. Get a free quote online.',
+    h1: 'Deep Cleaning in London',
+    areasHeading: 'Deep cleaning by London borough'
+  }
+};
+for (const [key, v] of Object.entries(botTask136)) pages[key] = Object.assign(pages[key] || {}, v);
+
 const shortMetas = require('./short-metas');
 for (const [key, metaDescription] of Object.entries(shortMetas)) {
   if (!pages[key]) pages[key] = {};

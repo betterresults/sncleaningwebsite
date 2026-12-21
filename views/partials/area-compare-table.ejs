@@ -1,0 +1,10 @@
+<%# Comparison table inside an area page guide section (area-v2.ejs): content_sections[].table = { head: [first column, column 2, column 3], rows: [[label, cell, cell]] } %>
+<div class="s-compare">
+  <table>
+    <thead><tr><% table.head.forEach(function (h) { %><th scope="col"><%= h %></th><% }); %></tr></thead>
+    <tbody>
+      <% table.rows.forEach(function (r) { %><tr><th scope="row"><%= r[0] %></th><% r.slice(1).forEach(function (cell, i) { %><td data-label="<%= table.head[i + 1] %>"><%= cell %></td><% }); %></tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>

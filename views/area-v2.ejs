@@ -17,7 +17,7 @@
   const localText = [page.local_intro, page.intro].filter(Boolean);
   const tasks = (page.included_tasks && page.included_tasks.length) ? page.included_tasks : (servicePage.included_tasks || []);
   const guide = (page.content_sections && page.content_sections.length)
-    ? page.content_sections.map(function (c) { return { h: c.heading, p: c.body || [], subs: c.subsections || [] }; })
+    ? page.content_sections.map(function (c) { return { h: c.heading, p: c.body || [], table: c.table || null, after: c.after || [], subs: c.subsections || [] }; })
     : [];
   // Optional H3 blocks: content_sections[].subsections sit under their guide H2,
   // page.local_sections sit under the local H2 after the postcode and area lists.
@@ -215,6 +215,8 @@
       <% guide.forEach(function (g) { %>
         <h2><%= g.h %></h2>
         <% g.p.forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
+        <% if (g.table && g.table.head && g.table.rows && g.table.rows.length) { %><%- include('partials/area-compare-table', { table: g.table }) %><% } %>
+        <% g.after.forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
         <% g.subs.forEach(function (sub) { if (sub && sub.heading) { %><div class="s-sub"><%- include('partials/area-subsection', { sub: sub }) %></div><% } }); %>
       <% }); %>
     </article>
@@ -279,7 +281,7 @@
     </div>
     <div class="h-cov-copy">
       <p class="h-eyebrow">Areas we cover</p>
-      <h2 class="h-title"><%= name %> across <%= place %></h2>
+      <h2 class="h-title"><%= (typeof areasHeading !== 'undefined' && areasHeading) ? areasHeading : name + ' across ' + place %></h2>
       <% if (mapCopy) { %><p class="h-cov-text"><%= mapCopy %></p><% } %>
       <p class="h-cov-hint">Tap an area on the map to see our local <%= lower %> page.</p>
       <ul class="h-legend" aria-hidden="true">
