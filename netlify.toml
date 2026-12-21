@@ -5037,6 +5037,44 @@ package = "netlify-plugin-cache"
   to = "/end-of-tenancy-cleaning/tower-hamlets/"
   status = 301
 
+# Broken backlink 404s from the Screpy audit (Dana, bot task 141, 21 Dec 2026).
+# Both slash variants listed so neither 404s; each goes straight to its final page.
+[[redirects]]
+  from = "/end-of-tenancy-cleaning/canary-wharf-e14"
+  to = "/end-of-tenancy-cleaning/tower-hamlets/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/end-of-tenancy-cleaning/canary-wharf-e14/"
+  to = "/end-of-tenancy-cleaning/tower-hamlets/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/after-builders-cleaning/londo"
+  to = "/after-builders-cleaning/london/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/after-builders-cleaning/londo/"
+  to = "/after-builders-cleaning/london/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/domestic-cleaning-london/romford"
+  to = "/domestic-cleaning/romford/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/domestic-cleaning-london/romford/"
+  to = "/domestic-cleaning/romford/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/end-of-tenancy-cleaning/canning-town/"
   to = "/end-of-tenancy-cleaning/newham/"
