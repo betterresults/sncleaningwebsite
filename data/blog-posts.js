@@ -160,6 +160,64 @@ const seed = [
 <p>The re clean guarantee is 24 hours on a domestic clean, because the home is lived in. After that, a missed spot cannot be told apart from everyday use. Tell us within 24 hours, through your account or on WhatsApp, ideally with a photo. We come back and re clean that area free of charge. A deep clean of a home you live in uses the same 24 hour window. An empty end of tenancy clean, or an empty after builders clean, is 7 days, because nobody is living there and an agent may need time to look.</p>
 <p>Read <a href="/domestic-cleaning/">domestic cleaning</a> for the service itself, or <a href="/deep-house-cleaning/">deep house cleaning</a> if the home needs the heavier reset. <a href="/contact/">Request a quote</a> with the postcode and how you want the visits spaced.</p>
 `
+  },
+  {
+    // Answer page from Dana's brief (bot task 135, 21 Dec 2026). Lives at the site root.
+    // Oven wording follows CLAUDE.md (Silvia, 15 Dec 2026). The FAQs below are shown on
+    // the page and are the FAQPage schema, so both always match.
+    slug: 'is-oven-and-carpet-cleaning-included-in-end-of-tenancy-cleaning',
+    legacy_root: true,
+    title: 'Is oven and carpet cleaning included in end of tenancy cleaning?',
+    excerpt: 'The oven is part of every end of tenancy clean. Carpets are vacuumed as standard, and professional carpet cleaning can be added room by room in the same booking.',
+    meta_title: 'Is Oven & Carpet Cleaning Included in End of Tenancy Clean',
+    meta_description: 'Find out whether oven and carpet cleaning are included in an end of tenancy clean with SN Cleaning Services in London and Essex, and how pricing works.',
+    cover_image: '/images/end-of-tenancy-gallery/end-of-tenancy-clean-enfield-oven-interior-after.webp',
+    cover_width: 1440,
+    cover_height: 1920,
+    cover_alt: 'Inside of an oven after an end of tenancy clean by SN Cleaning Services in Enfield, London, with clean walls, floor and glass door.',
+    published: true,
+    published_at: '2026-12-21T09:00:00.000Z',
+    updated_at: '2026-12-21T09:00:00.000Z',
+    book_slug: 'end-of-tenancy-cleaning',
+    cta_text: 'Moving out soon? Get your end of tenancy price in a couple of minutes: choose your bedrooms, bathrooms, oven type and any carpets in the booking form.',
+    faqs: [
+      {
+        question: 'Is the oven included in an end of tenancy clean?',
+        answer: 'Yes. Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type.'
+      },
+      {
+        question: 'Is professional carpet cleaning included in an end of tenancy clean?',
+        answer: 'Carpets are vacuumed as standard on every end of tenancy clean. Professional carpet cleaning with hot water extraction is added room by room in the same booking, when your tenancy agreement asks for it or the carpets need more than a vacuum.'
+      },
+      {
+        question: 'Does the deposit back guarantee cover the carpets?',
+        answer: 'It covers the cleaning you booked. If the letting agent asks for a professional carpet clean and it was not booked, that part is not covered, so check your tenancy agreement and check in inventory before you book.'
+      }
+    ],
+    content: `
+<p>Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type, so you only pay for what you actually have. Professional carpet cleaning can be added room by room in the same booking.</p>
+<p>Carpets are always vacuumed as part of the clean. A professional carpet clean is the deeper hot water clean that some tenancy agreements ask for, so you choose it only if your home needs it.</p>
+
+<h2>How oven cleaning is covered in an end of tenancy clean</h2>
+<p>Every end of tenancy clean from SN Cleaning Services includes the oven, the same way it includes the bedrooms and bathrooms. In the booking form you choose your oven type: single, double, single with a convection oven, or range. That tells the team how much time the oven needs, and your price follows the oven your home actually has.</p>
+<p>The team cleans inside the oven, the racks, trays and door glass, then the outside and the control panel, along with the hob and the extractor hood. If your home has no oven, choose that option in the form. You can see how each property size and oven type is priced on our <a href="/end-of-tenancy-cleaning/prices/">end of tenancy cleaning prices</a> page, and you see your full price before you confirm.</p>
+
+<h2>When to add professional carpet cleaning</h2>
+<p>Add professional carpet cleaning when your tenancy agreement asks for it, when the check in inventory says the carpets were professionally cleaned before you moved in, or when there are stains, pet hair or marks a vacuum won't lift. You add it in the same booking form, room by room, with the staircase, hallway and rugs listed separately.</p>
+<p>Read the tenancy agreement first. Some ask for a professional carpet clean, often by hot water extraction, and the agent may ask to see the receipt at check out. Homes where pets have lived are fine, and pet hair and odours are a common reason to book it. Our deposit back guarantee covers the cleaning you booked, so if the agent asks for a professional carpet clean that wasn't booked, that part isn't covered. If you only need the carpets done, see our <a href="/carpet-cleaning-services/">professional carpet cleaning</a> service.</p>
+
+<h2>What else letting agents check at checkout</h2>
+<p>Letting agents and inventory clerks compare the home with the check in report, room by room, allowing for fair wear and tear. These are the places they look at most closely:</p>
+<ul>
+<li>Inside kitchen cupboards and drawers, including the tops of the units.</li>
+<li>The fridge and freezer, defrosted, washed and dry.</li>
+<li>The extractor hood and its filter.</li>
+<li>Limescale on taps, shower screens and tiles in the bathroom.</li>
+<li>Skirting boards, door frames, switches and sockets.</li>
+<li>The inside of the windows and all internal glass.</li>
+</ul>
+<p>Our <a href="/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a> takes you through every task room by room, and our <a href="/end-of-tenancy-cleaning/">end of tenancy cleaning</a> page shows everything the clean covers. If you and your landlord disagree about cleaning deductions, the deposit protection scheme that holds your deposit decides. See <a href="https://www.gov.uk/tenancy-deposit-protection" rel="noopener">GOV.UK tenancy deposit protection</a>.</p>
+`
   }
 ];
 

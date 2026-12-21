@@ -512,8 +512,10 @@ function renderPost(req, res, post) {
     structuredData: [
       ...res.locals.structuredData,
       schema.buildBreadcrumbList(breadcrumbs),
-      schema.buildArticle({ post: shown, site: res.locals.site })
-    ]
+      schema.buildArticle({ post: shown, site: res.locals.site }),
+      // Posts with their own questions (data/blog-posts.js faqs) show them on the page and as FAQPage.
+      post.faqs && post.faqs.length ? schema.buildFaqPage(post.faqs) : null
+    ].filter(Boolean)
   });
 }
 

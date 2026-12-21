@@ -197,7 +197,8 @@ const faqs = [
   },
   {
     q: 'Is oven cleaning included?',
-    a: "Yes. The oven is included in our end of tenancy clean. Your price depends on the number of bedrooms and bathrooms and your oven type."
+    a: "Yes. The oven is included in our end of tenancy clean. Your price depends on the number of bedrooms and bathrooms and your oven type.",
+    links: [{ text: 'Oven and carpet cleaning in an end of tenancy clean', url: '/is-oven-and-carpet-cleaning-included-in-end-of-tenancy-cleaning/' }]
   },
   {
     q: 'Do you clean windows, inside and outside?',

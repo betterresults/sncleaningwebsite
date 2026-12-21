@@ -43,7 +43,7 @@ module.exports = {
         },
         {
           q: 'Is carpet cleaning included?',
-          links: [{ text: 'Carpet cleaning', url: '/carpet-cleaning-services/' }],
+          links: [{ text: 'Carpet cleaning', url: '/carpet-cleaning-services/' }, { text: 'Oven and carpet cleaning in an end of tenancy clean', url: '/is-oven-and-carpet-cleaning-included-in-end-of-tenancy-cleaning/' }],
           a: 'Carpets are vacuumed as part of every end of tenancy clean. Professional carpet cleaning is a separate service from £49, which you can add if your tenancy agreement asks for it or the carpets need it.'
         },
         {

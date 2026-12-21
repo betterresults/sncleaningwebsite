@@ -13,20 +13,35 @@
 <section class="section blog-post">
   <div class="container blog-post-inner">
     <% if (post.cover_image) { %>
-      <img class="blog-post-cover" data-ed-cover src="<%= post.cover_image %>?v=<%= assetVersion %>"<%- rs(post.cover_image, '(max-width: 900px) 100vw, 860px') %> alt="<%= post.title %>" fetchpriority="high" decoding="async" />
+      <img class="blog-post-cover" data-ed-cover<% if (post.cover_width) { %> width="<%= post.cover_width %>" height="<%= post.cover_height %>"<% } %> src="<%= post.cover_image %>?v=<%= assetVersion %>"<%- rs(post.cover_image, '(max-width: 900px) 100vw, 860px') %> alt="<%= post.cover_alt || post.title %>" fetchpriority="high" decoding="async" />
     <% } %>
     <!--sb:post--><div class="blog-content"<%- post.editor ? ' data-ed-body' : '' %>>
       <%- post.content %>
+      <% if (post.faqs && post.faqs.length) { %>
+        <h2>Questions about this</h2>
+        <% post.faqs.forEach(function (f) { %>
+          <h3><%= f.question %></h3>
+          <p><%= f.answer %></p>
+        <% }); %>
+      <% } %>
     </div><!--/sb-->
     <p class="blog-corrections">Spotted something out of date or wrong in this article? Email <a href="mailto:info@sncleaningservices.co.uk">info@sncleaningservices.co.uk</a> and we will correct it.</p>
     <%- include('../partials/author-box') %>
     <div class="blog-post-cta">
+      <% if (post.book_slug) { %>
+      <p><%= post.cta_text %></p>
+      <% } else { %>
       <p>Need a clean in London or Essex? Our own trained, insured and DBS checked cleaners can help. Click Get a quote to see your price.</p>
+      <% } %>
       <% const bTeaser = /tenancy|move out|moving out|deposit/i.test((post.slug || '') + ' ' + (post.title || '')) ? serviceFaqTeaser('end-of-tenancy-cleaning') : null; %>
       <% if (bTeaser) { %><p>Moving out? Read our <a href="<%= bTeaser.url %>">move out cleaning FAQ</a> for prices, what's included and how to protect your deposit.</p><% } %>
       <div class="blog-post-cta-actions">
+        <% if (post.book_slug) { %>
+        <a href="<%= bookUrl(post.book_slug) %>" class="btn btn-primary">Get a Free Quote</a>
+        <% } else { %>
         <a href="<%= bookUrl() %>" class="btn btn-primary">Get a quote</a>
         <a href="/blog" class="btn btn-outline">All posts</a>
+        <% } %>
       </div>
     </div>
   </div>
