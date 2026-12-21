@@ -43,33 +43,6 @@
   </ul>
 </div></header>
 
-<section class="ep-band ep-white"><div class="ep-wrap">
-  <h2>How we price an end of tenancy clean, and why</h2>
-  <p class="ep-intro">Most companies give you one number for "a two bed". We don't, because two homes with the same number of bedrooms can be very different jobs. A tenant with blinds on every window, a double oven and two bathrooms shouldn't pay the same as someone with none of that. So you pay for three things, and only those.</p>
-  <div class="ep-three">
-    <div class="ep-card"><span class="ep-num">1</span><h3>The size of your home</h3><p>Flat or house, and how many bedrooms. A house costs a little more than a flat with the same bedrooms, because of the stairs and landings and because houses are usually bigger. One bathroom is always included.</p></div>
-    <div class="ep-card"><span class="ep-num">2</span><h3>How furnished it is</h3><p>Empty, part furnished or furnished. Furniture is cleaned inside, on top and underneath, and moved so we can clean behind it. That takes more time, so a furnished home always gets at least two cleaners.</p></div>
-    <div class="ep-card"><span class="ep-num">3</span><h3>What your home has</h3><p>A second bathroom, the oven, blinds, a balcony. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type. You tick what your home has so we know how long to plan for, and you only pay for what you actually have.</p></div>
-  </div>
-</div></section>
-
-<section class="ep-band ep-sand"><div class="ep-wrap">
-  <h2>Prices for every size of home</h2>
-  
-  <h3 class="ep-sub">Flats</h3>
-  <div class="ep-answers">
-    <% p.sizeAnswers.filter(function (s) { return !/^house/.test(s.key); }).forEach(function (s) { %>
-      <article class="ep-qa" id="<%= s.key %>"><h3><%= s.q %></h3><p><%= s.a %></p></article>
-    <% }); %>
-  </div>
-  <h3 class="ep-sub">Houses</h3>
-  <div class="ep-answers">
-    <% p.sizeAnswers.filter(function (s) { return /^house/.test(s.key); }).forEach(function (s) { %>
-      <article class="ep-qa" id="<%= s.key %>"><h3><%= s.q %></h3><p><%= s.a %></p></article>
-    <% }); %>
-  </div>
-</div></section>
-
 <section class="ep-band ep-white" id="price-list"><div class="ep-wrap">
   <h2>Full end of tenancy price list</h2>
   <p class="ep-intro">One bathroom is included in every price. <a class="ep-download" href="/files/sn-cleaning-services-end-of-tenancy-price-list.pdf" download>Download the price list (PDF)</a> to save or send to your landlord or agent.</p>
@@ -82,6 +55,34 @@
         <tbody><% t[1].forEach(function (r) { %><tr><th scope="row"><%= r.label %></th><% r.prices.forEach(function (v) { %><td><%= money(v) %></td><% }); %></tr><% }); %></tbody>
       </table>
     </div>
+    <% }); %>
+  </div>
+  <p class="ep-table-cta"><a class="h-btn h-btn--primary" href="<%= book %>">Get a Free Quote</a></p>
+</div></section>
+
+<section class="ep-band ep-sand"><div class="ep-wrap">
+  <h2>How we price an end of tenancy clean, and why</h2>
+  <p class="ep-intro">Most companies give you one number for "a two bed". We don't, because two homes with the same number of bedrooms can be very different jobs. A tenant with blinds on every window, a double oven and two bathrooms shouldn't pay the same as someone with none of that. So you pay for three things, and only those.</p>
+  <div class="ep-three">
+    <div class="ep-card"><span class="ep-num">1</span><h3>The size of your home</h3><p>Flat or house, and how many bedrooms. A house costs a little more than a flat with the same bedrooms, because of the stairs and landings and because houses are usually bigger. One bathroom is always included.</p></div>
+    <div class="ep-card"><span class="ep-num">2</span><h3>How furnished it is</h3><p>Empty, part furnished or furnished. Furniture is cleaned inside, on top and underneath, and moved so we can clean behind it. That takes more time, so a furnished home always gets at least two cleaners.</p></div>
+    <div class="ep-card"><span class="ep-num">3</span><h3>What your home has</h3><p>A second bathroom, the oven, blinds, a balcony. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type. You tick what your home has so we know how long to plan for, and you only pay for what you actually have.</p></div>
+  </div>
+</div></section>
+
+<section class="ep-band ep-white"><div class="ep-wrap">
+  <h2>Prices for every size of home</h2>
+  
+  <h3 class="ep-sub">Flats</h3>
+  <div class="ep-answers">
+    <% p.sizeAnswers.filter(function (s) { return !/^house/.test(s.key); }).forEach(function (s) { %>
+      <article class="ep-qa" id="<%= s.key %>"><h3><%= s.q %></h3><p><%= s.a %></p></article>
+    <% }); %>
+  </div>
+  <h3 class="ep-sub">Houses</h3>
+  <div class="ep-answers">
+    <% p.sizeAnswers.filter(function (s) { return /^house/.test(s.key); }).forEach(function (s) { %>
+      <article class="ep-qa" id="<%= s.key %>"><h3><%= s.q %></h3><p><%= s.a %></p></article>
     <% }); %>
   </div>
 </div></section>
