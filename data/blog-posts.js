@@ -177,7 +177,7 @@ const seed = [
     cover_alt: 'Inside of an oven after an end of tenancy clean by SN Cleaning Services in Enfield, London, with clean walls, floor and glass door.',
     published: true,
     published_at: '2026-12-21T09:00:00.000Z',
-    updated_at: '2026-12-21T09:00:00.000Z',
+    updated_at: '2026-12-22T10:00:00.000Z',
     book_slug: 'end-of-tenancy-cleaning',
     cta_text: 'Moving out soon? Get your end of tenancy price in a couple of minutes: choose your bedrooms, bathrooms, oven type and any carpets in the booking form.',
     faqs: [
@@ -216,7 +216,119 @@ const seed = [
 <li>Skirting boards, door frames, switches and sockets.</li>
 <li>The inside of the windows and all internal glass.</li>
 </ul>
-<p>Our <a href="/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a> takes you through every task room by room, and our <a href="/end-of-tenancy-cleaning/">end of tenancy cleaning</a> page shows everything the clean covers. If you and your landlord disagree about cleaning deductions, the deposit protection scheme that holds your deposit decides. See <a href="https://www.gov.uk/tenancy-deposit-protection" rel="noopener">GOV.UK tenancy deposit protection</a>.</p>
+<p>Our <a href="/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a> takes you through every task room by room, our guide on <a href="/how-to-pass-an-inventory-check-out-inspection/">how to pass an inventory check out inspection</a> shows what the clerk compares with the check in report, and our <a href="/end-of-tenancy-cleaning/">end of tenancy cleaning</a> page shows everything the clean covers. If you and your landlord disagree about cleaning deductions, the deposit protection scheme that holds your deposit decides. See <a href="https://www.gov.uk/tenancy-deposit-protection" rel="noopener">GOV.UK tenancy deposit protection</a>.</p>
+`
+  },
+  {
+    // Guide from Dana's brief (bot task 147, Dana 0d24b81db7e7, 22 Dec 2026). Lives at the site root.
+    // Oven wording follows CLAUDE.md (Silvia, 15 Dec 2026). The FAQs below are shown on the page
+    // and are the FAQPage schema, so both always match. <!--mid-cta--> places the quote box.
+    slug: 'how-to-pass-an-inventory-check-out-inspection',
+    legacy_root: true,
+    title: 'How to pass a London and Essex inventory check out inspection',
+    excerpt: 'What an inventory clerk compares at check out, the five places most cleaning deductions come from, and a room by room checklist for tenants in London and Essex.',
+    meta_title: 'How to Pass an Inventory Check Out Inspection | UK Guide',
+    meta_description: 'Room by room end of tenancy inspection checklist for London and Essex tenants. See what inventory clerks check and how to protect your deposit.',
+    cover_image: '/images/end-of-tenancy-gallery/end-of-tenancy-clean-broomfield-shower-enclosure-after.webp',
+    cover_width: 1440,
+    cover_height: 1920,
+    cover_alt: 'Shower enclosure with clear glass and descaled fittings after an end of tenancy clean by SN Cleaning Services in Broomfield, Essex.',
+    published: true,
+    published_at: '2026-12-22T10:00:00.000Z',
+    updated_at: '2026-12-22T10:00:00.000Z',
+    book_slug: 'end-of-tenancy-cleaning',
+    mid_cta_text: 'Short on time before the inspection? Our team works through this same list. Choose your bedrooms, bathrooms and oven type to see your end of tenancy price.',
+    cta_text: 'Moving out soon? Get your end of tenancy price in a couple of minutes: choose your bedrooms, bathrooms, oven type and any carpets in the booking form.',
+    faqs_heading: 'Common questions about inventory check out inspections',
+    faqs: [
+      {
+        question: 'Can a landlord force me to pay for a professional end of tenancy clean?',
+        answer: 'No. Under the Tenant Fees Act 2019, a landlord or letting agent in England cannot make you pay for a professional cleaning company. What they can ask is that you hand the home back as clean as it was at check in, allowing for fair wear and tear. You can do the clean yourself or book one, as long as it reaches that standard.'
+      },
+      {
+        question: 'How do I prove the property was cleaned before I hand back the keys?',
+        answer: 'Take dated photos and a short video of every room once the clean is finished, including inside the oven, the fridge and the cupboards, and keep them with your copy of the check in inventory. If you booked a professional clean, keep the receipt. SN Cleaning Services gives a receipt or cleaning certificate for every end of tenancy clean, which you can pass to the agent.'
+      },
+      {
+        question: 'Is oven and carpet cleaning checked at inventory check out?',
+        answer: 'Yes. The clerk opens the oven and looks at the racks, door glass and hob, and checks the carpets for stains, marks and pet odours against the check in report. Some tenancy agreements also ask for a professional carpet clean. Our guide to [oven and carpet cleaning in end of tenancy](/is-oven-and-carpet-cleaning-included-in-end-of-tenancy-cleaning/) explains how both are covered.'
+      },
+      {
+        question: 'When should I book an end of tenancy clean before check out?',
+        answer: 'Book it for after your furniture and belongings have gone and before the clerk arrives, ideally a day or two before the inspection. An empty home is quicker to clean properly, and the gap gives you time to check the work. Switch off the fridge and freezer the night before so they can be defrosted, and leave the electricity and hot water on.'
+      }
+    ],
+    content: `
+<p>At an inventory check out, the clerk walks through the home room by room and compares it with the check in report. They note anything less clean or more damaged than at the start, beyond fair wear and tear. SN Cleaning Services cleans homes across London and Essex to the standard letting agents check for at that inspection.</p>
+<p>The check in report is the measure, so read yours before you start. If the oven was spotless and the carpets freshly cleaned when you moved in, that is what the clerk expects to see when you leave.</p>
+<p>If you rent on an assured shorthold tenancy, your landlord must keep your deposit in a government approved protection scheme. <a href="https://www.gov.uk/tenancy-deposit-protection" rel="noopener">GOV.UK tenancy deposit protection</a> says your landlord must return it within 10 days of you both agreeing how much you get back. A cleaning deduction is only fair when the home is less clean than it was at check in, allowing for fair wear and tear. Dirt, grease and limescale don't count as wear and tear. If you can't agree, the scheme's dispute service looks at the two reports and decides.</p>
+
+<h2>What inventory clerks check first</h2>
+<p>Most cleaning deductions come from the same five places, because they take longest to clean and are easy to miss when you're packing at the same time.</p>
+<ul>
+<li>The oven and extractor fan: grease on the racks, the door glass and the oven floor, and a clogged extractor filter.</li>
+<li>Bathroom limescale: white marks on taps, shower heads, the shower glass and around the plughole.</li>
+<li>Inside the kitchen cupboards and the fridge: crumbs on the shelves, sticky cupboard tops, and black marks in the rubber seals of the fridge door.</li>
+<li>Skirting boards and light switches: dust along every skirting, and fingerprints on switches, sockets and door frames.</li>
+<li>Carpets and pet odours: stains, flattened marks where furniture stood, and smells where a pet has lived.</li>
+</ul>
+
+<h2>Room by room end of tenancy inspection checklist</h2>
+<p>Work from the top of each room down, so dust falls onto surfaces you haven't cleaned yet. Our full <a href="/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a> goes task by task if you want to tick things off.</p>
+
+<h3>Kitchen and appliances</h3>
+<ul>
+<li>Oven: inside walls, floor, racks, trays and both sides of the door glass, then the outside and the controls.</li>
+<li>Hob and extractor: the hob surface and knobs, the hood inside and out, and the filter degreased or washed.</li>
+<li>Fridge freezer: switched off, defrosted, shelves and drawers washed, seals wiped, and left dry with the door open.</li>
+<li>Cupboards and drawers: inside, outside and the tops of the wall units, plus the handles.</li>
+<li>Worktops, sink and tiles: grease off the splashback, limescale off the tap and the sink drained clean.</li>
+<li>Microwave, kettle and any other appliance listed on the inventory.</li>
+</ul>
+
+<h3>Bathrooms and toilets</h3>
+<ul>
+<li>Limescale off taps, the shower head, the bath and the shower screen.</li>
+<li>Grout and silicone cleaned, with any mould treated where it will lift.</li>
+<li>The shower screen and mirror polished, with no streaks.</li>
+<li>The toilet inside and out, including the base and behind the seat hinges.</li>
+<li>The extractor fan cover dusted, and the floor washed into the corners.</li>
+</ul>
+
+<h3>Bedrooms and living rooms</h3>
+<ul>
+<li>Skirting boards, door frames and doors wiped, top edges included.</li>
+<li>Window sills, frames and the inside of the glass cleaned.</li>
+<li>Light switches and sockets wiped.</li>
+<li>Cobwebs taken down from ceilings and corners.</li>
+<li>Inside wardrobes and drawers emptied and wiped.</li>
+<li>Floors vacuumed and hard floors washed, under where the bed and sofa stood too.</li>
+</ul>
+
+<h3>Hallways, stairs and carpets</h3>
+<ul>
+<li>Stairs vacuumed edge to edge, and banisters and spindles dusted.</li>
+<li>Radiators, the front door and any cupboard under the stairs wiped.</li>
+<li>Carpets vacuumed everywhere. Where there are stains, or a pet has lived in the home, a vacuum won't be enough: a professional carpet clean with hot water extraction lifts the dirt and the smell, and some tenancy agreements ask for one.</li>
+</ul>
+<!--mid-cta-->
+
+<h2>Cleaning yourself compared with booking a professional end of tenancy clean</h2>
+<p>You can do the clean yourself. Plenty of tenants do, and the law doesn't ask you to use a company. What matters is the result on the day of the inspection. This is how the two compare.</p>
+<div class="blog-table-wrap">
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Cleaning yourself</th><th scope="col">SN Cleaning Services</th></tr></thead>
+<tbody>
+<tr><th scope="row">Time</th><td>Your own hours, usually in moving week alongside packing.</td><td>A team of one to three cleaners, usually 3 to 6 hours depending on the size of the home.</td></tr>
+<tr><th scope="row">Products and equipment</th><td>You buy an oven degreaser, a limescale remover, cloths and a vacuum, and bring them with you.</td><td>Professional products, including our own Limescale Remover, plus the vacuum and mop. The team brings everything.</td></tr>
+<tr><th scope="row">Checklist coverage</th><td>Your own list. The tops of units, fridge seals and skirting boards are the easiest to miss.</td><td>A checklist for every room, following what clerks check at inspection.</td></tr>
+<tr><th scope="row">Proof for the letting agent</th><td>Your dated photos and video.</td><td>A receipt or cleaning certificate for the agent, along with your own photos.</td></tr>
+<tr><th scope="row">If something is missed</th><td>You go back and redo it, if you still have the keys.</td><td>Tell us within 7 days and we come back and put it right at no extra cost.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type, so you only pay for what you actually have. You can see every property size on our <a href="/end-of-tenancy-cleaning/prices/">end of tenancy cleaning prices</a> page.</p>
+<p>Every clean comes with our deposit back guarantee for the cleaning you booked. Read more about <a href="/end-of-tenancy-cleaning/">end of tenancy cleaning in London and Essex</a>, or see the local pages for <a href="/end-of-tenancy-cleaning/london/">end of tenancy cleaning in London</a>, <a href="/end-of-tenancy-cleaning/romford/">end of tenancy cleaning in Romford</a> and <a href="/end-of-tenancy-cleaning/islington/">end of tenancy cleaning in Islington</a>.</p>
 `
   }
 ];

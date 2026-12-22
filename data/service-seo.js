@@ -67,7 +67,7 @@ module.exports = {
         h: 'What do letting agents check at the end of a tenancy?',
         p: [
           'Agents and inventory clerks look at the same areas every time, so they are where we spend the most time:',
-          'If you are cleaning the property yourself, work through our [room by room end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection.'
+          'If you are cleaning the property yourself, work through our [room by room end of tenancy cleaning checklist](/end-of-tenancy-cleaning-checklist/) before the inspection. Our [inventory check out inspection checklist](/how-to-pass-an-inventory-check-out-inspection/) explains what the clerk compares with the check in report.'
         ],
         list: [
           'Inside the oven, hob and extractor',

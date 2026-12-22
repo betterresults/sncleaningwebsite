@@ -1229,6 +1229,26 @@ body.no-sticky { padding-bottom: 0; }
   color: var(--color-muted);
 }
 
+.blog-content h3 { font-size: 1.05rem; margin: 1.4em 0 0.4em; }
+.blog-inline-cta {
+  margin: 32px 0;
+  padding: 22px 24px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius);
+}
+.blog-inline-cta p { margin-bottom: 14px; color: var(--color-text); }
+.blog-content .blog-inline-cta .btn-primary { color: #fff; text-decoration: none; }
+.blog-table-wrap { overflow-x: auto; margin: 0 0 1.4em; }
+.blog-content table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+.blog-content th,
+.blog-content td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--color-border); color: var(--color-muted); }
+.blog-content thead th { color: var(--color-dark); background: var(--color-bg-alt); }
+.blog-content tbody th { color: var(--color-dark); font-weight: 600; }
+@media (max-width: 640px) {
+  .blog-inline-cta .btn { width: 100%; }
+  .blog-content th, .blog-content td { padding: 10px; }
+}
+
 .blog-post-cta {
   margin-top: 40px;
   padding: 24px;

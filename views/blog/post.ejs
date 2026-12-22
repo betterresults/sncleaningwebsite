@@ -16,12 +16,14 @@
       <img class="blog-post-cover" data-ed-cover<% if (post.cover_width) { %> width="<%= post.cover_width %>" height="<%= post.cover_height %>"<% } %> src="<%= post.cover_image %>?v=<%= assetVersion %>"<%- rs(post.cover_image, '(max-width: 900px) 100vw, 860px') %> alt="<%= post.cover_alt || post.title %>" fetchpriority="high" decoding="async" />
     <% } %>
     <!--sb:post--><div class="blog-content"<%- post.editor ? ' data-ed-body' : '' %>>
-      <%- post.content %>
+      <%# A post can mark one spot with <!--mid-cta--> for a quote box after its most useful part (data/blog-posts.js mid_cta_text). %>
+      <% const midCta = post.book_slug && post.mid_cta_text ? '<div class="blog-inline-cta"><p>' + linkifyInternal(post.mid_cta_text) + '</p><a href="' + bookUrl(post.book_slug) + '" class="btn btn-primary">Get a Free Quote</a></div>' : ''; %>
+      <%- midCta ? post.content.replace('<!--mid-cta-->', midCta) : post.content %>
       <% if (post.faqs && post.faqs.length) { %>
-        <h2>Questions about this</h2>
+        <h2><%= post.faqs_heading || 'Questions about this' %></h2>
         <% post.faqs.forEach(function (f) { %>
           <h3><%= f.question %></h3>
-          <p><%= f.answer %></p>
+          <p><%- linkifyInternal(f.answer) %></p>
         <% }); %>
       <% } %>
     </div><!--/sb-->
