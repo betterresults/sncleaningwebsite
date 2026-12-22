@@ -619,6 +619,22 @@ const botTask136 = {
 };
 for (const [key, v] of Object.entries(botTask136)) pages[key] = Object.assign(pages[key] || {}, v);
 
+// Bot task 146 (Dana, 22 Dec 2026, task 47f4392d26fa): "carpet cleaning wickford" was splitting across the
+// deep and domestic Wickford pages. The carpet page gets its own title and meta (ownSeo, wins over the carpet
+// area pattern); the deep page gets a line under "Other services we offer in Wickford" pointing to it.
+const botTask146 = {
+  'carpet-cleaning-services/wickford': {
+    ownSeo: true,
+    title: 'Carpet Cleaning Wickford | Deep Steam Extraction',
+    metaDescription: 'Carpet cleaning in Wickford by our own trained, insured and DBS checked team. Fast drying steam extraction for homes and rentals. Get a free quote.',
+    h1: 'Carpet Cleaning in Wickford'
+  },
+  'deep-house-cleaning/wickford': {
+    otherServicesNote: 'Your deep clean includes a thorough vacuum of every carpet. For hot water extraction that lifts ground in dirt and stains, book [carpet cleaning in Wickford](/carpet-cleaning-services/wickford/).'
+  }
+};
+for (const [key, v] of Object.entries(botTask146)) pages[key] = Object.assign(pages[key] || {}, v);
+
 const shortMetas = require('./short-metas');
 for (const [key, metaDescription] of Object.entries(shortMetas)) {
   if (!pages[key]) pages[key] = {};
