@@ -235,7 +235,7 @@ const seed = [
     cover_alt: 'Shower enclosure with clear glass and descaled fittings after an end of tenancy clean by SN Cleaning Services in Broomfield, Essex.',
     published: true,
     published_at: '2026-12-22T10:00:00.000Z',
-    updated_at: '2026-12-22T10:00:00.000Z',
+    updated_at: '2026-12-23T10:00:00.000Z',
     book_slug: 'end-of-tenancy-cleaning',
     mid_cta_text: 'Short on time before the inspection? Our team works through this same list. Choose your bedrooms, bathrooms and oven type to see your end of tenancy price.',
     cta_text: 'Moving out soon? Get your end of tenancy price in a couple of minutes: choose your bedrooms, bathrooms, oven type and any carpets in the booking form.',
@@ -328,7 +328,7 @@ const seed = [
 </table>
 </div>
 <p>Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type, so you only pay for what you actually have. You can see every property size on our <a href="/end-of-tenancy-cleaning/prices/">end of tenancy cleaning prices</a> page.</p>
-<p>Every clean comes with our deposit back guarantee for the cleaning you booked. Read more about <a href="/end-of-tenancy-cleaning/">end of tenancy cleaning in London and Essex</a>, or see the local pages for <a href="/end-of-tenancy-cleaning/london/">end of tenancy cleaning in London</a>, <a href="/end-of-tenancy-cleaning/romford/">end of tenancy cleaning in Romford</a> and <a href="/end-of-tenancy-cleaning/islington/">end of tenancy cleaning in Islington</a>.</p>
+<p>Every clean comes with our deposit back guarantee for the cleaning you booked. Read more about <a href="/end-of-tenancy-cleaning/">end of tenancy cleaning in London and Essex</a>, or see the local pages for <a href="/end-of-tenancy-cleaning/london/">end of tenancy cleaning in London</a>, <a href="/end-of-tenancy-cleaning/romford/">end of tenancy cleaning in Romford</a> and <a href="/end-of-tenancy-cleaning/islington/">end of tenancy cleaning in Islington</a>. In south east London, where Peninsula flats with floor to ceiling glass and Victorian conversions with tired bathrooms are common at check out, see <a href="/end-of-tenancy-cleaning/greenwich/">end of tenancy cleaning in Greenwich</a>.</p>
 `
   }
 ];
