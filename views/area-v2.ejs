@@ -181,7 +181,7 @@
   <div class="h-wrap s-local">
     <div class="s-local-copy">
       <p class="h-eyebrow">Local to <%= place %></p>
-      <h2 class="h-title"><%= name %> across <%= place %></h2>
+      <% if (!(typeof hideLocalHeading !== 'undefined' && hideLocalHeading)) { %><h2 class="h-title"><%= name %> across <%= place %></h2><% } %>
       <% localText.forEach(function (t) { %><p><%- linkifyInternal(t) %></p><% }); %>
     </div>
     <aside class="s-local-card">

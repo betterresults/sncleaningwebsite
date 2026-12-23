@@ -614,7 +614,9 @@ const botTask136 = {
     title: 'Deep Cleaning London | Thorough One Off House & Flat Clean',
     metaDescription: 'Book thorough deep cleaning in London for flats and houses. Trained, insured, DBS checked cleaners from SN Cleaning Services. Get a free quote online.',
     h1: 'Deep Cleaning in London',
-    areasHeading: 'Deep cleaning by London borough'
+    areasHeading: 'Deep cleaning by London borough',
+    // Bot task 152 (Dana, 23 Dec 2026): the local section keeps its eyebrow and copy but loses the duplicate H2.
+    hideLocalHeading: true
   }
 };
 for (const [key, v] of Object.entries(botTask136)) pages[key] = Object.assign(pages[key] || {}, v);

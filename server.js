@@ -2008,6 +2008,7 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
         return res.render('area-v2', {
       otherServicesNote: (ov && ov.otherServicesNote) || '',
       areasHeading: (ov && ov.areasHeading) || '',
+      hideLocalHeading: !!(ov && ov.hideLocalHeading),
       ...serviceOg(service.slug, (fullService && fullService.title) || service.title),
       jobVideos: areaJobVideos,
       baGallery,
