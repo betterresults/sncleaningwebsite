@@ -899,6 +899,30 @@ for (const [key, v] of Object.entries(botTask198)) pages[key] = Object.assign(pa
   addIntro('end-of-tenancy-cleaning/london', 'South of the river, our page on [end of tenancy cleaning in Vauxhall](/end-of-tenancy-cleaning/vauxhall/) covers Vauxhall in SW8.');
 }
 
+// Bot task 195 (Dana, 25 Dec 2026, KPIs task a941e2139b69): new page /end-of-tenancy-cleaning/greenford/
+// (Greenford, UB6, town under Ealing). ownSeo: Dana's meta wins over the end of tenancy area pattern for this page only.
+// The Ealing page lists Greenford first in its nearby areas; the London page gets one intro sentence with the link.
+const botTask195 = {
+  'end-of-tenancy-cleaning/greenford': {
+    ownSeo: true,
+    title: 'End of Tenancy Clean Greenford | Inspection Ready',
+    metaDescription: 'End of tenancy cleaning in Greenford UB6 for flats and houses. Your whole home cleaned, including the oven and bathrooms, ready for inspection. Get a quote.',
+    h1: 'End of Tenancy Cleaning in Greenford',
+    quickAnswer: 'SN Cleaning Services provides end of tenancy cleaning in Greenford, UB6, in the London Borough of Ealing. Handing back the keys is easier when someone else does the scrubbing. Our own trained, insured and DBS checked team cleans every room top to bottom, including the kitchen, oven and bathrooms, so the home is ready for the inspection.',
+    localHeading: 'Greenford and nearby postcodes',
+    faqHeading: 'Frequently asked questions about end of tenancy cleaning in Greenford',
+    ctaHeading: 'Ready to hand back your Greenford home?'
+  }
+};
+for (const [key, v] of Object.entries(botTask195)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const list = nearbyFirst['end-of-tenancy-cleaning/ealing'] = nearbyFirst['end-of-tenancy-cleaning/ealing'] || [];
+  if (!list.includes('greenford')) list.unshift('greenford');
+  const p = pages['end-of-tenancy-cleaning/london'] = pages['end-of-tenancy-cleaning/london'] || {};
+  const sentence = 'In the London Borough of Ealing, our page on [end of tenancy cleaning in Greenford](/end-of-tenancy-cleaning/greenford/) covers UB6, next to Perivale and Northolt.';
+  p.introAppend = p.introAppend ? `${p.introAppend} ${sentence}` : sentence;
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
