@@ -659,26 +659,18 @@ for (const [key, v] of Object.entries(botTask161)) pages[key] = Object.assign(pa
 }
 
 // Bot task 162 (Dana, 25 Dec 2026, KPIs task 5c7fa15cb771): new page /after-builders-cleaning/merton/.
-// ownSeo: Dana's title and meta win over the after builders area pattern (lib/after-builders-seo.js) for this page only.
-// galleryExtra: one real after photo (Dilvon booking 14555, an end of tenancy clean in east London) shown under the gallery pairs.
+// ownSeo: this page keeps Dana's meta and H1; the title follows the after builders area pattern.
+// Bot task 176 (Dana, 25 Dec 2026): title moved to the approved after builders pattern; the extra gallery photo was removed
+// (Dilvon booking 14555 was an end of tenancy clean, so it must not appear on any after builders page).
 // The London page gets a sentence linking to the new page, added to the end of its existing introAppend.
 const botTask162 = {
   'after-builders-cleaning/merton': {
     ownSeo: true,
-    title: 'After Builders Cleaning Merton & Wimbledon | SN Cleaning',
+    title: 'After Builders Clean Merton & Wimbledon | Dust Free Home',
     metaDescription: 'After builders cleaning in Merton, Wimbledon and Raynes Park after extensions or loft work. Fine dust and builder residue cleared properly. Get a quote.',
     h1: 'After Builders Cleaning in Merton and Wimbledon',
     quickAnswer: 'SN Cleaning Services delivers thorough after builders cleaning across Merton, Wimbledon, Raynes Park, Colliers Wood, Mitcham and Morden. Whether you have just finished a rear kitchen extension, a loft conversion or a full flat refurbishment in SW19, SW20, CR4 or SM4, our own trained, insured and DBS checked team clears fine plaster dust and builders residue properly.',
-    localHeading: 'Merton areas and postcodes we cover',
-    galleryExtra: [{
-      file: 'after-builders-cleaning-merton-wimbledon-finish.webp',
-      thumbnail: 'after-builders-cleaning-merton-wimbledon-finish-thumb.webp',
-      width: 1200, height: 1600, thumbWidth: 600, thumbHeight: 800,
-      alt: 'Freshly cleaned London home after specialist cleaning by SN Cleaning Services',
-      title: 'Hallway and wood floor after a clean by SN Cleaning Services in London',
-      caption: 'Thorough room by room finish from our own DBS checked London team',
-      location: 'London'
-    }]
+    localHeading: 'Merton areas and postcodes we cover'
   }
 };
 for (const [key, v] of Object.entries(botTask162)) pages[key] = Object.assign(pages[key] || {}, v);
