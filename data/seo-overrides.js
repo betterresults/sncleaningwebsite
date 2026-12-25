@@ -738,6 +738,30 @@ for (const [key, v] of Object.entries(botTask182)) pages[key] = Object.assign(pa
   london.introAppend = london.introAppend ? `${london.introAppend} ${har}` : har;
 }
 
+// Bot task 180 (Dana, 25 Dec 2026, KPIs task c50df25e9f29): new town page /end-of-tenancy-cleaning/sydenham/
+// (Sydenham is a town under Lewisham in coverage_regions; the URL stays top level like East Ham and Beckton).
+// ownSeo: Dana's meta wins over the end of tenancy area pattern for this page only.
+// The Lewisham and London pages each get one sentence linking to it, added to the end of any existing introAppend.
+const botTask180 = {
+  'end-of-tenancy-cleaning/sydenham': {
+    ownSeo: true,
+    title: 'End of Tenancy Clean Sydenham | Inspection Ready',
+    metaDescription: 'End of tenancy cleaning in Sydenham SE26 for flats and houses. Your whole home cleaned, including the oven and bathrooms, ready for inspection. Get a quote.',
+    h1: 'End of Tenancy Cleaning in Sydenham',
+    quickAnswer: 'SN Cleaning Services provides end of tenancy cleaning in Sydenham, SE26, in the London Borough of Lewisham. Handing back the keys is easier when someone else does the scrubbing. Our own trained, insured and DBS checked team cleans every room top to bottom, including the kitchen, oven and bathrooms, so the home is ready for the inspection.',
+    localHeading: 'Sydenham and nearby postcodes'
+  }
+};
+for (const [key, v] of Object.entries(botTask180)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const add = (key, line) => {
+    const p = pages[key] = pages[key] || {};
+    p.introAppend = p.introAppend ? `${p.introAppend} ${line}` : line;
+  };
+  add('end-of-tenancy-cleaning/lewisham', 'Moving out near Sydenham station or Lower Sydenham? Our page on [end of tenancy cleaning in Sydenham](/end-of-tenancy-cleaning/sydenham/) covers SE26 in more detail.');
+  add('end-of-tenancy-cleaning/london', 'In south east London, see our page on [end of tenancy cleaning in Sydenham](/end-of-tenancy-cleaning/sydenham/), next to Forest Hill and Crystal Palace.');
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
