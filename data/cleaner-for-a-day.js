@@ -97,7 +97,7 @@ module.exports = {
   },
   areas: {
     h: 'Where do we send a cleaner for a day?',
-    p: 'We send our own cleaners across London inside the M25 and across Essex, including Brentwood, Shenfield, Basildon, Chelmsford, Romford, Hornchurch, Upminster, Ilford, Epping, Loughton, Southend, Colchester, Harlow and Ongar.'
+    p: 'We send our own cleaners across London inside the M25 and across Essex, including Brentwood, Shenfield, Basildon, Chelmsford, Romford, Hornchurch, Upminster, Ilford, Epping, Loughton, Southend, Colchester, Harlow and Ongar. For London access, parking and borough details, see [cleaner for a day in London](/cleaner-for-a-day/london/).'
   },
   faqs: [
     { question: 'What is a cleaner for a day?', answer: 'It is one of our own cleaners from SN Cleaning Services, booked for one day of 8 hours, working through the list you set. You choose the rooms, the jobs and the order.' },

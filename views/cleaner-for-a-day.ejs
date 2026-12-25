@@ -32,6 +32,7 @@
   .c4d-after { margin: 22px 0 0; max-width: 46em; color: var(--h-text); line-height: 1.7; }
   .c4d-after + .c4d-after { margin-top: 8px; }
   .c4d-after a, .c4d-notes a { color: var(--h-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .c4d-areas a { color: var(--h-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .c4d-after a:hover, .c4d-notes a:hover { color: var(--h-primary-dark); }
   .c4d-cost { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
   .c4d-cost p { color: var(--h-text); line-height: 1.75; margin: 0 0 14px; }
@@ -219,7 +220,7 @@
     <div class="h-head">
       <h2 class="h-title"><%= c.areas.h %></h2>
     </div>
-    <p><%= c.areas.p %></p>
+    <p><%- md(c.areas.p) %></p>
   </div>
 </section>
 

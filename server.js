@@ -1845,6 +1845,49 @@ async function renderCleanerForADay(req, res, page) {
   });
 }
 
+// Cleaner for a day in London (bot task 165, Dana, 25 Dec 2026). Built from data/cleaner-for-a-day-london.js,
+// like its parent page. No price and no Offer: Dilvon holds no rate for this service yet.
+const cleanerForADayLondon = require('./data/cleaner-for-a-day-london');
+app.get('/cleaner-for-a-day/london', async (req, res, next) => {
+  // Everything on this page comes from the data file; the CMS row only gives the service name.
+  const page = (await content.getServicePageBySlug(cleanerForADay.SLUG)) || { slug: cleanerForADay.SLUG, services: { slug: cleanerForADay.SLUG, title: 'Cleaner for a Day' } };
+  const c = cleanerForADayLondon;
+  const service = page.services;
+  const breadcrumbs = [
+    ...res.locals.breadcrumbs,
+    { name: 'Services', url: '/our-services' },
+    { name: service.title, url: `/${page.slug}` },
+    { name: 'London', url: c.URL }
+  ];
+  const pickedReviews = reviewsForService(testimonials, 'domestic-cleaning');
+  const serviceSchema = schema.buildServiceAreaPage({
+    service,
+    page: { slug: 'london', meta_description: c.metaDescription },
+    region: { name: 'London' },
+    image: c.heroImage
+  });
+  delete serviceSchema.offers;
+  res.render('cleaner-for-a-day-london', {
+    cfdl: c,
+    designV2: true,
+    heroPreload: c.heroImage,
+    title: c.title,
+    metaDescription: c.metaDescription,
+    page,
+    service,
+    pickedReviews,
+    breadcrumbs,
+    ogImage: schema.absoluteUrl(c.heroImage),
+    ogImageAlt: c.heroAlt,
+    structuredData: schema.mergeReviewsIntoBusiness([
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      serviceSchema,
+      schema.buildFaqPage(c.faqs)
+    ], pickedReviews)
+  });
+});
+
 // Per-service area/borough landing page — e.g. /end-of-tenancy-cleaning/camden/,
 // /airbnb-cleaning/hillingdon/. This matches the exact URL shape already live
 // and indexed on sncleaningservices.co.uk (service slug, then area slug, both
