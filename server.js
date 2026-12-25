@@ -2038,7 +2038,7 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
       areaJobVideos.videos.map((v) => v.id), editorContent.editorPosts('case').filter((c) => !c.noindex));
     const pickedReviews = reviewsForArea(testimonials, service.slug, place);
     // After builders area pages: one title and meta pattern (lib/after-builders-seo.js, bot task 63).
-    const abArea = service.slug === 'after-builders-cleaning' ? areaFromH1(ov && ov.h1 ? plainPlaceName(ov.h1) : '', place) : null;
+    const abArea = service.slug === 'after-builders-cleaning' && !(ov && ov.ownSeo) ? areaFromH1(ov && ov.h1 ? plainPlaceName(ov.h1) : '', place) : null;
     // Seven more services: one title and meta pattern each (lib/area-seo-patterns.js, bot task 65).
     const patArea = areaSeo.PATTERNS[service.slug] && !(ov && ov.ownSeo) ? areaSeo.areaFromH1(ov && ov.h1 ? plainPlaceName(ov.h1) : '', place) : null;
     // The meta shown on the page; the Service schema uses the same text so it never

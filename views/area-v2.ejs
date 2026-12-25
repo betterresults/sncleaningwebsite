@@ -17,7 +17,7 @@
   const localText = [page.local_intro, page.intro].filter(Boolean);
   const tasks = (page.included_tasks && page.included_tasks.length) ? page.included_tasks : (servicePage.included_tasks || []);
   const guide = (page.content_sections && page.content_sections.length)
-    ? page.content_sections.map(function (c) { return { h: c.heading, p: c.body || [], table: c.table || null, after: c.after || [], subs: c.subsections || [] }; })
+    ? page.content_sections.map(function (c) { return { h: c.heading, p: c.body || [], list: c.list || [], steps: c.steps || [], table: c.table || null, after: c.after || [], subs: c.subsections || [] }; })
     : [];
   // Optional H3 blocks: content_sections[].subsections sit under their guide H2,
   // page.local_sections sit under the local H2 after the postcode and area lists.
@@ -215,6 +215,8 @@
       <% guide.forEach(function (g) { %>
         <h2><%= g.h %></h2>
         <% g.p.forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
+        <% if (g.list.length) { %><ul><% g.list.forEach(function (li) { %><li><%- linkifyInternal(li) %></li><% }); %></ul><% } %>
+        <% if (g.steps.length) { %><ol class="s-step-list"><% g.steps.forEach(function (st) { %><li><%- linkifyInternal(st) %></li><% }); %></ol><% } %>
         <% if (g.table && g.table.head && g.table.rows && g.table.rows.length) { %><%- include('partials/area-compare-table', { table: g.table }) %><% } %>
         <% g.after.forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
         <% g.subs.forEach(function (sub) { if (sub && sub.heading) { %><div class="s-sub"><%- include('partials/area-subsection', { sub: sub }) %></div><% } }); %>

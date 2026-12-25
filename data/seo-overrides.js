@@ -637,6 +637,23 @@ const botTask146 = {
 };
 for (const [key, v] of Object.entries(botTask146)) pages[key] = Object.assign(pages[key] || {}, v);
 
+// Bot task 161 (Dana, 25 Dec 2026, task b6ccd87b2e05): new page /after-builders-cleaning/westminster/.
+// ownSeo: this page uses the brief's title and meta instead of the after builders area pattern (lib/after-builders-seo.js).
+// The London after builders page gets one sentence linking to it.
+const botTask161 = {
+  'after-builders-cleaning/westminster': {
+    ownSeo: true,
+    title: 'After Builders Cleaning Westminster | SN Cleaning Services',
+    metaDescription: 'After builders cleaning in Westminster for flats and townhouses after renovation. Fine dust, plaster marks and paint splashes removed. Get a free quote.',
+    h1: 'After Builders Cleaning in Westminster',
+    quickAnswer: 'SN Cleaning Services provides specialist after builders cleaning in Westminster for renovated flats, mansion blocks and period townhouses across SW1, W1, W2, W9 and NW8. Our own trained, insured and DBS checked team removes fine plaster dust, grout haze, paint specks and builders residue, so your property is ready to move back into.'
+  },
+  'after-builders-cleaning/london': {
+    introAppend: 'In central London, our page on [after builders cleaning in Westminster](/after-builders-cleaning/westminster/) covers renovated mansion flats in Marylebone and Maida Vale and period townhouses in Pimlico and Belgravia.'
+  }
+};
+for (const [key, v] of Object.entries(botTask161)) pages[key] = Object.assign(pages[key] || {}, v);
+
 const shortMetas = require('./short-metas');
 for (const [key, metaDescription] of Object.entries(shortMetas)) {
   if (!pages[key]) pages[key] = {};
