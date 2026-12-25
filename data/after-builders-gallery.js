@@ -5,6 +5,8 @@
 // (lib/before-after-gallery.js), so the section stays hidden until the real photos arrive.
 // The Waltham Cross shower enclosure pair was taken out of this gallery (Dana, 25 Dec 2026): its before and
 // after photos show different views. The files stay in the folder.
+// The Ingatestone shower enclosure glass pair was taken out too (Dana, bot task 192, 25 Dec 2026): its after
+// photo shows a radiator, carpet and window sill, not the shower. The files stay in the folder.
 
 const HEADING = 'Before and after photos from our after builders cleans';
 const INTRO = 'Real photos from after builders cleans by SN Cleaning Services in Maldon and Ingatestone in Essex, and in Waltham Cross.';
@@ -97,24 +99,6 @@ const PAIRS = [
       alt: 'White double bowl kitchen sink with drainer after the after builders clean by SN Cleaning Services in Ingatestone, Essex. Both bowls, the drainer and the wastes are clean.',
       title: 'White double kitchen sink after an after builders clean in Ingatestone, Essex',
       caption: 'After: double kitchen sink cleaned, Ingatestone, Essex',
-      location: 'Ingatestone, Essex'
-    }
-  },
-  {
-    before: {
-      file: 'after-builders-clean-ingatestone-shower-enclosure-glass-before.webp',
-      thumbnail: 'after-builders-clean-ingatestone-shower-enclosure-glass-before-thumb.webp',
-      alt: 'Glass panel of a walk in shower enclosure with a chrome handle before the after builders clean by SN Cleaning Services in Ingatestone, Essex. The glass is cloudy with builder dust and residue.',
-      title: 'Shower enclosure glass before an after builders clean in Ingatestone, Essex',
-      caption: 'Before: shower enclosure glass cloudy with builder dust, Ingatestone, Essex',
-      location: 'Ingatestone, Essex'
-    },
-    after: {
-      file: 'after-builders-clean-ingatestone-shower-enclosure-glass-after.webp',
-      thumbnail: 'after-builders-clean-ingatestone-shower-enclosure-glass-after-thumb.webp',
-      alt: 'Walk in shower enclosure with clear glass panels and a white shower tray after the after builders clean by SN Cleaning Services in Ingatestone, Essex. The glass is clear and the tray and walls are clean.',
-      title: 'Shower enclosure and tray after an after builders clean in Ingatestone, Essex',
-      caption: 'After: shower enclosure glass and tray cleaned, Ingatestone, Essex',
       location: 'Ingatestone, Essex'
     }
   },
