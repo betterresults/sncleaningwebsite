@@ -687,6 +687,26 @@ for (const [key, v] of Object.entries(botTask162)) pages[key] = Object.assign(pa
   london.introAppend = london.introAppend ? `${london.introAppend} ${merton}` : merton;
 }
 
+// Bot task 171 (Dana, 25 Dec 2026): new page /after-builders-cleaning/croydon/.
+// ownSeo: Dana's title and meta win over the after builders area pattern (lib/after-builders-seo.js) for this page only.
+// The London page gets a sentence linking to the new page, added to the end of its existing introAppend.
+const botTask171 = {
+  'after-builders-cleaning/croydon': {
+    ownSeo: true,
+    title: 'After Builders Clean Croydon | Dust Free Home',
+    metaDescription: 'After builders cleaning in Croydon, Purley, Coulsdon and Crystal Palace after extensions or loft work. Fine plaster dust and residue cleared. Get a quote.',
+    h1: 'After Builders Cleaning in Croydon',
+    quickAnswer: 'SN Cleaning Services delivers thorough after builders cleaning across Croydon, including East Croydon, South Croydon, Purley, Coulsdon, Crystal Palace, Thornton Heath and Sanderstead. Whether you have just completed a kitchen extension, a loft conversion or a full flat refurbishment in CR0, CR2, CR5, CR7, CR8 or SE19, our own trained, insured and DBS checked team clears fine plaster dust and builders residue properly.',
+    localHeading: 'Croydon areas and postcodes we cover'
+  }
+};
+for (const [key, v] of Object.entries(botTask171)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const london = pages['after-builders-cleaning/london'];
+  const croydon = 'In south London, our page on [after builders cleaning in Croydon](/after-builders-cleaning/croydon/) covers extensions and loft conversions from Purley and Coulsdon up to Crystal Palace.';
+  london.introAppend = london.introAppend ? `${london.introAppend} ${croydon}` : croydon;
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
