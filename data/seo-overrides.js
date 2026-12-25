@@ -873,6 +873,32 @@ for (const [key, v] of Object.entries(botTask197)) pages[key] = Object.assign(pa
   if (!list.includes('south-woodford')) list.unshift('south-woodford');
 }
 
+
+// Bot task 198 (Dana, 25 Dec 2026, KPIs task e896928245c9): new page /end-of-tenancy-cleaning/vauxhall/
+// (Vauxhall, SW8, town under Lambeth). ownSeo: Dana's meta wins over the end of tenancy area pattern for this page only.
+// The Lambeth and London pages each get one sentence linking to it; nothing else on them changes.
+const botTask198 = {
+  'end-of-tenancy-cleaning/vauxhall': {
+    ownSeo: true,
+    title: 'End of Tenancy Clean Vauxhall | Inspection Ready',
+    metaDescription: 'End of tenancy cleaning in Vauxhall SW8 for flats and houses. Your whole home cleaned, including the oven and bathrooms, ready for inspection. Get a quote.',
+    h1: 'End of Tenancy Cleaning in Vauxhall',
+    quickAnswer: 'SN Cleaning Services provides end of tenancy cleaning in Vauxhall, SW8, in the London Borough of Lambeth. Handing back the keys is easier when someone else does the scrubbing. Our own trained, insured and DBS checked team cleans every room top to bottom, including the kitchen, oven and bathrooms, so the home is ready for the inspection.',
+    localHeading: 'Vauxhall and nearby postcodes',
+    faqHeading: 'Frequently asked questions about end of tenancy cleaning in Vauxhall',
+    ctaHeading: 'Ready to hand back your Vauxhall home?'
+  }
+};
+for (const [key, v] of Object.entries(botTask198)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const addIntro = (key, sentence) => {
+    const p = pages[key] = pages[key] || {};
+    p.introAppend = p.introAppend ? `${p.introAppend} ${sentence}` : sentence;
+  };
+  addIntro('end-of-tenancy-cleaning/lambeth', 'Moving out of a flat near Vauxhall station or St George Wharf? See our page on [end of tenancy cleaning in Vauxhall](/end-of-tenancy-cleaning/vauxhall/) for SW8.');
+  addIntro('end-of-tenancy-cleaning/london', 'South of the river, our page on [end of tenancy cleaning in Vauxhall](/end-of-tenancy-cleaning/vauxhall/) covers Vauxhall in SW8.');
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
