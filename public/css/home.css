@@ -963,3 +963,28 @@
   .s-compare td::before { content: attr(data-label); display: block; font-size: .85rem; font-weight: 600; color: var(--h-muted); margin-bottom: 2px; }
   .s-compare tbody td:last-child { margin: 0 12px 14px; border-radius: 10px; }
 }
+
+/* ---------- phone quote bar (area pages, bot task 203) ----------
+   Fixed, so it never moves the page. Slides away while the hero form's own button is on screen
+   (main.js sets .is-off) and rides above the cookie notice (--mq-lift, set by main.js). */
+.h-mquote { display: none; }
+@media (max-width: 600px) {
+  .h-mquote {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 85;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, .97);
+    box-shadow: 0 -6px 24px rgba(20, 48, 44, .14);
+    transform: translateY(calc(-1 * var(--mq-lift, 0px)));
+    transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s;
+  }
+  .h-mquote .h-btn { min-height: 52px; font-size: 1.02rem; }
+  .h-mquote.is-off { transform: translateY(110%); visibility: hidden; transition: transform .22s ease-in, visibility 0s .22s; }
+  /* Room at the end of the page, so the bar never covers the end of the footer. */
+  body.is-home:has(.h-mquote) { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px) + var(--mq-lift, 0px)); }
+  /* The chat button sits above the bar while the bar shows. */
+  body:has(.h-mquote:not(.is-off)) .snc { translate: 0 calc(-64px - var(--mq-lift, 0px)); }
+  body:has(.h-mquote) .snc { transition: translate .28s cubic-bezier(.2, .8, .2, 1); }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .h-mquote, .h-mquote.is-off, body:has(.h-mquote) .snc { transition: none; }
+}

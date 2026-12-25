@@ -555,6 +555,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   const postcodeParam = params.get('postcode') || params.get('zip');
+  // Phone quote bar on area pages (views/area-v2.ejs, bot task 203). Hidden while the hero
+  // form's own Get a Free Quote button is on screen, so two are never seen together, and
+  // lifted above the cookie notice while that is open.
+  const mq = document.querySelector('[data-mquote]');
+  if (mq) {
+    const heroBtn = document.querySelector('#quote button[type="submit"]');
+    if (heroBtn && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => mq.classList.toggle('is-off', en.isIntersecting));
+      }, { threshold: 0 }).observe(heroBtn);
+    }
+    const cn = document.getElementById('cookie-note');
+    const lift = () => {
+      const h = cn && !cn.hidden ? cn.offsetHeight : 0;
+      document.documentElement.style.setProperty('--mq-lift', h + 'px');
+    };
+    lift();
+    if (cn && 'ResizeObserver' in window) new ResizeObserver(lift).observe(cn);
+    if (cn && 'MutationObserver' in window) new MutationObserver(lift).observe(cn, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
   const postcodeInput = document.getElementById('postcode');
   if (postcodeParam && postcodeInput) {
     postcodeInput.value = postcodeParam;
