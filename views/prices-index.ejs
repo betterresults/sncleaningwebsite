@@ -11,7 +11,7 @@
   <% priceGuide.forEach(function (service) { %>
   <section class="ep-block" id="<%= service.slug %>" style="margin: 0 0 28px;">
     <h2><%= service.name %></h2>
-    <p class="ep-method-price"><%= service.price %></p>
+    <% if (service.price) { %><p class="ep-method-price"><%= service.price %></p><% } %>
     <% if (service.note) { %><p><%= service.note %></p><% } %>
     <p><%= service.summary %></p>
     <% if (service.included && service.included.length) { %>

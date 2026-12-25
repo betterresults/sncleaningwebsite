@@ -113,6 +113,20 @@ const services = [
       { href: '/mattress-cleaning/', text: 'Mattress cleaning' },
       { href: '/carpet-cleaning-cost-calculator/', text: 'Carpet, sofa and mattress calculator' }
     ]
+  },
+  {
+    // Bot task 159 (Dana, 25 Dec 2026): no price on this card. Dilvon holds no rate for this service yet,
+    // so the price is confirmed with the quote.
+    slug: 'cleaner-for-a-day',
+    name: 'Cleaner for a day',
+    price: null,
+    noPrice: true,
+    href: '/cleaner-for-a-day/',
+    summary: require('./cleaner-for-a-day').summary,
+    included: [],
+    links: [
+      { href: '/cleaner-for-a-day/', text: 'Cleaner for a day' }
+    ]
   }
 ];
 
@@ -121,7 +135,7 @@ if (serialised.includes('/deep-house-cleaning/prices') || serialised.includes('/
   throw new Error('prices hub links to a prices page that 404s');
 }
 for (const service of services) {
-  if (!service.price) throw new Error('prices hub missing from price for ' + service.slug);
+  if (!service.price && !service.noPrice) throw new Error('prices hub missing from price for ' + service.slug);
   if (/[A-Za-z0-9]+-[A-Za-z0-9]+/.test(service.summary + service.name + (service.note || ''))) {
     throw new Error('compound hyphen in prices hub copy for ' + service.slug);
   }

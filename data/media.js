@@ -10,7 +10,8 @@ const SERVICE_IMAGES = {
   'mattress-cleaning': '/images/rooms/room.jpg',
   'office-cleaning': '/images/services/office.jpg',
   'school-cleaning': '/images/services/school.jpg',
-  'nursery-cleaning': '/images/services/nursery.jpg'
+  'nursery-cleaning': '/images/services/nursery.jpg',
+  'cleaner-for-a-day': '/images/our-work/open-plan-kitchen-after-an-end-of-tenancy-clean-567d18.jpg'
 };
 
 function serviceImage(slug) {

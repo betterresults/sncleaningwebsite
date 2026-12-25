@@ -1,0 +1,254 @@
+<%# Cleaner for a day (/cleaner-for-a-day/). Text: data/cleaner-for-a-day.js. Styles: home.css (h- and s- classes) plus the
+    small c4d- block below. One action only: "Get a Free Quote" to the CHOOSE A SERVICE form. No price on this page. %>
+<%
+  const c = cfd;
+  const quote = c.QUOTE_URL;
+  const md = (t) => linkifyInternal(t);
+%>
+<style>
+  .c4d-hero .h-display { font-size: clamp(2.1rem, 4.6vw, 3.6rem); max-width: 14em; min-height: 0; }
+  .c4d-hero .h-hero-inner { align-items: center; }
+  .c4d-hero .h-trust { grid-template-columns: repeat(2, max-content); gap: 16px 48px; }
+  .c4d-hero .h-lead { margin-bottom: 18px; }
+  .c4d-hero .h-rating { margin: 0 0 26px; }
+  .c4d-day { background: #fff; color: var(--h-text); border-radius: var(--h-radius); padding: clamp(22px, 3vw, 32px); box-shadow: 0 30px 60px rgba(8, 25, 22, .35); }
+  .c4d-day-title { font-family: var(--h-serif); font-weight: 500; font-size: 1.45rem; color: var(--h-ink); margin: 0 0 16px; }
+  .c4d-day ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .c4d-day li { display: grid; grid-template-columns: 5.2em 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--h-line); align-items: baseline; }
+  .c4d-day li:first-child { border-top: 0; padding-top: 4px; }
+  .c4d-day strong { font-family: var(--h-serif); font-weight: 500; font-size: 1.2rem; color: var(--h-primary); }
+  .c4d-day span { line-height: 1.5; }
+  .c4d-checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+  .c4d-checks li { position: relative; padding: 16px 18px 16px 52px; background: var(--h-sand); border-radius: 16px; color: var(--h-text); line-height: 1.55; }
+  .c4d-checks li::before { content: ""; position: absolute; left: 18px; top: 18px; width: 20px; height: 20px; border-radius: 50%; background: var(--h-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10.5 2.6 2.6L14.5 7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+  .c4d-close { margin: 28px 0 0; font-family: var(--h-serif); font-size: clamp(1.2rem, 2vw, 1.45rem); color: var(--h-ink); }
+  .c4d-when { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .c4d-when li { background: #fff; border: 1px solid var(--h-line); border-radius: 18px; padding: 22px 22px 24px; color: var(--h-text); line-height: 1.55; }
+  .c4d-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--h-line); }
+  .c4d-table th, .c4d-table td { text-align: left; padding: 16px 18px; border-top: 1px solid var(--h-line); vertical-align: top; line-height: 1.5; color: var(--h-text); }
+  .c4d-table thead th { border-top: 0; background: var(--h-deep); color: #fff; font-weight: 600; }
+  .c4d-table tbody th { color: var(--h-ink); font-weight: 600; width: 18%; }
+  .c4d-table td:nth-child(2) { background: var(--h-sage-soft); color: var(--h-ink); font-weight: 500; }
+  .c4d-after { margin: 22px 0 0; max-width: 46em; color: var(--h-text); line-height: 1.7; }
+  .c4d-after + .c4d-after { margin-top: 8px; }
+  .c4d-after a, .c4d-notes a { color: var(--h-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .c4d-after a:hover, .c4d-notes a:hover { color: var(--h-primary-dark); }
+  .c4d-cost { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .c4d-cost p { color: var(--h-text); line-height: 1.75; margin: 0 0 14px; }
+  .c4d-options { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; }
+  .c4d-options li { background: #fff; border: 1px solid var(--h-line); border-radius: 16px; padding: 18px 20px; }
+  .c4d-options strong { display: block; font-family: var(--h-serif); font-weight: 500; font-size: 1.15rem; color: var(--h-ink); margin-bottom: 4px; }
+  .c4d-options span { color: var(--h-text); line-height: 1.5; }
+  .c4d-notes { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: .95rem; color: var(--h-muted); line-height: 1.6; }
+  .c4d-why { padding: clamp(32px, 5vw, 64px); }
+  .c4d-why .h-principles { margin-top: 28px; }
+  .c4d-areas p { max-width: 46em; color: var(--h-text); line-height: 1.75; font-size: 1.05rem; margin: 0; }
+  @media (max-width: 1000px) {
+    .c4d-cost { grid-template-columns: 1fr; }
+    .c4d-when { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 700px) {
+    .c4d-hero .h-trust { grid-template-columns: 1fr; }
+    .c4d-checks, .c4d-when { grid-template-columns: 1fr; }
+    .c4d-table, .c4d-table thead, .c4d-table tbody, .c4d-table tr, .c4d-table th, .c4d-table td { display: block; }
+    .c4d-table thead { display: none; }
+    .c4d-table tbody tr { border-top: 1px solid var(--h-line); padding: 6px 0; }
+    .c4d-table tbody tr:first-child { border-top: 0; }
+    .c4d-table tbody th { width: auto; padding-bottom: 4px; border-top: 0; }
+    .c4d-table td { border-top: 0; padding-top: 6px; padding-bottom: 10px; }
+    .c4d-table td::before { content: attr(data-label); display: block; font-size: .85rem; font-weight: 600; color: var(--h-muted); margin-bottom: 2px; }
+    .c4d-table td:nth-child(2) { background: transparent; }
+    .c4d-table td:nth-child(2)::before { color: var(--h-primary); }
+  }
+</style>
+
+<!-- ============ HERO ============ -->
+<section class="h-hero s-hero c4d-hero">
+  <img class="h-hero-bg" src="<%= responsiveWebp(c.heroImage).href %>"<%- rs(c.heroImage, '100vw') %> alt="<%= c.heroAlt %>" decoding="async" fetchpriority="high" width="675" height="900" />
+  <div class="h-wrap h-hero-inner">
+    <div class="h-hero-copy">
+      <nav class="s-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><a href="/our-services">Services</a><span aria-current="page">Cleaner for a Day</span>
+      </nav>
+      <h1 class="h-display"><%= c.h1 %></h1>
+      <p class="h-lead"><%= c.lead %></p>
+      <% if (site.googleBusinessUrl) { %>
+        <p class="h-rating"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google reviews</p>
+      <% } %>
+      <a href="<%= quote %>" class="h-btn h-btn--primary">Get a Free Quote</a>
+    </div>
+    <div class="c4d-day">
+      <p class="c4d-day-title">One cleaner, one full day</p>
+      <ol>
+        <% c.day.forEach(function (d) { %><li><strong><%= d[0] %></strong><span><%= d[1] %></span></li><% }); %>
+      </ol>
+    </div>
+  </div>
+  <div class="h-wrap">
+    <ul class="h-trust" aria-label="Why customers choose us">
+      <li><span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z"/></svg></span>Five star rating on Google</li>
+      <li><span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>Our own trained, insured and DBS checked team</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ WHAT A CLEANER FOR A DAY DOES ============ -->
+<section class="h-section h-white">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title"><%= c.does.h %></h2>
+      <p class="s-intro"><%= c.does.p %></p>
+    </div>
+    <ul class="c4d-checks">
+      <% c.does.list.forEach(function (li) { %><li><%= li %></li><% }); %>
+    </ul>
+    <p class="c4d-close"><%= c.does.close %></p>
+  </div>
+</section>
+
+<!-- ============ WHEN PEOPLE BOOK ============ -->
+<section class="h-section h-sand">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title"><%= c.when.h %></h2>
+    </div>
+    <ul class="c4d-when">
+      <% c.when.list.forEach(function (li) { %><li><%= li %></li><% }); %>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section class="h-section h-white">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title"><%= c.compare.h %></h2>
+    </div>
+    <div class="s-table-wrap">
+      <table class="c4d-table">
+        <thead><tr><% c.compare.columns.forEach(function (col, i) { %><% if (i === 0) { %><td></td><% } else { %><th scope="col"><%= col %></th><% } %><% }); %></tr></thead>
+        <tbody>
+          <% c.compare.rows.forEach(function (r) { %><tr><% r.forEach(function (cell, i) { %><% if (i === 0) { %><th scope="row"><%= cell %></th><% } else { %><td data-label="<%= c.compare.columns[i] %>"><%= cell %></td><% } %><% }); %></tr><% }); %>
+        </tbody>
+      </table>
+    </div>
+    <% c.compare.after.forEach(function (p) { %><p class="c4d-after"><%- md(p) %></p><% }); %>
+  </div>
+</section>
+
+<!-- ============ COST ============ -->
+<section class="h-section h-sand" id="cost">
+  <div class="h-wrap c4d-cost">
+    <div>
+      <h2 class="h-title" style="margin-bottom:22px"><%= c.cost.h %></h2>
+      <% c.cost.p.forEach(function (p) { %><p><%= p %></p><% }); %>
+      <ul class="c4d-notes">
+        <% c.cost.notes.forEach(function (n) { %><li><%- md(n) %></li><% }); %>
+      </ul>
+    </div>
+    <div>
+      <ul class="c4d-options">
+        <% c.cost.options.forEach(function (o) { %><li><strong><%= o[0] %></strong><span><%= o[1] %></span></li><% }); %>
+      </ul>
+      <a href="<%= quote %>" class="h-btn h-btn--primary h-btn--block">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="h-section h-white">
+  <div class="h-wrap">
+    <div class="h-head h-head--center">
+      <h2 class="h-title"><%= c.steps.h %></h2>
+    </div>
+    <ol class="h-steps">
+      <% c.steps.list.forEach(function (st, i) { %>
+        <li class="h-step">
+          <span class="h-step-num"><%= i + 1 %></span>
+          <h3><%= st[0] %></h3>
+          <p><%= st[1] %></p>
+        </li>
+      <% }); %>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section class="h-section h-sand h-section--tight">
+  <div class="h-wrap">
+    <div class="h-panel c4d-why">
+      <h2 class="h-title h-title--light"><%= c.why.h %></h2>
+      <ul class="h-principles">
+        <% c.why.list.forEach(function (w, i) { %>
+        <li>
+          <span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><% if (i === 0) { %><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.3 3.5 5.2"/><% } else if (i === 1) { %><path d="M7 21h10M9 21V10h6v11M9 10 8 5h8l-1 5M10 5V3h4v2"/><% } else { %><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/><% } %></svg></span>
+          <div><strong><%= w[0] %></strong><p><%= w[1] %></p></div>
+        </li>
+        <% }); %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<% const reviews = pickedReviews || []; %>
+<% if (reviews.length) { %>
+<section class="h-section h-sand">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title">Google reviews of SN Cleaning Services</h2>
+      <p class="h-rating h-rating--dark"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google, real reviews, word for word</p>
+    </div>
+    <div class="h-reviews">
+      <% reviews.forEach(function (t) { %>
+        <figure class="h-review">
+          <div class="h-stars" role="img" aria-label="<%= t.rating %> out of 5 stars"><%= '★'.repeat(t.rating) %></div>
+          <blockquote>“<%= t.quote %>”</blockquote>
+          <figcaption><strong><%= t.name %></strong>, <%= t.location %></figcaption>
+        </figure>
+      <% }); %>
+    </div>
+    <p class="h-center" style="margin-top:22px"><a href="/reviews/">Read more of our Google reviews</a></p>
+  </div>
+</section>
+<% } %>
+
+<!-- ============ AREAS ============ -->
+<section class="h-section h-white c4d-areas">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title"><%= c.areas.h %></h2>
+    </div>
+    <p><%= c.areas.p %></p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="h-section h-sand">
+  <div class="h-wrap h-faq-wrap">
+    <div class="h-head">
+      <h2 class="h-title">Cleaner for a day questions</h2>
+    </div>
+    <div class="h-faq">
+      <% c.faqs.forEach(function (faq) { %>
+        <details class="h-faq-item">
+          <summary><h3><%= faq.question %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+          <p><%= faq.answer %></p>
+        </details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="h-section h-sand h-section--tight">
+  <div class="h-wrap">
+    <div class="h-panel h-final">
+      <div>
+        <h2 class="h-title h-title--light"><%= c.finalTitle %></h2>
+        <p><%= c.finalText %></p>
+      </div>
+      <a href="<%= quote %>" class="h-btn h-btn--light">Get a Free Quote</a>
+    </div>
+  </div>
+</section>

@@ -156,6 +156,7 @@ const DILVON_SLUG = { 'carpet-cleaning-services': 'carpet-cleaning', 'deep-house
 app.locals.bookUrl = (slug) => (slug ? BOOK_BASE + (DILVON_SLUG[slug] || slug) : BOOK_LANDING);
 app.locals.bookHref = (service) => {
   if (!service) return BOOK_LANDING;
+  if (service.slug === 'cleaner-for-a-day') return BOOK_LANDING; // no form of its own yet: the CHOOSE A SERVICE form (bot task 159)
   const slug = app.locals.bookSlug(service);
   return slug ? app.locals.bookUrl(slug) : `/${service.slug}#quote`;
 };
@@ -304,6 +305,7 @@ const areaMap = require('./lib/area-map');
 // Region names drawn on the coverage map, read from the generated partial.
 const COVERAGE_MAP_NAMES = [...require('fs').readFileSync(require('path').join(__dirname, 'views/partials/coverage-map.ejs'), 'utf8').matchAll(/mapLink\("([^"]+)"\)/g)].map((m) => m[1]);
 app.locals.serviceContent = serviceContent;
+const cleanerForADay = require('./data/cleaner-for-a-day');
 const SERVICE_V2 = ['domestic-cleaning', 'end-of-tenancy-cleaning', 'airbnb-cleaning', 'deep-house-cleaning', 'after-builders-cleaning', 'carpet-cleaning-services', 'upholstery-cleaning', 'mattress-cleaning'];
 const OG_IMAGE_FILE = {
   'end-of-tenancy-cleaning': 'end-of-tenancy-cleaning',
@@ -1710,6 +1712,7 @@ app.get('/:slug', async (req, res, next) => {
     if (post && post.legacy_root) return renderPost(req, res, post);
     return next(); // not a real service slug — falls through to the area route, then 404
   }
+  if (page.slug === cleanerForADay.SLUG) return renderCleanerForADay(req, res, page);
 
   const allServices = (await content.getServices()).filter(isDomestic);
   const relatedServices = allServices.filter((s) => s.slug !== page.slug).slice(0, 3);
@@ -1804,6 +1807,43 @@ app.get('/:slug', async (req, res, next) => {
     ], pickedReviews)
   });
 });
+
+// Cleaner for a day (bot task 159, Dana, 25 Dec 2026). The services and service_pages rows give it the
+// menu, footer, sitemap and /our-services entry; every word on the page comes from data/cleaner-for-a-day.js.
+// No price and no Offer: Dilvon holds no rate for this service yet.
+async function renderCleanerForADay(req, res, page) {
+  const c = cleanerForADay;
+  const service = page.services;
+  const breadcrumbs = [
+    ...res.locals.breadcrumbs,
+    { name: 'Services', url: '/our-services' },
+    { name: service.title, url: `/${page.slug}` }
+  ];
+  const pickedReviews = reviewsForService(testimonials, 'domestic-cleaning');
+  const serviceSchema = schema.buildService({ service, page: { ...page, meta_description: c.metaDescription }, coverageAreas: res.locals.coverageAreas });
+  delete serviceSchema.offers;
+  serviceSchema.image = schema.absoluteUrl(c.heroImage);
+  res.render('cleaner-for-a-day', {
+    cfd: c,
+    designV2: true,
+    heroPreload: c.heroImage,
+    title: c.title,
+    metaDescription: c.metaDescription,
+    page,
+    service,
+    pickedReviews,
+    breadcrumbs,
+    ogImage: schema.absoluteUrl(c.heroImage),
+    ogImageAlt: c.heroAlt,
+    ...(pageDates.serviceDate(page) ? { webPageDateModified: pageDates.serviceDate(page) } : {}),
+    structuredData: schema.mergeReviewsIntoBusiness([
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      serviceSchema,
+      schema.buildFaqPage(c.faqs)
+    ], pickedReviews)
+  });
+}
 
 // Per-service area/borough landing page — e.g. /end-of-tenancy-cleaning/camden/,
 // /airbnb-cleaning/hillingdon/. This matches the exact URL shape already live

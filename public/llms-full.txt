@@ -47,6 +47,7 @@ Every price is a from price. The exact price comes through Get a quote, based on
 | Carpet cleaning | from £49 | https://sncleaningservices.co.uk/carpet-cleaning-services/prices/ |
 | Upholstery cleaning | from £69 | https://sncleaningservices.co.uk/upholstery-cleaning/prices/ |
 | Mattress cleaning | from £39 | https://sncleaningservices.co.uk/mattress-cleaning/prices/ |
+| Cleaner for a day | no published price, confirmed with the quote | none. Use the service page or Get a Free Quote |
 
 There is no public price page for deep house cleaning. Use the service page or the booking form. Upholstery and mattress cleaning are booked through the carpet cleaning form.
 
@@ -125,6 +126,17 @@ Carpet, upholstery and mattress cleaning use the same machine, so a visit has a 
 - Three published ways to price it. An empty home after the work is priced by size, the same list as end of tenancy, from £179. One room or one area in a lived in home is £29 per cleaner per hour. Builders and developers can book a cleaner for a day: £232 for one cleaner for an 8 hour day, or £464 for two cleaners.
 - Re clean guarantee: 7 days when the home is empty. 24 hours if somebody already lives in the property.
 - Book: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/after-builders-cleaning
+
+## Cleaner for a day
+
+- Page: https://sncleaningservices.co.uk/cleaner-for-a-day/
+- What it is: one of our own trained, insured and DBS checked cleaners for one full day of 8 hours in your home, working through the list you set, in the order you choose. The day includes an unpaid 30 minute break, so a cleaner who starts at 8am finishes at 4:30pm. You choose how many cleaners come.
+- A typical day: the kitchen, bathrooms and en suites, skirting boards, doors and radiators, inside cupboards and wardrobes, inside the fridge and microwave, floors in every room, a spare room, and ironing within the booked hours.
+- Products: the cleaner uses your products and equipment, or we bring our professional products, or our products and equipment (a hoover, a mop and similar cleaning kit). A home that needs much more than a normal clean has a different rate, which includes our products and equipment.
+- Price: no published price. The price is per cleaner and is confirmed before you book. Parking and the London congestion charge are added only if the cleaner drives and there is no free parking.
+- Not included: oven cleaning and carpet cleaning are separate services. Homes that need specialist cleaning are quoted separately. We clean only and do not provide care.
+- Not the same as the after builders cleaner for a day, which is priced on the after builders prices page.
+- Book: https://app.sncleaningservices.co.uk/book/sn-cleaning-services/main-landing
 
 ## Carpet, upholstery and mattress cleaning
 

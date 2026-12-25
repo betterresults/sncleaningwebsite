@@ -14,7 +14,7 @@ module.exports = {
       {
         h: 'What is domestic cleaning?',
         p: [
-          'Domestic cleaning is regular, general cleaning of your home: kitchens, bathrooms, living areas and bedrooms kept clean and tidy on a schedule that suits you. It is the clean that keeps a home on top, week after week, rather than a one time deep reset.',
+          'Domestic cleaning is regular, general cleaning of your home: kitchens, bathrooms, living areas and bedrooms kept clean and tidy on a schedule that suits you. It is the clean that keeps a home on top, week after week, rather than a one time deep reset. Need more than a few hours? Book a [cleaner for a day](/cleaner-for-a-day/) and one of our cleaners spends 8 hours on your list.',
           'You can work through our [room by room domestic cleaning checklist](/domestic-cleaning-checklist/) to see exactly what a regular visit covers.',
           `SN Cleaning Services has provided domestic cleaning ${LONDON_ESSEX} for 12 years. Every clean is done by our own trained, insured and DBS checked cleaners, never subcontractors, and we send the same cleaner wherever we can so they get to know your home.`
         ]
@@ -210,7 +210,7 @@ module.exports = {
       {
         h: 'What is a deep clean?',
         p: [
-          'A deep clean is a top to bottom clean of the areas a regular clean does not usually cover. It goes after the grime that builds up over time: around grout and tiles, on skirting boards and door frames, and behind and under furniture. Oven cleaning is an optional add on, not part of the from price.',
+          'A deep clean is a top to bottom clean of the areas a regular clean does not usually cover. It goes after the grime that builds up over time: around grout and tiles, on skirting boards and door frames, and behind and under furniture. Oven cleaning is an optional add on, not part of the from price. Want to set the list yourself? A [cleaner for a day](/cleaner-for-a-day/) gives you 8 hours of a cleaner working in your order.',
           `We carry out deep cleaning ${LONDON_ESSEX} with our own trained, insured and DBS checked team, using professional products for every surface.`
         ]
       },
