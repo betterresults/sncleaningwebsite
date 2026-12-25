@@ -923,6 +923,27 @@ for (const [key, v] of Object.entries(botTask195)) pages[key] = Object.assign(pa
   p.introAppend = p.introAppend ? `${p.introAppend} ${sentence}` : sentence;
 }
 
+// Bot task 196 (Dana, 25 Dec 2026, KPIs task 5d1d9280df82): new page /after-builders-cleaning/poplar/
+// (Poplar, E14, town under Tower Hamlets). ownSeo: Dana's title and meta win over the after builders area pattern for this page only.
+// The Tower Hamlets page lists it first in its nearby areas; nothing else on that page changes.
+const botTask196 = {
+  'after-builders-cleaning/poplar': {
+    ownSeo: true,
+    title: 'After Builders Clean Poplar | Dust Free Home',
+    metaDescription: 'After builders cleaning in Poplar E14, Tower Hamlets, after extensions or flat refurbishments. Fine plaster dust cleared from every room. Get a quote.',
+    h1: 'After Builders Cleaning in Poplar',
+    quickAnswer: 'SN Cleaning Services delivers thorough after builders cleaning in Poplar, E14, in the London Borough of Tower Hamlets. Whether you have just completed a kitchen extension, a loft conversion or a flat refurbishment, our own trained, insured and DBS checked team clears fine plaster dust and builders residue properly.',
+    localHeading: 'Poplar and nearby areas we cover',
+    faqHeading: 'Frequently asked questions about after builders cleaning in Poplar',
+    ctaHeading: 'Ready to enjoy your newly renovated Poplar home?'
+  }
+};
+for (const [key, v] of Object.entries(botTask196)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const list = nearbyFirst['after-builders-cleaning/tower-hamlets'] = nearbyFirst['after-builders-cleaning/tower-hamlets'] || [];
+  if (!list.includes('poplar')) list.unshift('poplar');
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
