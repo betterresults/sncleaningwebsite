@@ -306,6 +306,8 @@ const areaMap = require('./lib/area-map');
 const COVERAGE_MAP_NAMES = [...require('fs').readFileSync(require('path').join(__dirname, 'views/partials/coverage-map.ejs'), 'utf8').matchAll(/mapLink\("([^"]+)"\)/g)].map((m) => m[1]);
 app.locals.serviceContent = serviceContent;
 const cleanerForADay = require('./data/cleaner-for-a-day');
+// Cleaner for a day area hubs: pinned copy per area page (bot task 163, Dana, 25 Dec 2026).
+const CLEANER_FOR_A_DAY_AREAS = { 'cleaner-for-a-day/essex': require('./data/cleaner-for-a-day-essex') };
 const SERVICE_V2 = ['domestic-cleaning', 'end-of-tenancy-cleaning', 'airbnb-cleaning', 'deep-house-cleaning', 'after-builders-cleaning', 'carpet-cleaning-services', 'upholstery-cleaning', 'mattress-cleaning'];
 const OG_IMAGE_FILE = {
   'end-of-tenancy-cleaning': 'end-of-tenancy-cleaning',
@@ -1888,6 +1890,43 @@ app.get('/cleaner-for-a-day/london', async (req, res, next) => {
   });
 });
 
+// Cleaner for a day area hub, e.g. /cleaner-for-a-day/essex/ (bot task 163). The area_pages row gives the URL and the
+// sitemap entry; every word comes from the pinned data file. No price and no Offer.
+async function renderCleanerForADayArea(req, res, page, c) {
+  const service = page.services;
+  const region = page.coverage_regions;
+  const place = plainPlaceName((region && (region.display_name || region.name)) || page.slug);
+  const breadcrumbs = [
+    ...res.locals.breadcrumbs,
+    { name: service.title, url: `/${service.slug}` },
+    { name: place, url: `/${service.slug}/${page.slug}` }
+  ];
+  const pickedReviews = reviewsForService(testimonials, 'domestic-cleaning');
+  const serviceSchema = schema.buildServiceAreaPage({ service, page: { ...page, meta_description: c.metaDescription }, region, image: c.heroPhoto.src });
+  delete serviceSchema.offers;
+  const modified = pageDates.areaContentDate(page.updated_at, service.slug);
+  res.render('cleaner-for-a-day-area', {
+    cfd: c,
+    designV2: true,
+    heroPreload: c.heroImage,
+    title: c.title,
+    metaDescription: c.metaDescription,
+    page,
+    service,
+    pickedReviews,
+    breadcrumbs,
+    ogImage: schema.absoluteUrl(c.heroPhoto.src),
+    ogImageAlt: c.heroPhoto.alt,
+    ...(modified ? { webPageDateModified: modified } : {}),
+    structuredData: schema.mergeReviewsIntoBusiness([
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      serviceSchema,
+      schema.buildFaqPage(c.faqs)
+    ], pickedReviews)
+  });
+}
+
 // Per-service area/borough landing page — e.g. /end-of-tenancy-cleaning/camden/,
 // /airbnb-cleaning/hillingdon/. This matches the exact URL shape already live
 // and indexed on sncleaningservices.co.uk (service slug, then area slug, both
@@ -1972,6 +2011,10 @@ async function renderArea(req, res, next, areaSlug) {
   // Airbnb changeover price corrected after the CMS row is read (lib/price-guard.js), so text and FAQ schema match the booking form.
   const page = guardAirbnbPrices(await content.getAreaPageBySlug(req.params.serviceSlug, areaSlug));
   if (!page) return next(); // not a real service+area combo — falls through to 404
+
+  const cfdArea = page.services && CLEANER_FOR_A_DAY_AREAS[`${page.services.slug}/${page.slug}`];
+  if (cfdArea) return renderCleanerForADayArea(req, res, page, cfdArea);
+  if (page.services && page.services.slug === cleanerForADay.SLUG) return next(); // no pinned copy yet: not built
 
   const region = page.coverage_regions;
   const service = page.services;

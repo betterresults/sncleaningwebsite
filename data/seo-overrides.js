@@ -687,6 +687,13 @@ for (const [key, v] of Object.entries(botTask162)) pages[key] = Object.assign(pa
   london.introAppend = london.introAppend ? `${london.introAppend} ${merton}` : merton;
 }
 
+// Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
+// by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
+{
+  const cfdEssex = require('./cleaner-for-a-day-essex');
+  pages[cfdEssex.KEY] = { title: cfdEssex.title, metaDescription: cfdEssex.metaDescription, h1: cfdEssex.h1, quickAnswer: cfdEssex.lead };
+}
+
 const shortMetas = require('./short-metas');
 for (const [key, metaDescription] of Object.entries(shortMetas)) {
   if (!pages[key]) pages[key] = {};

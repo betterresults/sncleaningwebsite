@@ -1,0 +1,210 @@
+<%# Cleaner for a day area hub (first one: /cleaner-for-a-day/essex/, bot task 163). Text: data/cleaner-for-a-day-essex.js.
+    Styles: home.css (h- and s- classes) plus the c4e- block below. One action only: "Get a Free Quote" to the
+    CHOOSE A SERVICE form. No price on this page. %>
+<%
+  const c = cfd;
+  const quote = c.QUOTE_URL;
+  const md = (t) => linkifyInternal(t);
+%>
+<style>
+  .c4e-hero .h-display { font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 12em; min-height: 0; }
+  .c4e-hero .h-hero-inner { align-items: center; }
+  .c4e-hero .h-trust { grid-template-columns: repeat(2, max-content); gap: 16px 48px; }
+  .c4e-hero .h-lead { margin-bottom: 18px; max-width: 36em; }
+  .c4e-hero .h-rating { margin: 0 0 26px; }
+  .c4e-photo { margin: 0; justify-self: end; width: min(100%, 380px); aspect-ratio: 3 / 4; border-radius: var(--h-radius); overflow: hidden; box-shadow: 0 30px 60px rgba(8, 25, 22, .35); background: var(--h-sand); }
+  .c4e-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .c4e-why { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 88px); align-items: start; }
+  .c4e-why .h-title { margin: 0; }
+  .c4e-why p { margin: 0 0 18px; color: var(--h-text); font-size: 1.08rem; line-height: 1.8; max-width: 38em; }
+  .c4e-why p:last-child { margin-bottom: 0; }
+  .c4e-checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+  .c4e-checks li { position: relative; padding: 16px 18px 16px 52px; background: var(--h-sand); border-radius: 16px; color: var(--h-text); line-height: 1.55; }
+  .c4e-checks li::before { content: ""; position: absolute; left: 18px; top: 18px; width: 20px; height: 20px; border-radius: 50%; background: var(--h-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10.5 2.6 2.6L14.5 7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+  .c4e-note, .c4e-more { margin: 22px 0 0; max-width: 46em; color: var(--h-text); line-height: 1.7; }
+  .c4e-note a, .c4e-more a { color: var(--h-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .c4e-note a:hover, .c4e-more a:hover { color: var(--h-primary-dark); }
+  .c4e-towns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .c4e-towns > div > p { margin: 18px 0 0; color: var(--h-text); font-size: 1.05rem; line-height: 1.75; }
+  .c4e-codes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px; }
+  .c4e-codes li { background: #fff; border: 1px solid var(--h-line); border-radius: 12px; padding: 12px 8px; text-align: center; font-weight: 600; font-size: 1.02rem; font-variant-numeric: lining-nums tabular-nums; color: var(--h-ink); }
+  .c4e-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .c4e-cta { margin-top: 34px; text-align: center; }
+  .c4e-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+  .c4e-pair { margin: 0; }
+  .c4e-pair-imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .c4e-pair-imgs div { position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: var(--h-sand); }
+  .c4e-pair-imgs img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .c4e-pair-imgs div:hover img { transform: scale(1.03); }
+  .c4e-pair-imgs span { position: absolute; left: 10px; top: 10px; background: rgba(255, 255, 255, .92); color: var(--h-ink); font-size: .85rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  .c4e-pair figcaption { margin-top: 12px; color: var(--h-text); line-height: 1.5; }
+  @media (prefers-reduced-motion: reduce) { .c4e-pair-imgs img { transition: none; } .c4e-pair-imgs div:hover img { transform: none; } }
+  @media (max-width: 1000px) {
+    .c4e-why, .c4e-towns { grid-template-columns: 1fr; }
+    .c4e-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .c4e-photo { justify-self: start; width: min(100%, 320px); }
+  }
+  @media (max-width: 700px) {
+    .c4e-hero .h-trust { grid-template-columns: 1fr; }
+    .c4e-checks, .c4e-pairs, .c4e-steps { grid-template-columns: 1fr; }
+    .c4e-photo { display: none; }
+  }
+</style>
+
+<!-- ============ HERO ============ -->
+<section class="h-hero s-hero c4e-hero">
+  <img class="h-hero-bg" src="<%= responsiveWebp(c.heroImage).href %>"<%- rs(c.heroImage, '100vw') %> alt="<%= c.heroAlt %>" decoding="async" fetchpriority="high" width="675" height="900" />
+  <div class="h-wrap h-hero-inner">
+    <div class="h-hero-copy">
+      <nav class="s-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><a href="/cleaner-for-a-day/">Cleaner for a Day</a><span aria-current="page">Essex</span>
+      </nav>
+      <h1 class="h-display"><%= c.h1 %></h1>
+      <p class="h-lead"><%= c.lead %></p>
+      <% if (site.googleBusinessUrl) { %>
+        <p class="h-rating"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google reviews</p>
+      <% } %>
+      <a href="<%= quote %>" class="h-btn h-btn--primary">Get a Free Quote</a>
+    </div>
+    <figure class="c4e-photo">
+      <img src="<%= c.heroPhoto.src %>" alt="<%= c.heroPhoto.alt %>" width="<%= c.heroPhoto.width %>" height="<%= c.heroPhoto.height %>" decoding="async" />
+    </figure>
+  </div>
+  <div class="h-wrap">
+    <ul class="h-trust" aria-label="Why customers choose us">
+      <li><span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z"/></svg></span>Five star rating on Google</li>
+      <li><span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>Our own trained, insured and DBS checked team</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ WHY ESSEX HOMES ============ -->
+<section class="h-section h-white">
+  <div class="h-wrap c4e-why">
+    <h2 class="h-title"><%= c.why.h %></h2>
+    <div>
+      <% c.why.p.forEach(function (p) { %><p><%= p %></p><% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT IT COVERS ============ -->
+<section class="h-section h-white" style="padding-top:0">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title"><%= c.covers.h %></h2>
+      <p class="s-intro"><%= c.covers.p %></p>
+    </div>
+    <ul class="c4e-checks">
+      <% c.covers.list.forEach(function (li) { %><li><%= li %></li><% }); %>
+    </ul>
+    <p class="c4e-note"><%- md(c.covers.note) %></p>
+  </div>
+</section>
+
+<!-- ============ TOWNS AND POSTCODES ============ -->
+<section class="h-section h-sand">
+  <div class="h-wrap c4e-towns">
+    <div>
+      <h2 class="h-title"><%= c.towns.h %></h2>
+      <p><%= c.towns.p %></p>
+      <p class="c4e-more"><%- md(c.towns.more) %></p>
+    </div>
+    <ul class="c4e-codes" aria-label="Essex postcodes we cover">
+      <% c.towns.postcodes.forEach(function (pc) { %><li><%= pc %></li><% }); %>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="h-section h-white">
+  <div class="h-wrap">
+    <div class="h-head h-head--center">
+      <h2 class="h-title"><%= c.steps.h %></h2>
+    </div>
+    <ol class="h-steps c4e-steps">
+      <% c.steps.list.forEach(function (st, i) { %>
+        <li class="h-step">
+          <span class="h-step-num"><%= i + 1 %></span>
+          <h3><%= st[0] %></h3>
+          <p><%= st[1] %></p>
+        </li>
+      <% }); %>
+    </ol>
+    <p class="c4e-cta"><a href="<%= quote %>" class="h-btn h-btn--primary">Get a Free Quote</a></p>
+  </div>
+</section>
+
+<!-- ============ REAL RESULTS ============ -->
+<section class="h-section h-sand">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title"><%= c.results.h %></h2>
+      <p class="s-intro"><%= c.results.p %></p>
+    </div>
+    <div class="c4e-pairs">
+      <% c.results.pairs.forEach(function (pr) { %>
+        <figure class="c4e-pair">
+          <div class="c4e-pair-imgs">
+            <div><img src="<%= pr.before.src %>" alt="<%= pr.before.alt %>" width="<%= pr.width %>" height="<%= pr.height %>" loading="lazy" decoding="async" /><span>Before</span></div>
+            <div><img src="<%= pr.after.src %>" alt="<%= pr.after.alt %>" width="<%= pr.width %>" height="<%= pr.height %>" loading="lazy" decoding="async" /><span>After</span></div>
+          </div>
+          <figcaption><%= pr.caption %></figcaption>
+        </figure>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<% const reviews = pickedReviews || []; %>
+<% if (reviews.length) { %>
+<section class="h-section h-white">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title">Google reviews of SN Cleaning Services</h2>
+      <p class="h-rating h-rating--dark"><span class="h-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google, real reviews, word for word</p>
+    </div>
+    <div class="h-reviews">
+      <% reviews.forEach(function (t) { %>
+        <figure class="h-review">
+          <div class="h-stars" role="img" aria-label="<%= t.rating %> out of 5 stars"><%= '★'.repeat(t.rating) %></div>
+          <blockquote>“<%= t.quote %>”</blockquote>
+          <figcaption><strong><%= t.name %></strong>, <%= t.location %></figcaption>
+        </figure>
+      <% }); %>
+    </div>
+    <p class="h-center" style="margin-top:22px"><a href="/reviews/">Read more of our Google reviews</a></p>
+  </div>
+</section>
+<% } %>
+
+<!-- ============ FAQ ============ -->
+<section class="h-section h-sand">
+  <div class="h-wrap h-faq-wrap">
+    <div class="h-head">
+      <h2 class="h-title">Frequently asked questions about hiring a cleaner for a day in Essex</h2>
+    </div>
+    <div class="h-faq">
+      <% c.faqs.forEach(function (faq) { %>
+        <details class="h-faq-item">
+          <summary><h3><%= faq.question %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+          <p><%= faq.answer %></p>
+        </details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="h-section h-sand h-section--tight">
+  <div class="h-wrap">
+    <div class="h-panel h-final">
+      <div>
+        <h2 class="h-title h-title--light"><%= c.finalTitle %></h2>
+        <p><%= c.finalText %></p>
+      </div>
+      <a href="<%= quote %>" class="h-btn h-btn--light">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
