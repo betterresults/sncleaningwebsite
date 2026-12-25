@@ -762,6 +762,28 @@ for (const [key, v] of Object.entries(botTask180)) pages[key] = Object.assign(pa
   add('end-of-tenancy-cleaning/london', 'In south east London, see our page on [end of tenancy cleaning in Sydenham](/end-of-tenancy-cleaning/sydenham/), next to Forest Hill and Crystal Palace.');
 }
 
+// Bot task 181 (Dana, 25 Dec 2026): new page /end-of-tenancy-cleaning/wood-green/ (Wood Green, N22, town under Haringey).
+// ownSeo: Dana's meta wins over the end of tenancy area pattern for this page only. The Haringey and London pages link to it.
+const botTask181 = {
+  'end-of-tenancy-cleaning/wood-green': {
+    ownSeo: true,
+    title: 'End of Tenancy Clean Wood Green | Inspection Ready',
+    metaDescription: 'End of tenancy cleaning in Wood Green N22 for flats and houses. Your whole home cleaned for inspection, including the oven and bathrooms. Get a quote.',
+    h1: 'End of Tenancy Cleaning in Wood Green',
+    quickAnswer: 'SN Cleaning Services provides end of tenancy cleaning in Wood Green, N22, in the London Borough of Haringey. Handing back the keys is easier when someone else does the scrubbing. Our own trained, insured and DBS checked team cleans every room top to bottom, including the kitchen, oven and bathrooms, so the home is ready for the inspection.',
+    localHeading: 'Wood Green and nearby postcodes'
+  }
+};
+for (const [key, v] of Object.entries(botTask181)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const addIntro = (key, sentence) => {
+    const p = pages[key] = pages[key] || {};
+    p.introAppend = p.introAppend ? `${p.introAppend} ${sentence}` : sentence;
+  };
+  addIntro('end-of-tenancy-cleaning/haringey', 'For the Noel Park estate and the streets around Wood Green High Road, see our page on [end of tenancy cleaning in Wood Green](/end-of-tenancy-cleaning/wood-green/).');
+  addIntro('end-of-tenancy-cleaning/london', 'In north London, our page on [end of tenancy cleaning in Wood Green](/end-of-tenancy-cleaning/wood-green/) covers Wood Green, Noel Park and Bounds Green in N22.');
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
