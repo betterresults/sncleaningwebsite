@@ -707,6 +707,25 @@ for (const [key, v] of Object.entries(botTask171)) pages[key] = Object.assign(pa
   london.introAppend = london.introAppend ? `${london.introAppend} ${croydon}` : croydon;
 }
 
+// Bot task 173 (Dana, 25 Dec 2026): new page /after-builders-cleaning/tower-hamlets/.
+// ownSeo: Dana's title and meta win over the after builders area pattern for this page only.
+const botTask173 = {
+  'after-builders-cleaning/tower-hamlets': {
+    ownSeo: true,
+    title: 'After Builders Clean Tower Hamlets | Dust Free Home',
+    metaDescription: 'After builders cleaning in Tower Hamlets, Canary Wharf, Bow and Wapping after flat refurbishments or extensions. Fine plaster dust cleared. Get a quote.',
+    h1: 'After Builders Cleaning in Tower Hamlets',
+    quickAnswer: 'SN Cleaning Services delivers thorough after builders cleaning across Tower Hamlets, including Canary Wharf, Bow, Bethnal Green, Wapping, Limehouse, Poplar and Mile End. Whether you have just finished a riverside flat refurbishment, a new kitchen or bathroom fit, or a Victorian terrace extension in E1, E2, E3 or E14, our own trained, insured and DBS checked team clears fine plaster dust and builders residue properly.',
+    localHeading: 'Tower Hamlets areas and postcodes we cover'
+  }
+};
+for (const [key, v] of Object.entries(botTask173)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const london = pages['after-builders-cleaning/london'];
+  const th = 'In east London, see our page on [after builders cleaning in Tower Hamlets](/after-builders-cleaning/tower-hamlets/), covering Canary Wharf, Wapping, Bow and Bethnal Green.';
+  london.introAppend = london.introAppend ? `${london.introAppend} ${th}` : th;
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
