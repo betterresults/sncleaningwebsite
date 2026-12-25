@@ -13,6 +13,7 @@ const timeCalc = require('./house-cleaning-time-calculator');
 const eotCost = require('./end-of-tenancy-cleaning-cost-calculator');
 const carpetCost = require('./carpet-cleaning-cost-calculator');
 const depositScanner = require('./deposit-deduction-risk-scanner');
+const movingPartners = require('./london-essex-moving-partners');
 const legal = require('./legal');
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -106,6 +107,7 @@ const DATES = {
   '/end-of-tenancy-cleaning-cost-calculator': isoDay(eotCost.PUBLISHED),
   '/carpet-cleaning-cost-calculator': isoDay(carpetCost.PUBLISHED),
   '/deposit-deduction-risk-scanner': isoDay(depositScanner.PUBLISHED),
+  '/london-essex-moving-partners': isoDay(movingPartners.PUBLISHED),
   '/after-builders-cleaning/prices': isoDay(abPrices.MODIFIED),
   '/prices': '2026-12-08',
   '/areas': '2026-11-28',

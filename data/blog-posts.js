@@ -275,7 +275,7 @@ const seed = [
 </ul>
 
 <h2>Room by room end of tenancy inspection checklist</h2>
-<p>Work from the top of each room down, so dust falls onto surfaces you haven't cleaned yet. Our full <a href="/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a> goes task by task if you want to tick things off.</p>
+<p>Work from the top of each room down, so dust falls onto surfaces you haven't cleaned yet. Our full <a href="/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a> goes task by task if you want to tick things off. If you are also arranging removals, storage or your own inventory clerk, see our <a href="/london-essex-moving-partners/">trusted moving partners in London and Essex</a>.</p>
 
 <h3>Kitchen and appliances</h3>
 <ul>

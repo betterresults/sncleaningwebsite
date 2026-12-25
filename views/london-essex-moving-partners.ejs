@@ -1,0 +1,57 @@
+<%# Trusted Moving Partners in London and Essex (bot task 169, Dana). Data: data/london-essex-moving-partners.js. Shares the cost calculator's look (ecc classes). %>
+<link rel="stylesheet" href="/css/end-of-tenancy-cleaning-cost-calculator.css?v=<%= assetVersion %>" />
+<link rel="stylesheet" href="/css/london-essex-moving-partners.css?v=<%= assetVersion %>" />
+<% var book = bookUrl(partners.BOOK_SLUG); %>
+<div class="ecc mvp" id="moving-partners">
+
+<header class="ecc-hero mvp-hero"><div class="ecc-wrap">
+  <nav class="ecc-crumbs" aria-label="Breadcrumb">
+    <% breadcrumbs.forEach(function (c, i) { %>
+      <% if (i) { %><span aria-hidden="true">›</span><% } %>
+      <% if (i === breadcrumbs.length - 1) { %><span aria-current="page"><%= c.name %></span><% } else { %><a href="<%= c.url %>"><%= c.name %></a><% } %>
+    <% }); %>
+  </nav>
+  <h1><%= partners.H1 %></h1>
+  <p class="mvp-lead"><%= partners.heroLead %></p>
+  <p class="mvp-proof"><%= partners.heroProof %></p>
+  <a class="h-btn h-btn--primary mvp-btn" href="<%= book %>">Get a Free Quote</a>
+  <ul class="mvp-service-links">
+    <li><a href="/end-of-tenancy-cleaning/">end of tenancy cleaning</a></li>
+    <li><a href="/deep-house-cleaning/">deep house cleaning for a move in</a></li>
+  </ul>
+  <p class="date-hidden" hidden>Last updated <time datetime="<%= partners.PUBLISHED %>"><%= partners.PUBLISHED_LABEL %></time></p>
+</div></header>
+
+<section class="ecc-band ecc-white mvp-intro-band"><div class="ecc-wrap">
+  <p class="mvp-intro"><%= partners.intro %></p>
+  <nav class="mvp-jump" aria-label="Areas on this page">
+    <% partners.groups.forEach(function (g) { %><a href="#<%= g.id %>"><%= g.heading %></a><% }); %>
+  </nav>
+</div></section>
+
+<% partners.groups.forEach(function (g, gi) { %>
+<section class="ecc-band <%= gi % 2 ? 'ecc-white' : 'ecc-sand' %> mvp-area" id="<%= g.id %>" aria-labelledby="<%= g.id %>-h"><div class="ecc-wrap mvp-area-grid">
+  <h2 id="<%= g.id %>-h"><%= g.heading %></h2>
+  <ul class="mvp-list">
+    <% g.partners.forEach(function (p) { %>
+    <li class="mvp-item">
+      <a class="mvp-name" href="<%= p.url %>" target="_blank" rel="noopener"><%= p.name %></a>
+      <span class="mvp-type"><%= p.type %><% if (p.place) { %>, <%= p.place %><% } %></span>
+    </li>
+    <% }); %>
+  </ul>
+</div></section>
+<% }); %>
+
+<section class="ecc-band mvp-invite" aria-labelledby="mvp-invite-h"><div class="ecc-wrap">
+  <h2 id="mvp-invite-h"><%= partners.invite.heading %></h2>
+  <p><%= partners.invite.text %> Use our <a href="/contact/">contact page</a>.</p>
+</div></section>
+
+<section class="ecc-band ecc-white mvp-close" aria-labelledby="mvp-close-h"><div class="ecc-wrap">
+  <h2 id="mvp-close-h"><%= partners.closing.heading %></h2>
+  <p>See our <a href="/end-of-tenancy-cleaning/">end of tenancy cleaning</a>, or our <a href="/deep-house-cleaning/">deep house cleaning for a move in</a>.</p>
+  <a class="h-btn h-btn--primary mvp-btn" href="<%= book %>">Get a Free Quote</a>
+</div></section>
+
+</div>

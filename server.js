@@ -1551,6 +1551,37 @@ app.get('/deposit-deduction-risk-scanner', (req, res) => {
   });
 });
 
+// Trusted Moving Partners in London and Essex (Dana, bot task 169). Static resource page, registered
+// before /:slug. Data: data/london-essex-moving-partners.js. Schema: WebPage (layout), BreadcrumbList
+// and an ItemList of exactly the businesses shown. Not in the main menu.
+const movingPartners = require('./data/london-essex-moving-partners');
+app.get('/london-essex-moving-partners', (req, res) => {
+  const base = app.locals.bookUrl;
+  res.locals.bookUrl = (slug) => base(slug || movingPartners.BOOK_SLUG);
+  const breadcrumbs = [
+    ...res.locals.breadcrumbs,
+    { name: 'Trusted Moving Partners', url: movingPartners.PATH }
+  ];
+  const itemList = schema.buildBusinessItemList({
+    name: movingPartners.H1,
+    path: movingPartners.PATH,
+    items: movingPartners.allPartners().map((p) => ({ name: p.name, url: p.url, description: p.place ? `${p.type}, ${p.place}` : p.type }))
+  });
+  res.render('london-essex-moving-partners', {
+    title: movingPartners.TITLE,
+    metaDescription: movingPartners.META_DESCRIPTION,
+    partners: movingPartners,
+    breadcrumbs,
+    designV2: true,
+    hideUpdated: true,
+    structuredData: [
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      itemList
+    ]
+  });
+});
+
 // Tenancy deposit deduction risk scanner (Dana, bot task 164). Static page,
 // registered before /:slug. Data: data/deposit-deduction-risk-scanner.js.
 const depositScanner = require('./data/deposit-deduction-risk-scanner');

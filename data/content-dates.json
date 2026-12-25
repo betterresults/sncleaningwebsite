@@ -64,7 +64,7 @@
     "date": "2026-11-27"
   },
   "/deposit-deduction-risk-scanner": {
-    "hash": "790ef6d9821e3c6d97a5",
+    "hash": "4e0ba685b102653bce87",
     "date": "2026-12-25"
   },
   "/domestic-cleaning-checklist": {
@@ -76,7 +76,7 @@
     "date": "2026-12-12"
   },
   "/end-of-tenancy-cleaning-checklist": {
-    "hash": "dc4cf130fce819f921b3",
+    "hash": "3054a10b59f4c701e402",
     "date": "2026-12-25"
   },
   "/end-of-tenancy-cleaning-cost-calculator": {
@@ -98,6 +98,10 @@
   "/legal": {
     "hash": "96d9bfc5cd12d38ab2dd",
     "date": "2026-12-12"
+  },
+  "/london-essex-moving-partners": {
+    "hash": "916e3f6eeb29906b3f07",
+    "date": "2026-12-25"
   },
   "/mattress-cleaning/prices": {
     "hash": "8cd544afa0a6199e4c01",

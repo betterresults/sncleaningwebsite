@@ -1,0 +1,54 @@
+/* Trusted Moving Partners in London and Essex. Builds on the cost calculator's ecc tokens
+   and classes; only what this page adds lives here. */
+.mvp-lead { max-width: 62ch; margin: 0 0 12px; font-size: 1.1rem; color: var(--text); }
+.mvp-proof { max-width: 62ch; margin: 0 0 22px; color: var(--muted); }
+.mvp-btn { margin: 0 0 18px; }
+.mvp-service-links { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.mvp-service-links a { font-weight: 600; }
+
+.mvp-intro { max-width: 68ch; margin: 0 0 22px; font-size: 1.05rem; }
+.mvp-jump { display: flex; flex-wrap: wrap; gap: 10px; }
+.ecc .mvp-jump a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--sand);
+  color: var(--ink); font-weight: 600; text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.ecc .mvp-jump a:hover { background: #fff; border-color: var(--primary); }
+.ecc .mvp-jump a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.mvp-area { scroll-margin-top: 80px; }
+.mvp-area-grid { display: grid; gap: 14px 48px; align-items: start; }
+.mvp-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.mvp-item {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 4px 18px; padding: 16px 2px; border-bottom: 1px solid var(--line);
+}
+.ecc a.mvp-name {
+  font-family: var(--serif); font-size: 1.22rem; color: var(--ink);
+  text-decoration-color: var(--sage); text-decoration-thickness: 2px;
+  transition: color .15s ease, text-decoration-color .15s ease;
+}
+.ecc a.mvp-name:hover { color: var(--primary-dark); text-decoration-color: var(--primary); }
+.ecc a.mvp-name:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+.mvp-type { color: var(--muted); font-size: .98rem; }
+
+.mvp-invite { background: var(--deep); color: #e7f0e8; }
+.ecc .mvp-invite h2 { color: #fff; max-width: 28ch; }
+.ecc .mvp-invite p { max-width: 64ch; margin: 0; color: #e7f0e8; }
+.ecc .mvp-invite a { color: #fff; text-decoration-color: var(--sage); }
+.ecc .mvp-invite a:hover { color: var(--sage); }
+
+.mvp-close p { max-width: 64ch; margin: 0 0 20px; }
+.mvp-close .mvp-btn { margin: 0; }
+
+@media (min-width: 860px) {
+  .mvp-area-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .mvp-area-grid h2 { position: sticky; top: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecc .mvp-jump a, .ecc a.mvp-name { transition: none; }
+}
+@media (max-width: 599px) {
+  .mvp-item { flex-direction: column; align-items: flex-start; }
+}
