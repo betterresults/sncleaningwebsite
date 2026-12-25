@@ -719,6 +719,25 @@ for (const [key, v] of Object.entries(botTask173)) pages[key] = Object.assign(pa
   london.introAppend = london.introAppend ? `${london.introAppend} ${th}` : th;
 }
 
+// Bot task 182 (Dana, 25 Dec 2026, KPIs task dcc0ede85eb6): new page /after-builders-cleaning/haringey/.
+// ownSeo: Dana's title and meta win over the after builders area pattern for this page only.
+const botTask182 = {
+  'after-builders-cleaning/haringey': {
+    ownSeo: true,
+    title: 'After Builders Clean Haringey | Dust Free Home',
+    metaDescription: 'After builders cleaning in Haringey, including Wood Green, Tottenham and Crouch End, after extensions or loft work. Fine plaster dust cleared. Get a quote.',
+    h1: 'After Builders Cleaning in Haringey',
+    quickAnswer: 'SN Cleaning Services delivers thorough after builders cleaning across Haringey, including Wood Green, Tottenham, Crouch End, Hornsey, Muswell Hill and Harringay. Whether you have just completed a kitchen extension, a loft conversion or a flat refurbishment in N4, N6, N8, N10, N15, N17 or N22, our own trained, insured and DBS checked team clears fine plaster dust and builders residue properly.',
+    localHeading: 'Haringey areas and postcodes we cover'
+  }
+};
+for (const [key, v] of Object.entries(botTask182)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const london = pages['after-builders-cleaning/london'];
+  const har = 'In north London, see our page on [after builders cleaning in Haringey](/after-builders-cleaning/haringey/), covering Wood Green, Tottenham, Crouch End and Muswell Hill.';
+  london.introAppend = london.introAppend ? `${london.introAppend} ${har}` : har;
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
