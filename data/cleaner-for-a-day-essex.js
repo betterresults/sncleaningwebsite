@@ -69,13 +69,6 @@ module.exports = {
         caption: 'Hard water limescale on a basin tap, Brentwood',
         width: 1440,
         height: 1920
-      },
-      {
-        before: { src: '/images/deep-cleaning-gallery/deep-cleaning-brentwood-toilet-before.webp', alt: 'Toilet bowl with stains and marks before a deep clean by SN Cleaning Services in Brentwood, Essex' },
-        after: { src: '/images/deep-cleaning-gallery/deep-cleaning-brentwood-toilet-after.webp', alt: 'The same toilet bowl and rim cleaned after the deep clean by SN Cleaning Services in Brentwood, Essex' },
-        caption: 'Toilet bowl and rim, Brentwood',
-        width: 1440,
-        height: 1920
       }
     ]
   },

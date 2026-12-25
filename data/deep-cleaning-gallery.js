@@ -1,7 +1,8 @@
 // Before and after photo gallery for the deep house cleaning pages (Dana, bot task 122, 18 Dec 2026).
 // Text copied exactly from the brief. Files live in public/images/deep-cleaning-gallery/
 // under these exact names (full 1440x1920, thumbnails 600x800, WebP with embedded XMP).
-// The gallery stays hidden until all 32 files are in that folder (lib/before-after-gallery.js).
+// The gallery stays hidden until all 28 files are in that folder (lib/before-after-gallery.js).
+// Brentwood toilet pair removed (Dana, bot task 200, 25 Dec 2026): the before and after were not the same toilet.
 
 const HEADING = 'Before and after photos from our deep cleans';
 const INTRO = 'Real photos from deep cleans by SN Cleaning Services in Southwark and Chingford in London, and in Brentwood in Essex.';
@@ -59,24 +60,6 @@ const PAIRS = [
       title: 'Toilet bowl after a deep clean in Chingford, London',
       caption: 'After: the same toilet bowl cleaned, Chingford, London',
       location: 'Chingford, London'
-    }
-  },
-  {
-    before: {
-      file: 'deep-cleaning-brentwood-toilet-before.webp',
-      thumbnail: 'deep-cleaning-brentwood-toilet-before-thumb.webp',
-      alt: 'White toilet with the lid raised, beside a glass shower screen, before the deep clean by SN Cleaning Services in Brentwood, Essex. Stains and marks show inside the bowl and on the rim.',
-      title: 'Toilet bowl before a deep clean in Brentwood, Essex',
-      caption: 'Before: toilet bowl with stains and marks, Brentwood, Essex',
-      location: 'Brentwood, Essex'
-    },
-    after: {
-      file: 'deep-cleaning-brentwood-toilet-after.webp',
-      thumbnail: 'deep-cleaning-brentwood-toilet-after-thumb.webp',
-      alt: 'The same white toilet with the lid raised after the deep clean by SN Cleaning Services in Brentwood, Essex. The bowl and rim are clean and the floor around it is tidy.',
-      title: 'Toilet bowl after a deep clean in Brentwood, Essex',
-      caption: 'After: the same toilet bowl and rim cleaned, Brentwood, Essex',
-      location: 'Brentwood, Essex'
     }
   },
   {
