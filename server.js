@@ -303,6 +303,19 @@ function buildMapLink(areaPages, regions, servicePref, { onlyThese = false } = {
 const serviceContent = require('./data/service-content');
 const areaMap = require('./lib/area-map');
 // Region names drawn on the coverage map, read from the generated partial.
+// Neighbourhood pages named in the areas line under a service hub's map (bot task 202, Dana, 25 Dec 2026).
+const AREA_LINE_TOWNS = {
+  'end-of-tenancy-cleaning': [
+    { slug: 'sydenham', name: 'Sydenham' },
+    { slug: 'wood-green', name: 'Wood Green' },
+    { slug: 'south-kensington', name: 'South Kensington' },
+    { slug: 'brent-cross', name: 'Brent Cross' },
+    { slug: 'south-woodford', name: 'South Woodford' },
+    { slug: 'greenford', name: 'Greenford' },
+    { slug: 'vauxhall', name: 'Vauxhall' }
+  ],
+  'deep-house-cleaning': [{ slug: 'south-kensington', name: 'South Kensington' }]
+};
 const COVERAGE_MAP_NAMES = [...require('fs').readFileSync(require('path').join(__dirname, 'views/partials/coverage-map.ejs'), 'utf8').matchAll(/mapLink\("([^"]+)"\)/g)].map((m) => m[1]);
 app.locals.serviceContent = serviceContent;
 const cleanerForADay = require('./data/cleaner-for-a-day');
@@ -1830,6 +1843,17 @@ app.get('/:slug', async (req, res, next) => {
       .map((l) => ({ name: l.slug === 'london' ? 'London' : 'Essex', url: l.url }));
     areaExtras = localPages.filter((l) => !mapped.has(l.url) && l.slug !== 'london' && l.slug !== 'essex')
       .map((l) => ({ name: l.name.replace(/^Essex - /, '').replace(/\s*\/.*$/, '').replace(/-on-/g, ' on '), url: l.url }));
+    // Bot task 202 (Dana, 25 Dec 2026): named neighbourhood pages added after the others, in this order,
+    // only while the page is published. The map stays boroughs only.
+    const lineTowns = AREA_LINE_TOWNS[page.slug] || [];
+    if (lineTowns.length) {
+      const areaPages = await content.getAreaPages();
+      for (const t of lineTowns) {
+        const url = `/${page.slug}/${t.slug}`;
+        const live = areaPages.some((p) => p.services && p.services.slug === page.slug && p.slug === t.slug);
+        if (live && !areaExtras.some((x) => x.url === url)) areaExtras.push({ name: t.name, url });
+      }
+    }
   }
 
   const svcJobVideos = jobVideoLib.section(jobVideoLib.forService(await content.getJobVideos(), page.slug), page.slug, service.title);
