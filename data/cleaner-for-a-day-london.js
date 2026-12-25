@@ -34,7 +34,9 @@ module.exports = {
         boroughs: 'Richmond, Merton, Barnet, Bromley, Redbridge, Havering',
         p: 'Homes are more often terraced or semi detached family houses, with stairs, a garden and more than one bathroom. Your cleaner starts with the kitchen and bathrooms and works steadily down your list. For a bigger house, you can book a second cleaner for the same day.'
       }
-    ]
+    ],
+    // Dana, 25 Dec 2026: the one link from this page to the Essex page, just after the areas.
+    note: 'Booking for a home outside London? We also send a [cleaner for a day in Essex](/cleaner-for-a-day/essex/), in towns such as Brentwood, Chelmsford and Basildon.'
   },
   covers: {
     h: 'What does a cleaner for a day in London cover?',

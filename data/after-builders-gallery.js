@@ -3,6 +3,8 @@
 // under these exact names (full 1440x1920, thumbnails 600x800, WebP with embedded XMP).
 // A pair only shows once both of its full files and both thumbnails are in that folder
 // (lib/before-after-gallery.js), so the section stays hidden until the real photos arrive.
+// The Waltham Cross shower enclosure pair was taken out of this gallery (Dana, 25 Dec 2026): its before and
+// after photos show different views. The files stay in the folder.
 
 const HEADING = 'Before and after photos from our after builders cleans';
 const INTRO = 'Real photos from after builders cleans by SN Cleaning Services in Maldon and Ingatestone in Essex, and in Waltham Cross.';
@@ -167,24 +169,6 @@ const PAIRS = [
       alt: 'The same white bathroom basin and chrome mixer tap after the after builders clean by SN Cleaning Services in Waltham Cross. The basin, tap and waste are clean.',
       title: 'Bathroom basin and chrome tap after an after builders clean in Waltham Cross',
       caption: 'After: bathroom basin and tap cleaned, Waltham Cross',
-      location: 'Waltham Cross'
-    }
-  },
-  {
-    before: {
-      file: 'after-builders-clean-waltham-cross-shower-enclosure-before.webp',
-      thumbnail: 'after-builders-clean-waltham-cross-shower-enclosure-before-thumb.webp',
-      alt: 'Underside of a square shower head above dark mosaic tiles before the after builders clean by SN Cleaning Services in Waltham Cross. The shower head and tiles are coated with pale builder residue.',
-      title: 'Shower head and tiled shower wall before an after builders clean in Waltham Cross',
-      caption: 'Before: shower head and tiles coated with builder residue, Waltham Cross',
-      location: 'Waltham Cross'
-    },
-    after: {
-      file: 'after-builders-clean-waltham-cross-shower-enclosure-after.webp',
-      thumbnail: 'after-builders-clean-waltham-cross-shower-enclosure-after-thumb.webp',
-      alt: 'Shower enclosure with clear glass panel, mosaic tile strip and white tray after the after builders clean by SN Cleaning Services in Waltham Cross. The glass, tiles and tray are clean.',
-      title: 'Shower enclosure glass and tray after an after builders clean in Waltham Cross',
-      caption: 'After: shower enclosure glass and tray cleaned, Waltham Cross',
       location: 'Waltham Cross'
     }
   }
