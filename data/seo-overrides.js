@@ -806,6 +806,25 @@ for (const [key, v] of Object.entries(botTask186)) pages[key] = Object.assign(pa
   addIntro('end-of-tenancy-cleaning/london', 'In west London, our page on [end of tenancy cleaning in South Kensington](/end-of-tenancy-cleaning/south-kensington/) covers SW7 and the streets near Chelsea, Knightsbridge and Earl\'s Court.');
 }
 
+// Bot task 189 (Dana, 25 Dec 2026): new page /deep-house-cleaning/south-kensington/ (South Kensington, SW7, town under Kensington and Chelsea).
+// ownSeo: Dana's title and meta win over the deep house cleaning area pattern for this page only. The borough deep cleaning page links to it.
+const botTask189 = {
+  'deep-house-cleaning/south-kensington': {
+    ownSeo: true,
+    title: 'Deep House Clean South Kensington | Every Corner Done',
+    metaDescription: 'Deep house cleaning in South Kensington SW7 for flats and houses. Grease, limescale and dust cleaned room by room by our own DBS checked team. Get a quote.',
+    h1: 'Deep House Cleaning in South Kensington',
+    quickAnswer: 'SN Cleaning Services provides deep house cleaning in South Kensington, SW7, in the Royal Borough of Kensington and Chelsea. Our deep clean gives the home you live in a proper reset, from the cornicing down to the skirting boards, done by our own trained, insured and DBS checked cleaners with professional products. If something is missed, we come back within 24 hours.',
+    localHeading: 'South Kensington and nearby postcodes'
+  }
+};
+for (const [key, v] of Object.entries(botTask189)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const p = pages['deep-house-cleaning/kensington-and-chelsea'] = pages['deep-house-cleaning/kensington-and-chelsea'] || {};
+  const sentence = 'For homes around the museums in SW7, see our page on [deep house cleaning in South Kensington](/deep-house-cleaning/south-kensington/).';
+  p.introAppend = p.introAppend ? `${p.introAppend} ${sentence}` : sentence;
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
