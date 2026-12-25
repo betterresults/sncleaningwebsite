@@ -784,6 +784,28 @@ for (const [key, v] of Object.entries(botTask181)) pages[key] = Object.assign(pa
   addIntro('end-of-tenancy-cleaning/london', 'In north London, our page on [end of tenancy cleaning in Wood Green](/end-of-tenancy-cleaning/wood-green/) covers Wood Green, Noel Park and Bounds Green in N22.');
 }
 
+// Bot task 186 (Dana, 25 Dec 2026): new page /end-of-tenancy-cleaning/south-kensington/ (South Kensington, SW7, town under Kensington and Chelsea).
+// ownSeo: Dana's meta wins over the end of tenancy area pattern for this page only. The Kensington and Chelsea and London pages link to it.
+const botTask186 = {
+  'end-of-tenancy-cleaning/south-kensington': {
+    ownSeo: true,
+    title: 'End of Tenancy Clean South Kensington | Inspection Ready',
+    metaDescription: 'End of tenancy cleaning in South Kensington SW7 for flats and houses. Your whole home cleaned, including the oven and bathrooms, ready for inspection.',
+    h1: 'End of Tenancy Cleaning in South Kensington',
+    quickAnswer: 'SN Cleaning Services provides end of tenancy cleaning in South Kensington, SW7, in the Royal Borough of Kensington and Chelsea. Handing back the keys is easier when someone else does the scrubbing. Our own trained, insured and DBS checked team cleans every room top to bottom, including the kitchen, oven and bathrooms, so the home is ready for the inspection.',
+    localHeading: 'South Kensington and nearby postcodes'
+  }
+};
+for (const [key, v] of Object.entries(botTask186)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const addIntro = (key, sentence) => {
+    const p = pages[key] = pages[key] || {};
+    p.introAppend = p.introAppend ? `${p.introAppend} ${sentence}` : sentence;
+  };
+  addIntro('end-of-tenancy-cleaning/kensington-and-chelsea', 'For the stucco terraces and mansion flats around the museums in SW7, see our page on [end of tenancy cleaning in South Kensington](/end-of-tenancy-cleaning/south-kensington/).');
+  addIntro('end-of-tenancy-cleaning/london', 'In west London, our page on [end of tenancy cleaning in South Kensington](/end-of-tenancy-cleaning/south-kensington/) covers SW7 and the streets near Chelsea, Knightsbridge and Earl\'s Court.');
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
