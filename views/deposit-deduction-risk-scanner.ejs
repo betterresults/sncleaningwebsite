@@ -1,0 +1,239 @@
+<%# Tenancy deposit deduction risk scanner. Data: data/deposit-deduction-risk-scanner.js. Maths: public/js/deposit-deduction-risk-scanner.js. Shares the cost calculator's look (ecc classes). %>
+<link rel="stylesheet" href="/css/end-of-tenancy-cleaning-cost-calculator.css?v=<%= assetVersion %>" />
+<link rel="stylesheet" href="/css/deposit-deduction-risk-scanner.css?v=<%= assetVersion %>" />
+<% var S = scanner.DEFAULT_STATE; function on(name, value) { return String(S[name]) === String(value) ? ' checked' : ''; } var book = bookUrl('end-of-tenancy-cleaning'); %>
+<div class="ecc drs" id="deposit-deduction-risk-scanner">
+
+<header class="ecc-hero drs-hero"><div class="ecc-wrap">
+  <nav class="ecc-crumbs" aria-label="Breadcrumb">
+    <% breadcrumbs.forEach(function (c, i) { %>
+      <% if (i) { %><span aria-hidden="true">›</span><% } %>
+      <% if (i === breadcrumbs.length - 1) { %><span aria-current="page"><%= c.name %></span><% } else { %><a href="<%= c.url %>"><%= c.name %></a><% } %>
+    <% }); %>
+  </nav>
+  <h1><%= scanner.H1 %></h1>
+  <p class="drs-hero-line"><%= scanner.HERO_LINE %></p>
+  <a class="h-btn h-btn--primary drs-hero-btn" href="<%= book %>">Get a Free Quote</a>
+  <p class="ecc-byline">By <a href="/about/silvia-nedeva/">Silvia Nedeva</a>, SN Cleaning Services<span class="date-hidden" hidden> · Last updated <time datetime="<%= scanner.PUBLISHED %>"><%= scanner.PUBLISHED_LABEL %></time></span></p>
+</div></header>
+
+<div class="drs-trust-band"><div class="ecc-wrap">
+  <ul class="drs-trust">
+    <% scanner.trust.forEach(function (t) { %><li><span class="ecc-tick" aria-hidden="true">✓</span><%= t %></li><% }); %>
+  </ul>
+</div></div>
+
+<section class="ecc-band ecc-white" id="drs-scanner" aria-labelledby="drs-scan-heading"><div class="ecc-wrap">
+  <h2 id="drs-scan-heading">Scan your home before check out</h2>
+
+  <div class="ecc-tool">
+    <div class="ecc-summary drs-summary" aria-hidden="true">
+      <span>
+        <strong id="drs-summary-total"><%= initial.totalLabel %></strong>
+        <span id="drs-summary-level"><%= initial.levelLabel %></span>
+      </span>
+      <a href="#drs-results">See result</a>
+    </div>
+
+    <form class="ecc-card" id="drs-form" action="#drs-scanner" autocomplete="off" data-property="<%= S.property %>">
+      <h3 class="drs-step">Step 1: Your home and deposit</h3>
+
+      <fieldset class="ecc-set">
+        <legend><span class="ecc-legend">Property type</span></legend>
+        <div class="ecc-property">
+          <label class="ecc-choice"><input type="radio" name="property" value="flat"<%= on('property', 'flat') %>> Flat</label>
+          <label class="ecc-choice"><input type="radio" name="property" value="house"<%= on('property', 'house') %>> House</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="ecc-set">
+        <legend><span class="ecc-legend">Bedrooms</span></legend>
+        <div class="ecc-beds">
+          <label class="ecc-choice"><input type="radio" name="bedrooms" value="studio"<%= on('bedrooms', 'studio') %>> Studio</label>
+          <% [1,2,3,4,5,6].forEach(function (n) { %>
+            <label class="ecc-choice"><input type="radio" name="bedrooms" value="<%= n %>"<%= on('bedrooms', n) %>> <%= n %> bed</label>
+          <% }); %>
+        </div>
+      </fieldset>
+
+      <fieldset class="ecc-set">
+        <legend><span class="ecc-legend">Furnishing</span></legend>
+        <div class="ecc-furn">
+          <% catalogue.furnishing.forEach(function (label, index) { %>
+            <label class="ecc-choice"><input type="radio" name="furnishing" value="<%= index %>"<%= on('furnishing', index) %>> <%= label %></label>
+          <% }); %>
+        </div>
+      </fieldset>
+
+      <fieldset class="ecc-set">
+        <legend><span class="ecc-legend">Extra bathrooms</span></legend>
+        <p class="ecc-hint">One bathroom is part of every price.</p>
+        <div class="ecc-baths">
+          <% [0,1,2,3].forEach(function (n) { %>
+            <label class="ecc-choice"><input type="radio" name="baths" value="<%= n %>"<%= on('baths', n) %>> <%= n %></label>
+          <% }); %>
+        </div>
+      </fieldset>
+
+      <fieldset class="ecc-set">
+        <legend><span class="ecc-legend">Oven type</span></legend>
+        <div class="ecc-ovens">
+          <% catalogue.ovens.forEach(function (oven) { %>
+            <label class="ecc-choice"><input type="radio" name="oven" value="<%= oven.key %>"<%= on('oven', oven.key) %>> <span><%= oven.label %> <span class="ecc-choice-price"><%= oven.priceLabel %></span></span></label>
+          <% }); %>
+        </div>
+      </fieldset>
+
+      <div class="drs-pair">
+        <div class="drs-field">
+          <label for="drs-deposit">Deposit at stake</label>
+          <span class="drs-money"><span aria-hidden="true">£</span><input type="number" id="drs-deposit" name="deposit" value="<%= S.deposit %>" min="1" max="100000" step="1" inputmode="numeric"></span>
+        </div>
+        <div class="drs-field">
+          <label for="drs-mates">Housemates splitting the bill</label>
+          <select id="drs-mates" name="housemates">
+            <% [1,2,3,4,5,6].forEach(function (n) { %><option value="<%= n %>"<%= n === S.housemates ? ' selected' : '' %>><%= n %></option><% }); %>
+          </select>
+        </div>
+      </div>
+
+      <h3 class="drs-step">Step 2: Tap the check out risk areas in your home</h3>
+      <% catalogue.rooms.forEach(function (room) { %>
+        <fieldset class="ecc-set drs-room">
+          <legend><span class="ecc-legend"><%= room.title %></span></legend>
+          <div class="drs-areas">
+            <% room.areas.forEach(function (area) { %>
+              <label class="drs-area">
+                <input type="checkbox" name="area" value="<%= area.key %>">
+                <span class="drs-area-box" aria-hidden="true"></span>
+                <span class="drs-area-text"><strong><%= area.label %></strong><span><%= area.note %></span></span>
+              </label>
+              <% if (area.steam) { %>
+                <div class="ecc-steppers drs-steam" data-steam-for="<%= area.key %>" hidden>
+                  <% catalogue.steam[area.steam].forEach(function (item) { %>
+                    <div class="ecc-stepper">
+                      <span class="ecc-stepper-name" id="drs-n-<%= item.key %>"><%= item.label %></span>
+                      <span class="ecc-stepper-price"><%= item.priceLabel %></span>
+                      <span class="ecc-stepper-controls">
+                        <button type="button" data-step="-1" aria-label="Fewer: <%= item.label %>">−</button>
+                        <input type="number" data-steam="<%= item.key %>" value="0" min="0" max="12" inputmode="numeric" aria-labelledby="drs-n-<%= item.key %>">
+                        <button type="button" data-step="1" aria-label="More: <%= item.label %>">+</button>
+                      </span>
+                    </div>
+                  <% }); %>
+                </div>
+              <% } %>
+            <% }); %>
+          </div>
+        </fieldset>
+      <% }); %>
+    </form>
+
+    <aside class="ecc-results drs-results" id="drs-results" data-level="<%= initial.level %>" aria-labelledby="drs-result-heading">
+      <div role="status" aria-live="polite">
+        <h3 id="drs-result-heading" class="drs-visually">Your result</h3>
+        <p class="drs-badge" id="drs-level"><%= initial.levelLabel %></p>
+        <p class="drs-level-text"><span id="drs-count"><%= initial.countLabel %></span>. <span id="drs-level-text"><%= initial.levelText %></span></p>
+        <p class="drs-high" id="drs-high-wrap"<%= initial.highList ? '' : ' hidden' %>><strong>Agents and inventory clerks check these most closely:</strong> <span id="drs-high"><%= initial.highList %></span></p>
+        <p class="drs-stats"><%= scanner.STATS_LINE %></p>
+
+        <div class="drs-compare">
+          <div>
+            <p class="drs-compare-label">Your tenancy deposit at stake</p>
+            <p class="drs-compare-value" id="drs-deposit-out"><%= initial.depositLabel %></p>
+          </div>
+          <div class="drs-compare-quote">
+            <p class="drs-compare-label">Your SN Cleaning Services end of tenancy quote</p>
+            <p class="drs-compare-value" id="drs-total"><%= initial.totalLabel %></p>
+          </div>
+        </div>
+        <ul class="ecc-lines" id="drs-lines">
+          <% initial.lines.forEach(function (line) { %><li><span><%= line.label %></span><span><%= line.amount %></span></li><% }); %>
+        </ul>
+        <p class="drs-split" id="drs-split"<%= initial.split ? '' : ' hidden' %>><%= initial.split %></p>
+        <p class="ecc-london"><%= scanner.CHARGES_NOTE %></p>
+        <p class="ecc-london" id="drs-carpet-caveat" hidden><%= catalogue.carpetCaveat %></p>
+        <p class="ecc-honesty"><%= scanner.HONESTY_LINE %></p>
+      </div>
+
+      <div class="ecc-guarantee drs-guarantee">
+        <p><strong><%= scanner.GUARANTEE.title %>.</strong> <%= scanner.GUARANTEE.text %></p>
+      </div>
+      <a class="h-btn h-btn--primary" id="drs-book" href="<%= book %>">Book This End of Tenancy Clean</a>
+      <div class="drs-share">
+        <button type="button" class="drs-share-btn" id="drs-copy" data-text="<%= initial.shareText %>">Copy Check &amp; Quote for Housemates</button>
+        <a class="drs-share-btn" id="drs-whatsapp" href="<%= initial.whatsapp %>" target="_blank" rel="noopener">Share on WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="ecc-band ecc-sand" aria-labelledby="drs-why-heading"><div class="ecc-wrap">
+  <h2 id="drs-why-heading"><%= scanner.disputes.heading %></h2>
+  <p class="ecc-intro"><%= scanner.disputes.answer %></p>
+  <div class="ecc-schemes">
+    <% scanner.disputes.schemes.forEach(function (s) { %>
+      <article class="ecc-scheme" id="<%= s.id %>">
+        <h3 class="drs-scheme-name"><%= s.name %></h3>
+        <p class="ecc-scheme-note"><%= s.period %></p>
+        <p class="ecc-scheme-stat"><%= s.stat %></p>
+        <p class="ecc-scheme-caption"><%= s.caption %></p>
+        <ul class="ecc-facts"><% s.facts.forEach(function (f) { %><li><%= f %></li><% }); %></ul>
+        <% if (s.url) { %><p class="ecc-source"><a href="<%= s.url %>" rel="noopener" target="_blank"><%= s.sourceName %></a></p><% } %>
+      </article>
+    <% }); %>
+  </div>
+  <article class="ecc-law">
+    <h3>Your deposit is protected by law</h3>
+    <p><%= scanner.disputes.law %></p>
+    <p class="ecc-source"><a href="<%= scanner.disputes.lawUrl %>" rel="noopener" target="_blank"><%= scanner.disputes.lawName %></a></p>
+  </article>
+</div></section>
+
+<section class="ecc-band ecc-white" aria-labelledby="drs-checks-heading"><div class="ecc-wrap">
+  <h2 id="drs-checks-heading"><%= scanner.checks.heading %></h2>
+  <p class="ecc-intro"><%= scanner.checks.answer %></p>
+  <div class="ecc-explain">
+    <% scanner.checks.rooms.forEach(function (r) { %>
+      <article>
+        <h3><%= r.title %></h3>
+        <p><strong>What they check.</strong> <%= r.checked %></p>
+        <p><strong>What we cover.</strong> <%= r.covered %></p>
+      </article>
+    <% }); %>
+  </div>
+  <p class="ecc-follow">See everything the clean covers on our <a href="/end-of-tenancy-cleaning/">end of tenancy cleaning</a> page, the price for every home size on <a href="/end-of-tenancy-cleaning/prices/">end of tenancy cleaning prices</a>, and work through the <a href="/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a> room by room before your check out.</p>
+</div></section>
+
+<section class="ecc-band ecc-sand" aria-labelledby="drs-guarantee-heading"><div class="ecc-wrap">
+  <h2 id="drs-guarantee-heading"><%= scanner.guarantee.heading %></h2>
+  <div class="ecc-lead">
+    <p><%= scanner.guarantee.answer %></p>
+    <p><%= scanner.guarantee.more %></p>
+  </div>
+</div></section>
+
+<section class="ecc-band ecc-white" aria-labelledby="drs-faq-heading"><div class="ecc-wrap">
+  <h2 id="drs-faq-heading">Frequently asked questions</h2>
+  <div class="h-faq ecc-faq">
+    <% scanner.faqs.forEach(function (item, i) { %>
+      <details class="h-faq-item"<%= i === 0 ? ' open' : '' %>>
+        <summary><h3><%= item.q %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+        <p><%= item.a %></p>
+      </details>
+    <% }); %>
+  </div>
+  <div class="ecc-follow" style="margin-top:28px">
+    <%- include('partials/author-box') %>
+  </div>
+</div></section>
+
+<section class="drs-final" aria-labelledby="drs-final-heading"><div class="ecc-wrap">
+  <h2 id="drs-final-heading">Put it right before your check out</h2>
+  <p>Our own team cleans the whole home to your check in inventory, with a 7 day re clean guarantee.</p>
+  <a class="h-btn h-btn--primary" href="<%= book %>">Get a Free Quote</a>
+</div></section>
+
+</div>
+<script type="application/json" id="drs-catalogue"><%- JSON.stringify(catalogue).replace(/</g, '\\u003c') %></script>
+<script src="/js/deposit-deduction-risk-scanner.js?v=<%= assetVersion %>" defer></script>

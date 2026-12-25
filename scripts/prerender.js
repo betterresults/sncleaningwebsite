@@ -52,6 +52,7 @@ async function buildRoutes() {
     { url: '/house-cleaning-time-calculator', out: 'house-cleaning-time-calculator/index.html', sitemap: true, lastmod: day('/house-cleaning-time-calculator') },
     { url: '/end-of-tenancy-cleaning-cost-calculator', out: 'end-of-tenancy-cleaning-cost-calculator/index.html', sitemap: true, lastmod: day('/end-of-tenancy-cleaning-cost-calculator') },
     { url: '/carpet-cleaning-cost-calculator', out: 'carpet-cleaning-cost-calculator/index.html', sitemap: true, lastmod: day('/carpet-cleaning-cost-calculator') },
+    { url: '/deposit-deduction-risk-scanner', out: 'deposit-deduction-risk-scanner/index.html', sitemap: true, lastmod: day('/deposit-deduction-risk-scanner') },
     { url: '/after-builders-cleaning/prices', out: 'after-builders-cleaning/prices/index.html', sitemap: true, lastmod: day('/after-builders-cleaning/prices') },
     { url: '/prices', out: 'prices/index.html', sitemap: true, lastmod: day('/prices') },
     ...Object.keys(require('../data/service-prices').PAGES).map((slug) => ({ url: `/${slug}/prices`, out: `${slug}/prices/index.html`, sitemap: true, lastmod: day(`/${slug}/prices`) })),

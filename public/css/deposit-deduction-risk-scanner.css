@@ -1,0 +1,105 @@
+/* Deposit deduction risk scanner. Builds on the cost calculator's ecc tokens
+   and classes; only what the scanner adds lives here. */
+.drs { --low: #2f7a52; --medium: #a8650c; --high: #b23a2f; }
+.drs-hero-line { max-width: 62ch; margin: 0 0 22px; font-size: 1.1rem; color: var(--text); }
+.drs-hero-btn { margin: 0 0 18px; }
+.drs-trust-band { background: var(--deep); color: #e7f0e8; padding: 14px 0; }
+.drs-trust { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 22px; }
+.drs-trust li { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .95rem; }
+.drs-trust .ecc-tick { background: var(--sage); color: var(--deep); margin-top: 0; }
+
+.drs-step { font-family: inherit !important; font-weight: 700 !important; font-size: 1.05rem !important; margin: 0 0 16px !important; }
+.drs-step:not(:first-child) { margin-top: 28px !important; padding-top: 22px; border-top: 1px solid var(--line); }
+
+.drs-pair { display: grid; gap: 12px; margin: 0 0 4px; }
+.drs-field label { display: block; margin: 0 0 8px; font-weight: 600; color: var(--ink); }
+.drs-money, .drs-field select {
+  display: flex; align-items: center; gap: 6px;
+  min-height: 48px; width: 100%; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 14px; background: #fff;
+  color: var(--ink); font: inherit; font-weight: 600;
+}
+.drs-money input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; color: inherit; padding: 12px 0; }
+.drs-money:focus-within, .drs-field select:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.drs-money input:focus { outline: none; }
+
+.drs-areas { display: grid; gap: 8px; }
+.drs-area {
+  position: relative; display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px;
+  background: #fff; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.drs-area input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.drs-area-box {
+  flex: none; width: 22px; height: 22px; margin-top: 1px;
+  border: 2px solid var(--line); border-radius: 7px; background: #fff;
+  display: grid; place-items: center;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.drs-area-text { display: grid; gap: 2px; }
+.drs-area-text strong { color: var(--ink); font-weight: 600; }
+.drs-area-text span { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.drs-area:hover { border-color: var(--primary); }
+.drs-area:has(input:checked) { border-color: var(--primary); background: #eef5f1; }
+.drs-area:has(input:checked) .drs-area-box { background: var(--primary); border-color: var(--primary); }
+.drs-area:has(input:checked) .drs-area-box::after { content: ''; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.drs-area:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.drs-steam { margin: 0 0 6px 18px; }
+
+.drs-summary { justify-content: space-between; }
+.drs-summary a { font-weight: 600; white-space: nowrap; }
+
+.drs-visually { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.drs-badge {
+  display: inline-block; margin: 0 0 10px; padding: 6px 14px; border-radius: 999px;
+  font-weight: 700; color: #fff; background: var(--low);
+  transition: background-color .2s ease;
+}
+.drs-results[data-level="medium"] .drs-badge { background: var(--medium); }
+.drs-results[data-level="high"] .drs-badge { background: var(--high); }
+.drs-level-text, .drs-high { margin: 0 0 10px; color: var(--ink); }
+.drs-stats { margin: 0 0 16px; padding: 12px; border-radius: 14px; background: var(--sand); color: var(--text); font-size: .92rem; }
+
+.drs-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
+.drs-compare > div { padding: 12px; border: 1px solid var(--line); border-radius: 16px; }
+.drs-compare-quote { background: #eef5f1; border-color: #cfe1d6 !important; }
+.drs-compare-label { margin: 0 0 6px; color: var(--muted); font-size: .85rem; font-weight: 600; line-height: 1.35; }
+.drs-compare-value { margin: 0; color: var(--ink); font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.05; letter-spacing: -0.02em; }
+.drs-split { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--deep); color: #fff; font-weight: 600; }
+
+.drs-share { display: grid; gap: 8px; margin-top: 10px; }
+.drs-share-btn {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 10px 14px;
+  border: 1px solid var(--primary); border-radius: 999px; background: #fff;
+  color: var(--primary-dark) !important; font: inherit; font-weight: 600; text-decoration: none !important;
+  cursor: pointer; transition: background-color .15s ease, transform .1s ease;
+}
+.drs-share-btn:hover { background: #eef5f1; }
+.drs-share-btn:active { transform: scale(.98); }
+.drs-share-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.drs-scheme-name { font-size: 1.1rem !important; margin-bottom: 4px !important; }
+.drs-final { background: var(--deep); color: #e7f0e8; padding: clamp(36px, 6vw, 72px) 0; text-align: center; }
+.drs-final h2 { color: #fff !important; }
+.drs-final p { max-width: 56ch; margin: 0 auto 20px; }
+
+@media (min-width: 640px) {
+  .drs-pair { grid-template-columns: 1fr 1fr; }
+  .drs-share { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 720px) {
+  .drs-areas { grid-template-columns: 1fr 1fr; }
+  .drs-steam { grid-column: 1 / -1; margin-left: 0; }
+  .drs-trust { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+}
+@media (min-width: 960px) {
+  .drs-share { grid-template-columns: 1fr; }
+}
+@media (min-width: 960px) and (min-height: 1180px) {
+  .drs-results { position: sticky; top: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drs-area, .drs-area-box, .drs-badge, .drs-share-btn { transition: none; }
+}

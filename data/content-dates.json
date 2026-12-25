@@ -63,6 +63,10 @@
     "hash": "57c16a4618184a00b5d0",
     "date": "2026-11-27"
   },
+  "/deposit-deduction-risk-scanner": {
+    "hash": "790ef6d9821e3c6d97a5",
+    "date": "2026-12-25"
+  },
   "/domestic-cleaning-checklist": {
     "hash": "c572758af8b204332cbc",
     "date": "2026-11-26"
@@ -72,8 +76,8 @@
     "date": "2026-12-12"
   },
   "/end-of-tenancy-cleaning-checklist": {
-    "hash": "9f41fd171f088ecdbe0a",
-    "date": "2026-12-23"
+    "hash": "dc4cf130fce819f921b3",
+    "date": "2026-12-25"
   },
   "/end-of-tenancy-cleaning-cost-calculator": {
     "hash": "9f2048e615324fe2d979",
@@ -84,8 +88,8 @@
     "date": "2026-12-21"
   },
   "/end-of-tenancy-cleaning/prices": {
-    "hash": "70cbfa5274fa79213960",
-    "date": "2026-12-22"
+    "hash": "0eb224cc807313f60966",
+    "date": "2026-12-25"
   },
   "/house-cleaning-time-calculator": {
     "hash": "217c4e2324a8200b2f25",

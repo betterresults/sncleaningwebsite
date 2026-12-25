@@ -1517,6 +1517,45 @@ function useAirbnbBooking(res) {
   res.locals.bookUrl = (slug) => base(slug || 'airbnb-cleaning');
 }
 
+app.get('/deposit-deduction-risk-scanner', (req, res) => {
+  const base = app.locals.bookUrl;
+  res.locals.bookUrl = (slug) => base(slug || 'end-of-tenancy-cleaning');
+  const breadcrumbs = [
+    ...res.locals.breadcrumbs,
+    { name: 'End of tenancy cleaning', url: '/end-of-tenancy-cleaning/' },
+    { name: 'Deposit deduction risk scanner', url: depositScanner.PATH }
+  ];
+  const catalogue = depositScanner.catalogue();
+  res.render('deposit-deduction-risk-scanner', {
+    title: depositScanner.TITLE,
+    metaDescription: depositScanner.META_DESCRIPTION,
+    scanner: depositScanner,
+    catalogue,
+    initial: depositScannerEngine.estimate(depositScanner.DEFAULT_STATE, catalogue),
+    breadcrumbs,
+    designV2: true,
+    webPageDateModified: depositScanner.PUBLISHED,
+    hideUpdated: true,
+    structuredData: [
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      schema.buildFaqPage(depositScanner.faqs.map((f) => ({ question: f.q, answer: f.a }))),
+      schema.buildWebApplication({
+        name: depositScanner.H1,
+        description: depositScanner.META_DESCRIPTION,
+        url: depositScanner.PATH,
+        date: depositScanner.PUBLISHED,
+        applicationCategory: 'UtilityApplication'
+      })
+    ].filter(Boolean)
+  });
+});
+
+// Tenancy deposit deduction risk scanner (Dana, bot task 164). Static page,
+// registered before /:slug. Data: data/deposit-deduction-risk-scanner.js.
+const depositScanner = require('./data/deposit-deduction-risk-scanner');
+const depositScannerEngine = require('./public/js/deposit-deduction-risk-scanner');
+
 app.get('/airbnb-turnover-cleaning-checklist', (req, res) => {
   useAirbnbBooking(res);
   const breadcrumbs = [
