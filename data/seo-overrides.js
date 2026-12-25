@@ -846,6 +846,33 @@ for (const k of ['end-of-tenancy-cleaning/barnet', 'end-of-tenancy-cleaning/bren
   if (!list.includes('brent-cross')) list.unshift('brent-cross');
 }
 
+// Bot task 197 (Dana, 25 Dec 2026, KPIs task 1e7d323c24ce): new page /end-of-tenancy-cleaning/south-woodford/
+// (South Woodford, E18, town under Redbridge; the URL stays top level). The 301 from /end-of-tenancy-cleaning/redbridge/south-woodford/
+// to the Redbridge page stays as it is. ownSeo: Dana's meta wins for this page only. The Redbridge and London pages link to it.
+const botTask197 = {
+  'end-of-tenancy-cleaning/south-woodford': {
+    ownSeo: true,
+    title: 'End of Tenancy Clean South Woodford | Inspection Ready',
+    metaDescription: 'End of tenancy cleaning in South Woodford E18 for flats and houses. Your whole home cleaned, including the oven and bathrooms, ready for inspection.',
+    h1: 'End of Tenancy Cleaning in South Woodford',
+    quickAnswer: 'SN Cleaning Services provides end of tenancy cleaning in South Woodford, E18, in the London Borough of Redbridge. Handing back the keys is easier when someone else does the scrubbing. Our own trained, insured and DBS checked team cleans every room top to bottom, including the kitchen, oven and bathrooms, so the home is ready for the inspection.',
+    localHeading: 'South Woodford and nearby postcodes',
+    faqHeading: 'Frequently asked questions about end of tenancy cleaning in South Woodford',
+    ctaHeading: 'Ready to hand back your South Woodford home?'
+  }
+};
+for (const [key, v] of Object.entries(botTask197)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const addIntro = (key, sentence) => {
+    const p = pages[key] = pages[key] || {};
+    p.introAppend = p.introAppend ? `${p.introAppend} ${sentence}` : sentence;
+  };
+  addIntro('end-of-tenancy-cleaning/redbridge', 'Moving out near George Lane or South Woodford station? Our page on [end of tenancy cleaning in South Woodford](/end-of-tenancy-cleaning/south-woodford/) covers E18 in more detail.');
+  addIntro('end-of-tenancy-cleaning/london', 'In east London, our page on [end of tenancy cleaning in South Woodford](/end-of-tenancy-cleaning/south-woodford/) covers E18, next to Woodford and Woodford Green.');
+  const list = nearbyFirst['end-of-tenancy-cleaning/redbridge'] = nearbyFirst['end-of-tenancy-cleaning/redbridge'] || [];
+  if (!list.includes('south-woodford')) list.unshift('south-woodford');
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {
