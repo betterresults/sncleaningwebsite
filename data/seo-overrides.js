@@ -825,6 +825,27 @@ for (const [key, v] of Object.entries(botTask189)) pages[key] = Object.assign(pa
   p.introAppend = p.introAppend ? `${p.introAppend} ${sentence}` : sentence;
 }
 
+// Bot task 188 (Dana, 25 Dec 2026, KPIs task d497836af6d2): new page /end-of-tenancy-cleaning/brent-cross/
+// (Brent Cross, town under Barnet). ownSeo: Dana's meta wins over the end of tenancy area pattern for this page only.
+// The Barnet and Brent pages link to it from their nearby areas list (one link each, nothing else on them changes).
+const botTask188 = {
+  'end-of-tenancy-cleaning/brent-cross': {
+    ownSeo: true,
+    title: 'End of Tenancy Clean Brent Cross | Inspection Ready',
+    metaDescription: 'End of tenancy cleaning in Brent Cross, Barnet, for flats and houses. Your whole home cleaned, including the oven and bathrooms, ready for inspection.',
+    h1: 'End of Tenancy Cleaning in Brent Cross',
+    quickAnswer: 'SN Cleaning Services provides end of tenancy cleaning in Brent Cross, in the London Borough of Barnet. Handing back the keys is easier when someone else does the scrubbing. Our own trained, insured and DBS checked team cleans every room top to bottom, including the kitchen, oven and bathrooms, so the home is ready for the inspection.',
+    localHeading: 'Brent Cross and nearby areas',
+    faqHeading: 'Frequently asked questions about end of tenancy cleaning in Brent Cross',
+    ctaHeading: 'Ready to hand back your Brent Cross home?'
+  }
+};
+for (const [key, v] of Object.entries(botTask188)) pages[key] = Object.assign(pages[key] || {}, v);
+for (const k of ['end-of-tenancy-cleaning/barnet', 'end-of-tenancy-cleaning/brent']) {
+  const list = nearbyFirst[k] = nearbyFirst[k] || [];
+  if (!list.includes('brent-cross')) list.unshift('brent-cross');
+}
+
 // Bot task 163 (Dana, 25 Dec 2026): /cleaner-for-a-day/essex/ is pinned in data/cleaner-for-a-day-essex.js and rendered
 // by its own view; these lines keep the same title, meta, H1 and lead here for anything that reads the overrides.
 {

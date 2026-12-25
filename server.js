@@ -2206,6 +2206,8 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
       areasHeading: (ov && ov.areasHeading) || '',
       hideLocalHeading: !!(ov && ov.hideLocalHeading),
       localHeading: (ov && ov.localHeading) || '',
+      faqHeading: (ov && ov.faqHeading) || '',
+      ctaHeading: (ov && ov.ctaHeading) || '',
       ...serviceOg(service.slug, (fullService && fullService.title) || service.title),
       jobVideos: areaJobVideos,
       baGallery,

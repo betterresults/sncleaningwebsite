@@ -233,7 +233,7 @@
   <div class="h-wrap h-faq-wrap">
     <div class="h-head">
       <p class="h-eyebrow">FAQs</p>
-      <h2 class="h-title"><%= name %> in <%= place %>: your questions</h2>
+      <h2 class="h-title"><%= (typeof faqHeading !== 'undefined' && faqHeading) ? faqHeading : name + ' in ' + place + ': your questions' %></h2>
     </div>
     <div class="h-faq">
       <% (page.faqs || []).forEach(function (faq) { %>
@@ -346,7 +346,7 @@
   <div class="h-wrap">
     <div class="h-panel h-final">
       <div>
-        <h2 class="h-title h-title--light">Ready to book <%= lower %> in <%= place %>?</h2>
+        <h2 class="h-title h-title--light"><%= (typeof ctaHeading !== 'undefined' && ctaHeading) ? ctaHeading : 'Ready to book ' + lower + ' in ' + place + '?' %></h2>
         <p><%= copy.finalText %></p>
       </div>
       <a href="<%= formSlug ? bookHref(service) : '#quote' %>" class="h-btn h-btn--light"><%= formSlug ? 'Book ' + lower : 'Get a quote' %></a>
