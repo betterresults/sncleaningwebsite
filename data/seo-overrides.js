@@ -638,12 +638,13 @@ const botTask146 = {
 for (const [key, v] of Object.entries(botTask146)) pages[key] = Object.assign(pages[key] || {}, v);
 
 // Bot task 161 (Dana, 25 Dec 2026, task b6ccd87b2e05): new page /after-builders-cleaning/westminster/.
-// ownSeo: this page uses the brief's title and meta instead of the after builders area pattern (lib/after-builders-seo.js).
+// ownSeo: this page keeps the brief's meta and H1; the title follows the after builders area pattern
+// (lib/after-builders-seo.js), fixed by bot task 168 (Dana, 25 Dec 2026).
 // The London after builders page gets one sentence linking to it.
 const botTask161 = {
   'after-builders-cleaning/westminster': {
     ownSeo: true,
-    title: 'After Builders Cleaning Westminster | SN Cleaning Services',
+    title: 'After Builders Clean Westminster | Dust Free Home',
     metaDescription: 'After builders cleaning in Westminster for flats and townhouses after renovation. Fine dust, plaster marks and paint splashes removed. Get a free quote.',
     h1: 'After Builders Cleaning in Westminster',
     quickAnswer: 'SN Cleaning Services provides specialist after builders cleaning in Westminster for renovated flats, mansion blocks and period townhouses across SW1, W1, W2, W9 and NW8. Our own trained, insured and DBS checked team removes fine plaster dust, grout haze, paint specks and builders residue, so your property is ready to move back into.'
