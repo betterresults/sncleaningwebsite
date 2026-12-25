@@ -181,7 +181,7 @@
   <div class="h-wrap s-local">
     <div class="s-local-copy">
       <p class="h-eyebrow">Local to <%= place %></p>
-      <% if (!(typeof hideLocalHeading !== 'undefined' && hideLocalHeading)) { %><h2 class="h-title"><%= name %> across <%= place %></h2><% } %>
+      <% if (!(typeof hideLocalHeading !== 'undefined' && hideLocalHeading)) { %><h2 class="h-title"><%= (typeof localHeading !== 'undefined' && localHeading) ? localHeading : name + ' across ' + place %></h2><% } %>
       <% localText.forEach(function (t) { %><p><%- linkifyInternal(t) %></p><% }); %>
     </div>
     <aside class="s-local-card">
@@ -215,8 +215,8 @@
       <% guide.forEach(function (g) { %>
         <h2><%= g.h %></h2>
         <% g.p.forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
-        <% if (g.list.length) { %><ul><% g.list.forEach(function (li) { %><li><%- linkifyInternal(li) %></li><% }); %></ul><% } %>
-        <% if (g.steps.length) { %><ol class="s-step-list"><% g.steps.forEach(function (st) { %><li><%- linkifyInternal(st) %></li><% }); %></ol><% } %>
+        <% if (g.list.length) { %><ul class="s-tick-list"><% g.list.forEach(function (item) { %><li><%- linkifyInternal(item) %></li><% }); %></ul><% } %>
+        <% if (g.steps.length) { %><ol class="s-step-list"><% g.steps.forEach(function (item) { %><li><%- linkifyInternal(item) %></li><% }); %></ol><% } %>
         <% if (g.table && g.table.head && g.table.rows && g.table.rows.length) { %><%- include('partials/area-compare-table', { table: g.table }) %><% } %>
         <% g.after.forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
         <% g.subs.forEach(function (sub) { if (sub && sub.heading) { %><div class="s-sub"><%- include('partials/area-subsection', { sub: sub }) %></div><% } }); %>

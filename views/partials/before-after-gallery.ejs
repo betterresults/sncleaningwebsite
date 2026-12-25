@@ -23,6 +23,15 @@
         </li>
       <% }); %>
     </ul>
+    <% (baGallery.extras || []).forEach(function (img) { %>
+    <figure class="ba-extra">
+      <div class="ba-frame">
+        <img src="<%= img.thumb %>" srcset="<%= img.thumb %> <%= img.thumbWidth %>w, <%= img.src %> <%= img.width %>w" sizes="(min-width: 1100px) 280px, (min-width: 700px) 24vw, 46vw" width="<%= img.thumbWidth %>" height="<%= img.thumbHeight %>" alt="<%= img.alt %>" title="<%= img.title %>" loading="lazy" decoding="async" />
+        <span class="ba-label ba-label--after">After</span>
+      </div>
+      <figcaption><%= img.caption %></figcaption>
+    </figure>
+    <% }); %>
   </div>
 </section>
 <% } %>

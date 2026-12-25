@@ -647,12 +647,45 @@ const botTask161 = {
     metaDescription: 'After builders cleaning in Westminster for flats and townhouses after renovation. Fine dust, plaster marks and paint splashes removed. Get a free quote.',
     h1: 'After Builders Cleaning in Westminster',
     quickAnswer: 'SN Cleaning Services provides specialist after builders cleaning in Westminster for renovated flats, mansion blocks and period townhouses across SW1, W1, W2, W9 and NW8. Our own trained, insured and DBS checked team removes fine plaster dust, grout haze, paint specks and builders residue, so your property is ready to move back into.'
-  },
-  'after-builders-cleaning/london': {
-    introAppend: 'In central London, our page on [after builders cleaning in Westminster](/after-builders-cleaning/westminster/) covers renovated mansion flats in Marylebone and Maida Vale and period townhouses in Pimlico and Belgravia.'
   }
 };
 for (const [key, v] of Object.entries(botTask161)) pages[key] = Object.assign(pages[key] || {}, v);
+// Added to the end of the London page's introAppend, so its case study link stays (bot task 162 fix).
+{
+  const london = pages['after-builders-cleaning/london'];
+  const westminster = 'In central London, our page on [after builders cleaning in Westminster](/after-builders-cleaning/westminster/) covers renovated mansion flats in Marylebone and Maida Vale and period townhouses in Pimlico and Belgravia.';
+  london.introAppend = london.introAppend ? `${london.introAppend} ${westminster}` : westminster;
+}
+
+// Bot task 162 (Dana, 25 Dec 2026, KPIs task 5c7fa15cb771): new page /after-builders-cleaning/merton/.
+// ownSeo: Dana's title and meta win over the after builders area pattern (lib/after-builders-seo.js) for this page only.
+// galleryExtra: one real after photo (Dilvon booking 14555, an end of tenancy clean in east London) shown under the gallery pairs.
+// The London page gets a sentence linking to the new page, added to the end of its existing introAppend.
+const botTask162 = {
+  'after-builders-cleaning/merton': {
+    ownSeo: true,
+    title: 'After Builders Cleaning Merton & Wimbledon | SN Cleaning',
+    metaDescription: 'After builders cleaning in Merton, Wimbledon and Raynes Park after extensions or loft work. Fine dust and builder residue cleared properly. Get a quote.',
+    h1: 'After Builders Cleaning in Merton and Wimbledon',
+    quickAnswer: 'SN Cleaning Services delivers thorough after builders cleaning across Merton, Wimbledon, Raynes Park, Colliers Wood, Mitcham and Morden. Whether you have just finished a rear kitchen extension, a loft conversion or a full flat refurbishment in SW19, SW20, CR4 or SM4, our own trained, insured and DBS checked team clears fine plaster dust and builders residue properly.',
+    localHeading: 'Merton areas and postcodes we cover',
+    galleryExtra: [{
+      file: 'after-builders-cleaning-merton-wimbledon-finish.webp',
+      thumbnail: 'after-builders-cleaning-merton-wimbledon-finish-thumb.webp',
+      width: 1200, height: 1600, thumbWidth: 600, thumbHeight: 800,
+      alt: 'Freshly cleaned London home after specialist cleaning by SN Cleaning Services',
+      title: 'Hallway and wood floor after a clean by SN Cleaning Services in London',
+      caption: 'Thorough room by room finish from our own DBS checked London team',
+      location: 'London'
+    }]
+  }
+};
+for (const [key, v] of Object.entries(botTask162)) pages[key] = Object.assign(pages[key] || {}, v);
+{
+  const london = pages['after-builders-cleaning/london'];
+  const merton = 'In south west London, see our page on [after builders cleaning in Merton and Wimbledon](/after-builders-cleaning/merton/).';
+  london.introAppend = london.introAppend ? `${london.introAppend} ${merton}` : merton;
+}
 
 const shortMetas = require('./short-metas');
 for (const [key, metaDescription] of Object.entries(shortMetas)) {

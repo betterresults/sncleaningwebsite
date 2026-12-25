@@ -2087,11 +2087,12 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
     // The meta shown on the page; the Service schema uses the same text so it never
     // carries an older CMS meta (bare ratings were left there, daily run 19 Dec 2026).
     const shownMeta = fitMeta(abArea ? afterBuildersMeta(abArea) : patArea ? areaSeo.patternMeta(service.slug, patArea) : plainPlaceName((ov && ov.metaDescription) || page.meta_description || `${service.title} in ${place}.`), `${service.slug}/${page.slug}`);
-        const baGallery = baGalleryLib.forService(service.slug);
+        const baGallery = baGalleryLib.forService(service.slug, ov && ov.galleryExtra);
         return res.render('area-v2', {
       otherServicesNote: (ov && ov.otherServicesNote) || '',
       areasHeading: (ov && ov.areasHeading) || '',
       hideLocalHeading: !!(ov && ov.hideLocalHeading),
+      localHeading: (ov && ov.localHeading) || '',
       ...serviceOg(service.slug, (fullService && fullService.title) || service.title),
       jobVideos: areaJobVideos,
       baGallery,
