@@ -2,10 +2,10 @@
 // Page: /deposit-deduction-risk-scanner/. Maths: public/js/deposit-deduction-risk-scanner.js.
 //
 // Home, bathroom and oven prices are read from data/eot-prices.js (the live end of
-// tenancy price list). The steam cleaning items below are the prices the live Dilvon
-// end of tenancy booking form shows in its "Steam Cleaning" step (it links to the
-// Carpet Cleaning category: carpet, upholstery and mattress services), checked in
-// Dilvon get_booking_forms_and_pricing on 25 Dec 2026. Change them only when Dilvon changes.
+// tenancy price list). The steam cleaning items below are read from the same file: they
+// are the end of tenancy tables in Dilvon (carpet, sofa and mattress cleaning added to an
+// end of tenancy clean), checked 26 Dec 2026 (Dana, bot task 207). They are not the
+// standalone carpet and mattress service prices. Change them only in data/eot-prices.js.
 //
 // Deposit scheme figures: each scheme stays separate. Never invent a deduction in pounds.
 
@@ -13,6 +13,9 @@ const eot = require('./eot-prices');
 
 const PUBLISHED = '2026-12-25';
 const PUBLISHED_LABEL = '25 December 2026';
+// Last real change: steam prices moved to the end of tenancy tables (bot task 207).
+const UPDATED = '2026-12-26';
+const UPDATED_LABEL = '26 December 2026';
 const PATH = '/deposit-deduction-risk-scanner/';
 
 // Layout appends " | SN Cleaning Services" (53 characters in total).
@@ -31,19 +34,29 @@ function gbp(n) {
   return '£' + (pennies / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function eotExtra(group, label) {
+  const g = eot.extras.find((x) => x.group === group);
+  const item = g && g.items.find((x) => x.label === label);
+  if (!item) throw new Error('End of tenancy price list has no ' + group + ': ' + label);
+  return item.price;
+}
+const CARPET = 'Carpet cleaning, added to your end of tenancy clean';
+const SOFA = 'Sofas and soft furnishings';
+const MATTRESS = 'Mattresses';
+
 const steam = {
   carpet: [
-    { key: 'carpet-single', label: 'Single bedroom carpet', price: 49 },
-    { key: 'carpet-double', label: 'Double bedroom carpet', price: 59 },
-    { key: 'carpet-living', label: 'Living room carpet', price: 89 }
+    { key: 'carpet-single', label: 'Single bedroom carpet', price: eotExtra(CARPET, 'Single bedroom') },
+    { key: 'carpet-double', label: 'Double bedroom carpet', price: eotExtra(CARPET, 'Double bedroom') },
+    { key: 'carpet-living', label: 'Living room carpet', price: eotExtra(CARPET, 'Living room') }
   ],
   sofa: [
-    { key: 'sofa-2', label: '2 seater sofa', price: 69 },
-    { key: 'sofa-3', label: '3 seater sofa', price: 89 }
+    { key: 'sofa-2', label: '2 seater sofa', price: eotExtra(SOFA, '2 seater sofa') },
+    { key: 'sofa-3', label: '3 seater sofa', price: eotExtra(SOFA, '3 seater sofa') }
   ],
   mattress: [
-    { key: 'mattress-single', label: 'Single mattress, one side', price: 39 },
-    { key: 'mattress-double', label: 'Double mattress, one side', price: 59 }
+    { key: 'mattress-single', label: 'Single mattress, one side', price: eotExtra(MATTRESS, 'Single') },
+    { key: 'mattress-double', label: 'Double mattress, one side', price: eotExtra(MATTRESS, 'Double') }
   ]
 };
 
@@ -234,7 +247,7 @@ const copyToCheck = JSON.stringify({ H1, HERO_LINE, META_DESCRIPTION, rooms, RIS
 const bad = copyToCheck.match(/.{20}([A-Za-z]-[A-Za-z]|[\u2013\u2014]|[A-Za-z]\/[A-Za-z]).{20}/); if (bad) throw new Error('Scanner copy has a hyphen, dash or slash: ' + bad[0]);
 
 module.exports = {
-  PUBLISHED, PUBLISHED_LABEL, PATH, TITLE, H1, META_DESCRIPTION, HERO_LINE,
+  PUBLISHED, PUBLISHED_LABEL, UPDATED, UPDATED_LABEL, PATH, TITLE, H1, META_DESCRIPTION, HERO_LINE,
   STATS_LINE, HONESTY_LINE, CHARGES_NOTE, GUARANTEE, trust, disputes, checks, guarantee, faqs,
   gbp, catalogue, DEFAULT_STATE
 };

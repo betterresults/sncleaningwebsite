@@ -1547,7 +1547,7 @@ app.get('/deposit-deduction-risk-scanner', (req, res) => {
     initial: depositScannerEngine.estimate(depositScanner.DEFAULT_STATE, catalogue),
     breadcrumbs,
     designV2: true,
-    webPageDateModified: depositScanner.PUBLISHED,
+    webPageDateModified: depositScanner.UPDATED,
     hideUpdated: true,
     structuredData: [
       ...res.locals.structuredData,
@@ -1557,7 +1557,7 @@ app.get('/deposit-deduction-risk-scanner', (req, res) => {
         name: depositScanner.H1,
         description: depositScanner.META_DESCRIPTION,
         url: depositScanner.PATH,
-        date: depositScanner.PUBLISHED,
+        date: depositScanner.UPDATED,
         applicationCategory: 'UtilityApplication'
       })
     ].filter(Boolean)
