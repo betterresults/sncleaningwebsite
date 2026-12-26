@@ -139,7 +139,8 @@ const disputes = {
       stat: '53%',
       caption: 'of TDS Insured disputes featured cleaning',
       facts: ['63% of TDS Custodial disputes featured cleaning', 'Cleaning was the top cause of disputes', 'Formal adjudications took an average of 17 days'],
-      url: ''
+      url: 'https://www.tenancydepositscheme.com/article/TDS-Annual-Review-2025-26-Protecting-2-7-billion-in-tenancy-deposits-and-raising-standards-across-the-UK',
+      sourceName: 'TDS Annual Review 2025 to 2026'
     },
     {
       id: 'dps',
