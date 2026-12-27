@@ -242,6 +242,45 @@
       });
     }
     update();
+    liftChat(doc);
+  }
+
+  /* Phones (bot task 207, Dana): the floating Chat button must never sit on the
+     price bar or its "See result" link. While the two would meet, the button
+     moves up just past the bar's top edge; otherwise it stays where it was. */
+  function liftChat(doc) {
+    var win = doc.defaultView;
+    var bar = doc.querySelector('.drs-summary');
+    var chat = doc.getElementById('snc');
+    if (!win || !bar || !chat || !win.matchMedia) return;
+    var phone = win.matchMedia('(max-width: 959px)');
+    var lift = 0;
+    var queued = false;
+    function measure() {
+      queued = false;
+      var next = 0;
+      if (phone.matches && bar.offsetParent) {
+        var b = bar.getBoundingClientRect();
+        var c = chat.getBoundingClientRect();
+        var restBottom = c.bottom + lift;
+        var restTop = c.top + lift;
+        if (b.top < restBottom + 12 && b.bottom > restTop - 12 && b.right > c.left) {
+          next = Math.ceil(restBottom - b.top + 12);
+        }
+      }
+      if (next !== lift) {
+        lift = next;
+        chat.style.translate = lift ? '0 ' + (-lift) + 'px' : '';
+      }
+    }
+    function queue() {
+      if (queued) return;
+      queued = true;
+      win.requestAnimationFrame(measure);
+    }
+    win.addEventListener('scroll', queue, { passive: true });
+    win.addEventListener('resize', queue);
+    measure();
   }
 
   return { estimate: estimate, mount: mount, money: money };
