@@ -1080,4 +1080,46 @@ Object.assign(pages['after-builders-cleaning/richmond'] = pages['after-builders-
   }
 });
 
+
+// Mike the Marketing Manager, weekly plan 28 Dec 2026, task 5: "deep cleaning brentwood" plus two cannibalisation fixes.
+// Brentwood: ownSeo (wins over the deep house cleaning area pattern), H1 and a scopeBlock answer under the hero.
+// Prices from data/prices.js (from £27 per hour) and the Dilvon Deep Cleaning form (empty homes priced by size from £179).
+// Basildon and Brent: one contextual link each to the page that should own the query
+// ("cleaners basildon" to domestic, "end of tenancy cleaning brent" to end of tenancy). editedOn: the page's visible date.
+Object.assign(pages['deep-house-cleaning/essex/brentwood'] = pages['deep-house-cleaning/essex/brentwood'] || {}, {
+  ownSeo: true,
+  title: 'Deep Cleaning Brentwood, Essex | 5 Star Rated',
+  metaDescription: 'Deep cleaning in Brentwood, Shenfield, Warley and Hutton (CM13, CM14, CM15). Our own DBS checked team based in Brentwood. Urgent cleans. Get a quote.',
+  h1: 'Deep Cleaning in Brentwood, Essex',
+  leadFirst: 'SN Cleaning Services provides deep cleaning in Brentwood, Shenfield and Hutton from £27 an hour.',
+  leadKeepOriginal: false,
+  editedOn: '2026-12-28',
+  scopeBlock: {
+    heading: 'What our deep cleaning covers in Brentwood',
+    answer: 'SN Cleaning Services does one off deep cleans in Brentwood town centre, Shenfield, Warley, Hutton, Pilgrims Hatch and Ingrave, across CM13, CM14 and CM15. Our office is on Shenfield Road, so our own trained, DBS checked cleaners are close by, and they work through every room to reach the places a weekly tidy skips.',
+    listHeading: 'What a deep clean gets to',
+    points: [
+      'Behind and under furniture, with small pieces moved and put back',
+      'Under the sofa and the cushions',
+      'Skirting boards, door frames and light switches',
+      'Grout, and limescale on taps, tiles and shower screens',
+      'Grease on the hob, extractor, splashback and cupboard fronts'
+    ],
+    priceHeading: 'How the price works',
+    price: [
+      'For a home you live in, deep cleaning is booked by the hour, from £27 per hour.',
+      'An empty property is priced by its size instead, from £179.',
+      'Get a Free Quote at the top of the page shows the exact price for your home.'
+    ]
+  }
+});
+Object.assign(pages['deep-house-cleaning/basildon'] = pages['deep-house-cleaning/basildon'] || {}, {
+  introAppend: 'Looking for regular weekly or fortnightly home cleaners instead? See our [domestic cleaning in Basildon](/domestic-cleaning/basildon/) page.',
+  editedOn: '2026-12-28'
+});
+Object.assign(pages['deep-house-cleaning/brent'] = pages['deep-house-cleaning/brent'] || {}, {
+  introAppend: 'Moving out of a rented home? Book our [end of tenancy cleaning in Brent](/end-of-tenancy-cleaning/brent/) for a full check out clean against your inventory.',
+  editedOn: '2026-12-28'
+});
+
 module.exports = { pages, nearbyFirst, contentExtras };
