@@ -957,4 +957,34 @@ for (const [key, metaDescription] of Object.entries(shortMetas)) {
   if (!pages[key].metaDescription || pages[key].metaDescription.length > 155) pages[key].metaDescription = metaDescription;
 }
 
+// Mike the Marketing Manager, weekly plan 28 Dec 2026, task 3: "deep cleaning kensington" (position 18.7).
+// ownSeo: this title and meta win over the deep house cleaning area pattern for this page only.
+// scopeBlock: the direct answer block shown right under the hero (views/area-v2.ejs). editedOn: the page's visible date.
+// Prices from data/prices.js (from £27 per hour) and the Dilvon Deep Cleaning form (3 hour minimum when occupied, empty homes priced by size from £179).
+Object.assign(pages['deep-house-cleaning/kensington-and-chelsea'] = pages['deep-house-cleaning/kensington-and-chelsea'] || {}, {
+  ownSeo: true,
+  title: 'Deep Cleaning Kensington and Chelsea | Every Corner Done',
+  metaDescription: 'Deep cleaning in Kensington, South Kensington and Chelsea (SW7, SW3, W8, W11). Our own DBS checked team tackles grease, limescale and corners. Book now.',
+  h1: 'Deep Cleaning in Kensington and Chelsea',
+  editedOn: '2026-12-28',
+  scopeBlock: {
+    heading: 'What our deep cleaning covers in Kensington and Chelsea',
+    answer: "SN Cleaning Services deep cleans mansion flats, stucco townhouses and mews homes across Kensington, South Kensington, Chelsea, Knightsbridge, Earl's Court and Notting Hill, in SW7, SW3, SW5, W8 and W11. Our own trained, DBS checked team works through every room and gets to the places a regular clean leaves for another day.",
+    listHeading: 'What a regular clean usually leaves behind',
+    points: [
+      'Under the sofa and the cushions, with small furniture moved and put back',
+      'Behind and on top of the radiators',
+      'Skirting boards, door frames and light switches',
+      'Grout, and limescale on taps, tiles and shower screens',
+      'Grease on the hob, extractor, splashback and cupboard fronts'
+    ],
+    priceHeading: 'How the price works',
+    price: [
+      'For a home you live in, deep cleaning is booked by the hour, from £27 per hour with a 3 hour minimum.',
+      'An empty property is priced by its size instead, from £179.',
+      'Get a Free Quote at the top of the page shows the exact price for your home.'
+    ]
+  }
+});
+
 module.exports = { pages, nearbyFirst, contentExtras };

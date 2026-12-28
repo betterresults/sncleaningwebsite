@@ -412,9 +412,10 @@ function aiPageDates(published) {
 function recordedDate(value) {
   return pageDates.recordedDate(value);
 }
-function areaPageDates(page) {
+function areaPageDates(page, editedOn) {
   const published = recordedDate(page && page.created_at);
-  const modified = pageDates.areaContentDate(page && page.updated_at, page && page.services && page.services.slug);
+  // editedOn: the day a code override (data/seo-overrides.js) last changed this page's text.
+  const modified = pageDates.laterDay(pageDates.areaContentDate(page && page.updated_at, page && page.services && page.services.slug), editedOn || null);
   const out = {};
   if (published) out.webPageDatePublished = published;
   if (modified) out.webPageDateModified = modified;
@@ -2232,11 +2233,12 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
       localHeading: (ov && ov.localHeading) || '',
       faqHeading: (ov && ov.faqHeading) || '',
       ctaHeading: (ov && ov.ctaHeading) || '',
+      scopeBlock: (ov && ov.scopeBlock) || null,
       ...serviceOg(service.slug, (fullService && fullService.title) || service.title),
       jobVideos: areaJobVideos,
       baGallery,
       recentCleans,
-      ...areaPageDates(page),
+      ...areaPageDates(page, ov && ov.editedOn),
       mapLink,
       mapCopy,
       mini,

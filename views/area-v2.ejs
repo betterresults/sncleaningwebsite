@@ -76,6 +76,28 @@
 <%- include('partials/trust-strip') %>
 </section>
 
+<!-- ============ SCOPE ANSWER (data/seo-overrides.js scopeBlock) ============ -->
+<% if (typeof scopeBlock !== 'undefined' && scopeBlock) { %>
+<section class="h-section h-white">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title"><%= scopeBlock.heading %></h2>
+      <p class="s-intro"><%= scopeBlock.answer %></p>
+    </div>
+    <div class="s-rooms">
+      <article class="s-room">
+        <div class="s-room-head"><h3><%= scopeBlock.listHeading %></h3></div>
+        <ul><% scopeBlock.points.forEach(function (pt) { %><li><%= pt %></li><% }); %></ul>
+      </article>
+      <article class="s-room">
+        <div class="s-room-head"><h3><%= scopeBlock.priceHeading %></h3></div>
+        <% scopeBlock.price.forEach(function (line) { %><p><%= line %></p><% }); %>
+      </article>
+    </div>
+  </div>
+</section>
+<% } %>
+
 <!-- ============ BENEFITS ============ -->
 <section class="h-section h-sand">
   <div class="h-wrap s-often">
