@@ -331,6 +331,96 @@ const seed = [
 <p>Our end of tenancy clean covers your whole home, including the kitchen, oven and bathrooms. Your price is based on what your home has, like the number of bedrooms and bathrooms and your oven type, so you only pay for what you actually have. You can see every property size on our <a href="/end-of-tenancy-cleaning/prices/">end of tenancy cleaning prices</a> page.</p>
 <p>Every clean comes with our deposit back guarantee for the cleaning you booked. Read more about <a href="/end-of-tenancy-cleaning/">end of tenancy cleaning in London and Essex</a>, or see the local pages for <a href="/end-of-tenancy-cleaning/london/">end of tenancy cleaning in London</a>, <a href="/end-of-tenancy-cleaning/romford/">end of tenancy cleaning in Romford</a> and <a href="/end-of-tenancy-cleaning/islington/">end of tenancy cleaning in Islington</a>. In south east London, where Peninsula flats with floor to ceiling glass and Victorian conversions with tired bathrooms are common at check out, see <a href="/end-of-tenancy-cleaning/greenwich/">end of tenancy cleaning in Greenwich</a>. For period flats and family houses in south west London, see <a href="/end-of-tenancy-cleaning/richmond/">end of tenancy cleaning in Richmond</a>.</p>
 `
+  },
+  {
+    // Cost guide from Mike's weekly plan (28 Dec 2026, task 7 of 7). Lives at the site root.
+    // Prices from data/prices.js and the Dilvon Deep Cleaning form: from £27 an hour with a
+    // 3 hour minimum when the home is lived in, empty homes priced by size from £179.
+    // No room, bedroom, oven or extras prices. The FAQs below are shown on the page and are
+    // the FAQPage schema, so both always match. <!--mid-cta--> places the quote box.
+    slug: 'how-much-does-a-deep-clean-cost',
+    legacy_root: true,
+    title: 'How much does a deep house clean cost in London and Essex?',
+    excerpt: 'How SN Cleaning Services prices a deep clean: by the hour for a home you live in, by property size for an empty one, and what changes the total.',
+    meta_title: 'How Much Does a Deep Clean Cost? | SN Cleaning Services',
+    meta_description: 'Understand how deep house cleaning is priced in London and Essex: hourly rates for lived in homes, empty property quotes and what affects total cost.',
+    cover_image: '/images/deep-cleaning-gallery/deep-cleaning-southwark-cooker-hood-after.webp',
+    cover_width: 1440,
+    cover_height: 1920,
+    cover_alt: 'Stainless steel cooker hood with clean mesh filters after a deep clean by SN Cleaning Services in Southwark, London.',
+    published: true,
+    published_at: '2026-12-28T10:00:00.000Z',
+    updated_at: '2026-12-28T10:00:00.000Z',
+    book_slug: 'deep-house-cleaning',
+    mid_cta_text: 'Want your own figure? Tell the booking form whether the home is lived in or empty, then choose your hours or your property size, and you see the price before you confirm.',
+    cta_text: 'Ready for a proper reset? Get your deep cleaning price in a couple of minutes in the booking form, and see it before you confirm.',
+    faqs_heading: 'Common questions about deep cleaning prices',
+    faqs: [
+      {
+        question: 'Is there a minimum booking for a deep clean?',
+        answer: 'Yes. When the home is lived in, a deep clean is booked by the hour with a 3 hour minimum, and you add time in half hour steps. When the property is empty, there are no hours to choose: the price comes from the property size, from £179.'
+      },
+      {
+        question: 'Do I need to supply cleaning products or equipment?',
+        answer: 'No products are needed. Professional products come with every deep clean, including our own Limescale Remover. On an hourly clean in a lived in home, you provide a vacuum and mop, or we bring them on request. On an empty property clean, the team brings the equipment too.'
+      },
+      {
+        question: 'Can I add the oven to a deep clean?',
+        answer: 'Yes. Inside the oven is cleaned on a deep clean when you add it in the booking form, where you choose your oven type. The form adds it to your price before you confirm.'
+      },
+      {
+        question: 'Does a deep clean cost more at short notice or on a Sunday?',
+        answer: 'Yes. Urgent cleans and Sunday cleans carry an extra booking fee, which the booking form shows before you confirm. We do urgent cleans when a team is free.'
+      },
+      {
+        question: 'What if something is missed on my deep clean?',
+        answer: 'Tell us within 24 hours, through your account or on WhatsApp, ideally with a photo. A cleaner comes back and puts it right at no extra cost.'
+      }
+    ],
+    content: `
+<p>A deep clean with SN Cleaning Services costs from £27 per hour, per cleaner, when the home is lived in. You book it by the hour, with a 3 hour minimum. An empty property is priced by its size instead, from £179. The booking form works out your exact price from your answers, and you see it before you confirm.</p>
+<p>There is no single figure for every home, because two homes with the same number of bedrooms can need very different amounts of work. A home you live in is priced by the hours it needs, and an empty one by its size and layout.</p>
+
+<h2>How much does a deep clean cost for a home you live in?</h2>
+<p>A deep clean of a lived in home costs from £27 per hour, per cleaner, with a 3 hour minimum. You choose how many hours you need in the booking form, in half hour steps, and the price follows the time you book. This is the most common way people book our <a href="/deep-house-cleaning/">deep house cleaning</a>.</p>
+<p>Hourly works best when you live in the home, because the job depends on how much stuff is in the rooms and how long it has been since the last proper clean. Professional products are always included. Hourly cleans are usually done by one cleaner who travels by public transport, so you provide a vacuum and mop, or we bring them on request. A longer job can have more than one cleaner working together, so the same hours get done sooner.</p>
+
+<h2>How much does a deep clean cost for an empty property?</h2>
+<p>An empty property is quoted by its size, from £179, rather than by the hour. In the booking form you choose a flat or a house, the number of bedrooms and bathrooms, whether it is unfurnished, part furnished or furnished, and any extra rooms. The form then shows your price.</p>
+<p>Because the team travels by car to an empty property clean, the vacuum, mop and other equipment are included as well as the products. If the home is between tenants, compare this with our <a href="/end-of-tenancy-cleaning/">end of tenancy cleaning</a>, which follows the letting agent's checklist.</p>
+
+<h2>Why is there no single price for a deep clean?</h2>
+<p>The time a deep clean takes sets the price, and two things decide the time: the size and layout of the home, and its condition.</p>
+<ul>
+<li>A house costs more than a flat with the same number of bedrooms, because of the stairs and landings, and because houses are usually a bit bigger.</li>
+<li>Kitchen grease on the extractor, the tiles and the tops of the units takes longer to lift than everyday dust.</li>
+<li>Limescale on taps, shower screens and around the plughole needs a proper descaler and time to work.</li>
+<li>Inside the kitchen cupboards, drawers and the fridge are slower when they are full and have to be emptied first.</li>
+<li>Inside the oven is cleaned when you add it in the booking form, where you choose your oven type.</li>
+<li>Pets in the home mean more hair on floors, sofas and skirting boards. The booking form asks about them.</li>
+</ul>
+<p>Our <a href="/deep-cleaning-checklist/">deep cleaning checklist</a> shows every task room by room, which helps you decide what matters most in your home.</p>
+<!--mid-cta-->
+
+<h2>Does a deep clean cost more in London than in Essex?</h2>
+<p>No. SN Cleaning Services charges the same prices in London and Essex. Two charges are added on top, and only when they apply: the London Congestion Charge, when the home is inside the zone, and parking fees where there is no free parking. In Essex we can usually find free parking.</p>
+<p>The day you book can change the total too. Urgent cleans and Sunday cleans carry an extra booking fee, and the booking form shows it before you confirm. See <a href="/deep-house-cleaning/london/">deep cleaning in London</a> or <a href="/deep-house-cleaning/essex/">deep cleaning in Essex</a> for the areas we cover.</p>
+
+<h2>What do you get for the price of a deep clean?</h2>
+<p>Every deep clean is done by SN Cleaning Services' own trained, insured and DBS checked cleaners, never subcontractors. They bring professional products, including our own Limescale Remover, so grease and limescale actually come off.</p>
+<p>A deep clean goes further than a regular visit. Our cleaners do the bits you would normally have to point out:</p>
+<ul>
+<li>Under the sofa and the sofa cushions.</li>
+<li>Behind and under small furniture, which they move to clean.</li>
+<li>Under rugs.</li>
+<li>Skirting boards, door frames, switches and sockets.</li>
+<li>Tiles and grout in the kitchen and bathroom.</li>
+</ul>
+<p>If anything isn't right, tell us within 24 hours and a cleaner comes back to put it right at no extra cost.</p>
+
+<h2>How long does a deep clean take?</h2>
+<p>A deep clean of a lived in home takes at least 3 hours, and most homes need longer. More bedrooms and bathrooms take longer, and so does a home that hasn't had a proper clean for a while. Our <a href="/house-cleaning-time-calculator/">house cleaning time calculator</a> gives you a guide to the hours to book.</p>
+`
   }
 ];
 
