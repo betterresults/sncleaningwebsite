@@ -987,4 +987,36 @@ Object.assign(pages['deep-house-cleaning/kensington-and-chelsea'] = pages['deep-
   }
 });
 
+// Mike the Marketing Manager, weekly plan 28 Dec 2026, task 1: "after builders cleaning hammersmith" (position 6.5, 0 clicks).
+// ownSeo: this title and meta win over the after builders area pattern (lib/after-builders-seo.js) for this page only.
+// scopeBlock: the direct answer block under the hero (views/area-v2.ejs). editedOn: the page's visible date.
+// Price: the one from price in data/prices.js; the exact price comes from the Dilvon form.
+Object.assign(pages['after-builders-cleaning/hammersmith-and-fulham'] = pages['after-builders-cleaning/hammersmith-and-fulham'] || {}, {
+  ownSeo: true,
+  title: 'After Builders Cleaning Hammersmith | Dust and Paint Cleared',
+  metaDescription: 'After builders cleaning in Hammersmith and Fulham (W6, SW6, W12, W14). Our own DBS checked team clears plaster dust and paint. Urgent cleans available.',
+  h1: 'After Builders Cleaning in Hammersmith and Fulham',
+  leadFirst: 'SN Cleaning Services provides after builders cleaning in Hammersmith and Fulham from £179.',
+  leadKeepOriginal: false,
+  editedOn: '2026-12-28',
+  scopeBlock: {
+    heading: 'What our after builders clean covers in Hammersmith and Fulham',
+    answer: "SN Cleaning Services cleans up after building work in Victorian terraces, mansion flats and homes with a new loft extension across Hammersmith, Fulham, Brook Green, Shepherd's Bush and Parsons Green, in W6, SW6, W12 and W14. Our own trained, insured and DBS checked team clears the fine dust from every room it reached, not only the rooms the builders worked in.",
+    listHeading: 'What the builders usually leave behind',
+    points: [
+      'Fine plaster dust on ledges, sills and every surface, from the ceiling down',
+      'Paint spots on glass, floors and fittings',
+      'Grout haze on new tiles',
+      'Dust along skirting boards and door frames',
+      'Dust inside cupboards and drawers, where it settles even with the doors shut'
+    ],
+    priceHeading: 'How the price works',
+    price: [
+      'After builders cleaning starts from £179.',
+      'Your price depends on the size of the home and the work that was done.',
+      'Get a Free Quote at the top of the page shows the exact price for your home.'
+    ]
+  }
+});
+
 module.exports = { pages, nearbyFirst, contentExtras };
