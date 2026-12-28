@@ -1019,4 +1019,35 @@ Object.assign(pages['after-builders-cleaning/hammersmith-and-fulham'] = pages['a
   }
 });
 
+// Mike the Marketing Manager, weekly plan 28 Dec 2026, task 4: "deep cleaning services enfield" (40 impressions, position 21.9).
+// ownSeo: this title and meta win over the deep cleaning area pattern for this page only. scopeBlock: the direct answer
+// block under the hero. editedOn: the page's visible date. Prices: data/prices.js and the Dilvon deep cleaning form
+// (3 hour minimum on the hourly form; empty properties from £179 on the property based form).
+Object.assign(pages['deep-house-cleaning/enfield'] = pages['deep-house-cleaning/enfield'] || {}, {
+  ownSeo: true,
+  title: 'Deep Cleaning Services Enfield | 5 Star Rated',
+  metaDescription: 'Deep cleaning services in Enfield, Winchmore Hill, Southgate and Palmers Green (EN1, EN2, N21). Own DBS checked team, urgent cleans. Get a quote.',
+  h1: 'Deep Cleaning Services in Enfield',
+  leadFirst: 'SN Cleaning Services provides deep cleaning services in Enfield, covering homes from EN1 to N21.',
+  editedOn: '2026-12-28',
+  scopeBlock: {
+    heading: 'What is included in our Enfield deep clean',
+    answer: 'SN Cleaning Services deep cleans flats and houses in Enfield Town, Winchmore Hill, Southgate, Palmers Green, Oakwood and Bush Hill Park, across EN1, EN2, EN3, N13, N14 and N21. Our own trained, DBS checked team works through your home from top to bottom and does the bits you would normally have to point out.',
+    listHeading: 'Room by room',
+    points: [
+      'Kitchen degreased: hob, extractor, splashback and cupboard fronts',
+      'Bathroom descaled: taps, tiles, grout and the shower screen',
+      'Skirting boards, door frames and light switches washed',
+      'Internal windowsills and glass wiped clean',
+      'Behind furniture and under the sofa, with small furniture moved and put back'
+    ],
+    priceHeading: 'How the price works',
+    price: [
+      'For a home you live in, deep cleaning is booked by the hour, from £27 per hour with a 3 hour minimum.',
+      'An empty property is priced by its size instead, from £179.',
+      'Get a Free Quote at the top of the page shows the exact price for your home.'
+    ]
+  }
+});
+
 module.exports = { pages, nearbyFirst, contentExtras };
