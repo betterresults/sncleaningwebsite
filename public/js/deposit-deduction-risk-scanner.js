@@ -246,31 +246,50 @@
   }
 
   /* Phones (bot task 207, Dana): the floating Chat button must never sit on the
-     price bar or its "See result" link. While the two would meet, the button
-     moves up just past the bar's top edge; otherwise it stays where it was. */
+     price bar, the scanner options or the result buttons (WhatsApp share, copy).
+     While the button's resting spot is over the scanner (form and result), it
+     fades out of the way; the call button in the header stays. Above the
+     scanner, while it would meet the price bar, it moves up just past the bar's
+     top edge. An open chat menu is never hidden. */
   function liftChat(doc) {
     var win = doc.defaultView;
     var bar = doc.querySelector('.drs-summary');
     var chat = doc.getElementById('snc');
+    var fab = doc.getElementById('snc-fab');
+    var zones = [doc.getElementById('drs-form'), doc.getElementById('drs-results')].filter(Boolean);
     if (!win || !bar || !chat || !win.matchMedia) return;
     var phone = win.matchMedia('(max-width: 959px)');
     var lift = 0;
+    var aside = false;
     var queued = false;
+    function meets(a, top, bottom, gap) {
+      return a.top < bottom + gap && a.bottom > top - gap && a.right > 0 && a.width > 0;
+    }
     function measure() {
       queued = false;
       var next = 0;
-      if (phone.matches && bar.offsetParent) {
-        var b = bar.getBoundingClientRect();
+      var hide = false;
+      if (phone.matches) {
         var c = chat.getBoundingClientRect();
-        var restBottom = c.bottom + lift;
         var restTop = c.top + lift;
-        if (b.top < restBottom + 12 && b.bottom > restTop - 12 && b.right > c.left) {
-          next = Math.ceil(restBottom - b.top + 12);
+        var restBottom = c.bottom + lift;
+        var open = fab && fab.getAttribute('aria-expanded') === 'true';
+        hide = !open && zones.some(function (z) { return meets(z.getBoundingClientRect(), restTop, restBottom, 8); });
+        if (!hide && bar.offsetParent) {
+          var b = bar.getBoundingClientRect();
+          if (b.top < restBottom + 12 && b.bottom > restTop - 12 && b.right > c.left) {
+            next = Math.ceil(restBottom - b.top + 12);
+          }
         }
       }
       if (next !== lift) {
         lift = next;
         chat.style.translate = lift ? '0 ' + (-lift) + 'px' : '';
+      }
+      if (hide !== aside) {
+        aside = hide;
+        chat.classList.toggle('snc--aside', hide);
+        if (hide) chat.setAttribute('inert', ''); else chat.removeAttribute('inert');
       }
     }
     function queue() {
@@ -280,6 +299,15 @@
     }
     win.addEventListener('scroll', queue, { passive: true });
     win.addEventListener('resize', queue);
+    win.addEventListener('load', queue);
+    doc.addEventListener('click', queue);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(queue);
+    if (win.ResizeObserver) {
+      var ro = new win.ResizeObserver(queue);
+      ro.observe(doc.body);
+      ro.observe(bar);
+    }
+    if (phone.addEventListener) phone.addEventListener('change', queue);
     measure();
   }
 

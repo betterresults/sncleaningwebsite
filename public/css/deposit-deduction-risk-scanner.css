@@ -103,3 +103,8 @@
 @media (prefers-reduced-motion: reduce) {
   .drs-area, .drs-area-box, .drs-badge, .drs-share-btn { transition: none; }
 }
+
+/* Chat button steps aside while it would sit on the scanner (phones, bot task 207). */
+.snc { transition: opacity .2s ease, visibility 0s linear 0s; }
+.snc.snc--aside { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility 0s linear .2s; }
+@media (prefers-reduced-motion: reduce) { .snc, .snc.snc--aside { transition: none; } }
