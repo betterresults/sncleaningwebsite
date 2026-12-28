@@ -1,0 +1,32 @@
+/* How long does a deep clean take. Builds on deep-cleaning-checklist.css (.dcc tokens). */
+.dct-answer p:first-child { font-size: clamp(1.06rem, 1.6vw, 1.2rem); color: var(--ink); }
+.dct-table-wrap { margin: 18px 0 8px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+.dct-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.dct-table th, .dct-table td { padding: 14px 16px; text-align: left; border-top: 1px solid var(--line); vertical-align: baseline; }
+.dct-table thead th { border-top: 0; background: var(--sand); color: var(--ink); font-weight: 600; font-size: .95rem; }
+.dct-table tbody th { color: var(--ink); font-weight: 600; }
+.dct-num { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); margin-right: 4px; }
+.dct-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 28px; padding: 20px 22px; border-radius: var(--r); background: var(--deep); color: #fff; }
+.dct-cta p { margin: 0; color: #fff; max-width: 52ch; line-height: 1.5; }
+.dct-cta .h-btn { flex: 0 0 auto; }
+.dct-cta--end { margin-top: 32px; }
+.dct-adds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; }
+.dct-add { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.dct-add dt { font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+.dct-add dd { margin: 0; line-height: 1.6; }
+.dct-team { margin: 18px 0 18px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--sand); }
+.dct-team figcaption { font-weight: 600; color: var(--ink); margin: 0 0 12px; }
+.dct-team ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.dct-team li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.dct-who { font-weight: 600; color: var(--ink); }
+.dct-bar { display: block; height: 12px; border-radius: 999px; background: var(--primary); width: calc(var(--h) / 6 * 100%); }
+.dct-clock { color: var(--muted); font-size: .95rem; white-space: nowrap; }
+.dct-gap { margin-top: 32px !important; }
+@media (max-width: 640px) {
+  .dct-adds { grid-template-columns: minmax(0, 1fr); }
+  .dct-table th, .dct-table td { padding: 12px 10px; font-size: .95rem; }
+  .dct-num { font-size: 1.15rem; display: block; }
+  .dct-team li { grid-template-columns: minmax(0, 1fr) auto; }
+  .dct-bar { grid-column: 1 / -1; grid-row: 2; }
+  .dct-cta .h-btn { width: 100%; text-align: center; }
+}

@@ -48,6 +48,7 @@ async function buildRoutes() {
     { url: '/airbnb-turnover-cleaning-checklist', out: 'airbnb-turnover-cleaning-checklist/index.html', sitemap: true, lastmod: day('/airbnb-turnover-cleaning-checklist') },
     { url: '/after-builders-cleaning-checklist', out: 'after-builders-cleaning-checklist/index.html', sitemap: true, lastmod: day('/after-builders-cleaning-checklist') },
     { url: '/deep-cleaning-checklist', out: 'deep-cleaning-checklist/index.html', sitemap: true, lastmod: day('/deep-cleaning-checklist') },
+    { url: '/how-long-does-a-deep-clean-take', out: 'how-long-does-a-deep-clean-take/index.html', sitemap: true, lastmod: day('/how-long-does-a-deep-clean-take') },
     { url: '/clean-home-report', out: 'clean-home-report/index.html', sitemap: true, lastmod: day('/clean-home-report') },
     { url: '/house-cleaning-time-calculator', out: 'house-cleaning-time-calculator/index.html', sitemap: true, lastmod: day('/house-cleaning-time-calculator') },
     { url: '/end-of-tenancy-cleaning-cost-calculator', out: 'end-of-tenancy-cleaning-cost-calculator/index.html', sitemap: true, lastmod: day('/end-of-tenancy-cleaning-cost-calculator') },

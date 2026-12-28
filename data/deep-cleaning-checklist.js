@@ -108,7 +108,7 @@ const whenToUse = {
 const body = [
   'We cover 32 London boroughs and 7 Essex areas. The clean is done by our own trained, insured, DBS checked team. We have been in business for 12 years and are rated 5.0 on Google. We bring our own limescale remover. We never send subcontractors.',
   'The reclean guarantee is a free return if the home is empty. For a lived in home it is a 24 hour reclean: report it within 24 hours and we come back at no extra cost.',
-  'This list is a one off deep or spring clean. A weekly or fortnightly home visit is a different clean: use the /domestic-cleaning-checklist/. If you are handing a rental back, use the /end-of-tenancy-cleaning-checklist/. If the builders have just finished, use the /after-builders-cleaning-checklist/. To see how long a regular, deep or end of tenancy clean may take, try the /house-cleaning-time-calculator/.'
+  'This list is a one off deep or spring clean. A weekly or fortnightly home visit is a different clean: use the /domestic-cleaning-checklist/. If you are handing a rental back, use the /end-of-tenancy-cleaning-checklist/. If the builders have just finished, use the /after-builders-cleaning-checklist/. To see how long a regular, deep or end of tenancy clean may take, try the /house-cleaning-time-calculator/. For typical hours by home size and team size, see /how-long-does-a-deep-clean-take/.'
 ];
 
 const faqs = [
@@ -141,6 +141,7 @@ if (faqs.length !== 5) {
 const nearYou = [
   ['Deep house cleaning in London and Essex', '/deep-house-cleaning/'],
   ['House cleaning time calculator', '/house-cleaning-time-calculator/'],
+  ['How long does a deep clean take?', '/how-long-does-a-deep-clean-take/'],
   ['Domestic cleaning checklist', '/domestic-cleaning-checklist/'],
   ['End of tenancy cleaning checklist', '/end-of-tenancy-cleaning-checklist/'],
   ['After builders cleaning checklist', '/after-builders-cleaning-checklist/']
@@ -151,7 +152,8 @@ const LINK_LABELS = {
   '/end-of-tenancy-cleaning-checklist/': 'end of tenancy cleaning checklist',
   '/after-builders-cleaning-checklist/': 'after builders cleaning checklist',
   '/house-cleaning-time-calculator/': 'house cleaning time calculator',
-  '/deep-house-cleaning/': 'deep house cleaning in London and Essex'
+  '/deep-house-cleaning/': 'deep house cleaning in London and Essex',
+  '/how-long-does-a-deep-clean-take/': 'how long a deep clean takes'
 };
 
 const copy = {

@@ -230,7 +230,8 @@ const CAPSULES = {
       'No VAT added'
     ],
     links: [
-      { href: '/deep-cleaning-checklist/', text: 'Deep cleaning checklist' }
+      { href: '/deep-cleaning-checklist/', text: 'Deep cleaning checklist' },
+      { href: '/how-long-does-a-deep-clean-take/', text: 'How long does a deep clean take?' }
     ]
   },
   'airbnb-cleaning': {

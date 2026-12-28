@@ -1739,6 +1739,39 @@ app.get('/deep-cleaning-checklist', (req, res) => {
   });
 });
 
+// Answer page: how long does a deep clean take. Static page, hours from the
+// time calculator engine (data/deep-clean-time.js). Registered before /:slug.
+const deepCleanTime = require('./data/deep-clean-time');
+
+app.get('/how-long-does-a-deep-clean-take', (req, res) => {
+  useDeepCleaningBooking(res);
+  const breadcrumbs = [
+    ...res.locals.breadcrumbs,
+    { name: 'Deep House Cleaning', url: '/deep-house-cleaning' },
+    { name: 'How long does a deep clean take?', url: deepCleanTime.PATH }
+  ];
+  res.render('deep-clean-time', {
+    title: deepCleanTime.TITLE,
+    metaDescription: deepCleanTime.META_DESCRIPTION,
+    page: deepCleanTime,
+    breadcrumbs,
+    designV2: true,
+    webPageDateModified: deepCleanTime.PUBLISHED,
+    hideUpdated: true,
+    structuredData: [
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      schema.buildChecklistArticle({
+        headline: deepCleanTime.H1,
+        description: deepCleanTime.META_DESCRIPTION,
+        url: deepCleanTime.PATH,
+        date: deepCleanTime.PUBLISHED
+      }),
+      schema.buildFaqPage(deepCleanTime.faqs.map((f) => ({ question: f.q, answer: f.a })))
+    ].filter(Boolean)
+  });
+});
+
 // Carpet, sofa and mattress cost calculator. Registered immediately before
 // /:slug so the flat URL is not treated as a service page. Static guide:
 // no Supabase query here. WebPage JSON-LD is added by the layout.

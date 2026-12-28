@@ -60,8 +60,8 @@
     "date": "2026-12-15"
   },
   "/deep-cleaning-checklist": {
-    "hash": "57c16a4618184a00b5d0",
-    "date": "2026-11-27"
+    "hash": "ef8949cee5de8e92879e",
+    "date": "2026-12-28"
   },
   "/deposit-deduction-risk-scanner": {
     "hash": "d7192fce8b897a00091d",
@@ -94,6 +94,10 @@
   "/house-cleaning-time-calculator": {
     "hash": "217c4e2324a8200b2f25",
     "date": "2026-11-26"
+  },
+  "/how-long-does-a-deep-clean-take": {
+    "hash": "4b162b42867d50a863aa",
+    "date": "2026-12-28"
   },
   "/legal": {
     "hash": "96d9bfc5cd12d38ab2dd",

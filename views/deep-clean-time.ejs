@@ -1,0 +1,108 @@
+<%# Answer page: how long does a deep clean take. Data: data/deep-clean-time.js. Shares the deep cleaning checklist styles (.dcc), plus public/css/deep-clean-time.css. designV2 is set on the route. %>
+<link rel="stylesheet" href="/css/deep-cleaning-checklist.css?v=<%= assetVersion %>" />
+<link rel="stylesheet" href="/css/deep-clean-time.css?v=<%= assetVersion %>" />
+<% const book = bookUrl('deep-house-cleaning'); %>
+<% function esc(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+} %>
+<% function withLinks(text) {
+  let html = esc(text).split(page.BOOK_TOKEN).join('<a href="' + book + '">booking form</a>');
+  Object.keys(page.LINK_LABELS).forEach(function (href) {
+    html = html.split(' ' + href).join(' <a href="' + href + '">' + esc(page.LINK_LABELS[href]) + '</a>');
+  });
+  return html;
+} %>
+<div class="dcc dct">
+
+<header class="dcc-hero"><div class="dcc-wrap">
+  <nav class="dcc-crumbs" aria-label="Breadcrumb">
+    <% breadcrumbs.forEach(function (c, i) { %>
+      <% if (i) { %><span aria-hidden="true">/</span><% } %>
+      <% if (i === breadcrumbs.length - 1) { %><span aria-current="page"><%= c.name %></span><% } else { %><a href="<%= c.url %>"><%= c.name %></a><% } %>
+    <% }); %>
+  </nav>
+  <h1><%= page.H1 %></h1>
+  <p class="dcc-byline">By <a href="/about/silvia-nedeva/">Silvia Nedeva</a>, SN Cleaning Services<span class="date-hidden" hidden> · Last updated <time datetime="<%= (typeof webPageDateModified !== 'undefined' && webPageDateModified) || page.PUBLISHED %>"><%= (typeof webPageDateModified !== 'undefined' && webPageDateModified) ? new Date(webPageDateModified).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : page.PUBLISHED_LABEL %></time></span></p>
+  <div class="dcc-prose dct-answer">
+    <% page.answer.forEach(function (paragraph) { %><p><%- withLinks(paragraph) %></p><% }); %>
+  </div>
+</div></header>
+
+<section class="dcc-band dcc-white" aria-labelledby="dct-table-h"><div class="dcc-wrap">
+  <h2 id="dct-table-h">How many hours does a deep clean take by home size?</h2>
+  <p class="dcc-prose"><%- withLinks(page.tableIntro) %></p>
+  <div class="dct-table-wrap">
+    <table class="dct-table">
+      <thead><tr><% page.tableHeads.forEach(function (h) { %><th scope="col"><%= h %></th><% }); %></tr></thead>
+      <tbody>
+        <% page.rows.forEach(function (r) { %>
+          <tr>
+            <th scope="row"><%= r.label %></th>
+            <td><span class="dct-num"><%= r.low %></span> cleaner hours</td>
+            <td><span class="dct-num"><%= r.high %></span> cleaner hours</td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <div class="dct-cta">
+    <p><%= page.ctaLine %></p>
+    <a class="h-btn h-btn--primary" href="<%= book %>">Get a Free Quote</a>
+  </div>
+</div></section>
+
+<section class="dcc-band dcc-sand" aria-labelledby="dct-adds-h"><div class="dcc-wrap">
+  <h2 id="dct-adds-h"><%= page.addsTime.h %></h2>
+  <p class="dcc-prose"><%= page.addsTime.lead %></p>
+  <dl class="dct-adds">
+    <% page.addsTime.items.forEach(function (it) { %>
+      <div class="dct-add"><dt><%= it[0] %></dt><dd><%= it[1] %></dd></div>
+    <% }); %>
+  </dl>
+</div></section>
+
+<section class="dcc-band dcc-white" aria-labelledby="dct-team-h"><div class="dcc-wrap">
+  <h2 id="dct-team-h"><%= page.team.h %></h2>
+  <p class="dcc-prose"><%= page.team.lead %></p>
+  <figure class="dct-team" aria-labelledby="dct-team-cap">
+    <figcaption id="dct-team-cap"><%= page.team.rowsCaption %></figcaption>
+    <ul>
+      <% page.team.rows.forEach(function (r) { %>
+        <li style="--h: <%= r.clock %>"><span class="dct-who"><%= r.who %></span><span class="dct-bar" aria-hidden="true"></span><span class="dct-clock"><%= r.clock %> hours on the clock</span></li>
+      <% }); %>
+    </ul>
+  </figure>
+  <p class="dcc-prose"><%= page.team.close %></p>
+</div></section>
+
+<section class="dcc-band dcc-sand" aria-labelledby="dct-est-h"><div class="dcc-wrap dcc-prose">
+  <h2 id="dct-est-h"><%= page.estimateYours.h %></h2>
+  <% page.estimateYours.paras.forEach(function (p) { %><p><%- withLinks(p) %></p><% }); %>
+  <h2 id="dct-area-h" class="dct-gap"><%= page.areas.h %></h2>
+  <% page.areas.paras.forEach(function (p) { %><p><%- withLinks(p) %></p><% }); %>
+</div></section>
+
+<section class="dcc-band dcc-white" aria-labelledby="dct-faq-h"><div class="dcc-wrap">
+  <h2 id="dct-faq-h">Deep clean time questions</h2>
+  <div class="h-faq">
+    <% page.faqs.forEach(function (item, i) { %>
+      <details class="h-faq-item"<%= i === 0 ? ' open' : '' %>>
+        <summary><h3><%= item.q %></h3><span class="h-faq-icon" aria-hidden="true"></span></summary>
+        <p><%- withLinks(item.a) %></p>
+      </details>
+    <% }); %>
+  </div>
+  <div class="dct-cta dct-cta--end">
+    <p>Ready to book your deep clean? Choose your hours and see the price before you confirm.</p>
+    <a class="h-btn h-btn--primary" href="<%= book %>">Get a Free Quote</a>
+  </div>
+  <div class="dcc-prose" style="margin-top:28px">
+    <%- include('partials/author-box') %>
+  </div>
+</div></section>
+
+</div>

@@ -10,6 +10,7 @@ const airbnbChecklist = require('./airbnb-turnover-checklist');
 const abChecklist = require('./after-builders-checklist');
 const deepChecklist = require('./deep-cleaning-checklist');
 const timeCalc = require('./house-cleaning-time-calculator');
+const deepCleanTime = require('./deep-clean-time');
 const eotCost = require('./end-of-tenancy-cleaning-cost-calculator');
 const carpetCost = require('./carpet-cleaning-cost-calculator');
 const depositScanner = require('./deposit-deduction-risk-scanner');
@@ -102,6 +103,7 @@ const DATES = {
   '/airbnb-turnover-cleaning-checklist': isoDay(airbnbChecklist.PUBLISHED),
   '/after-builders-cleaning-checklist': isoDay(abChecklist.PUBLISHED),
   '/deep-cleaning-checklist': isoDay(deepChecklist.PUBLISHED),
+  '/how-long-does-a-deep-clean-take': isoDay(deepCleanTime.PUBLISHED),
   '/clean-home-report': '2026-12-14',
   '/house-cleaning-time-calculator': isoDay(timeCalc.PUBLISHED),
   '/end-of-tenancy-cleaning-cost-calculator': isoDay(eotCost.PUBLISHED),
