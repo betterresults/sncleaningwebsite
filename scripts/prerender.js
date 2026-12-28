@@ -148,7 +148,8 @@ async function buildRoutes() {
       url: `/${p.services.slug}/${p.slug}`,
       out: `${p.services.slug}/${p.slug}/index.html`,
       sitemap: true,
-      lastmod: pageDates.areaContentDate(p.updated_at, p.services && p.services.slug)
+      lastmod: pageDates.laterDay(pageDates.areaContentDate(p.updated_at, p.services && p.services.slug),
+        ((require('../data/seo-overrides').pages[`${p.services.slug}/${p.slug}`]) || {}).editedOn)
     }));
 
   // Office and nursery cleaning now live on snclean.co.uk (301s in netlify.toml),

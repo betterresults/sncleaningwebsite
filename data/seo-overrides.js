@@ -1050,4 +1050,34 @@ Object.assign(pages['deep-house-cleaning/enfield'] = pages['deep-house-cleaning/
   }
 });
 
+// Weekly plan 28 Dec 2026, task 2 of 7: "after builders cleaning richmond" (position 9.4, 179 impressions, 0 clicks).
+// ownSeo: this title and meta win over the after builders area pattern and the older Richmond metas above, for this page only.
+// scopeBlock: the direct answer block under the hero (views/area-v2.ejs). editedOn: the page's visible date and sitemap lastmod.
+// Price: the one from price in data/prices.js; hourly booking for lived in homes as on /after-builders-cleaning/prices/.
+Object.assign(pages['after-builders-cleaning/richmond'] = pages['after-builders-cleaning/richmond'] || {}, {
+  ownSeo: true,
+  title: 'After Builders Cleaning Richmond | 5 Star Rated',
+  metaDescription: 'After builders cleaning in Richmond, Twickenham, Kew and Barnes (TW9, TW10). Our own DBS checked team clears plaster dust and paint. Get a free quote.',
+  h1: 'After Builders Cleaning in Richmond upon Thames',
+  editedOn: '2026-12-28',
+  scopeBlock: {
+    heading: 'How our after builders clean works in Richmond',
+    answer: 'SN Cleaning Services sends its own trained, insured and DBS checked cleaners in once the builders have gone. We clear the fine builders dust, paint splashes, adhesive and plaster residue left in period homes, kitchen extensions and loft conversions across Richmond, Kew, Barnes, Twickenham and Teddington, in TW9, TW10, TW1, TW11 and SW13.',
+    listHeading: 'What we clear after the work',
+    points: [
+      'Fine builders dust on every surface, from the ceiling down, lifted with HEPA filtered vacuums',
+      'Paint splashes on glass, floors and new fittings',
+      'Adhesive and sticker residue on new windows, tiles and units',
+      'Plaster residue along skirting boards, sills and door frames',
+      'Dust inside cupboards and drawers, where it settles even with the doors shut'
+    ],
+    priceHeading: 'How the price works',
+    price: [
+      'An empty property is priced by its size, from £179.',
+      'If you live in the home and only one room or area was done, you book our cleaners by the hour.',
+      'Get a Free Quote at the top of the page shows the exact price for your home.'
+    ]
+  }
+});
+
 module.exports = { pages, nearbyFirst, contentExtras };
