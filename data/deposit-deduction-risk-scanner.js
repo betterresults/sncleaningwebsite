@@ -14,8 +14,8 @@ const eot = require('./eot-prices');
 const PUBLISHED = '2026-12-25';
 const PUBLISHED_LABEL = '25 December 2026';
 // Last real change: steam prices moved to the end of tenancy tables (bot task 207).
-const UPDATED = '2026-12-26';
-const UPDATED_LABEL = '26 December 2026';
+const UPDATED = '2026-12-29';
+const UPDATED_LABEL = '29 December 2026';
 const PATH = '/deposit-deduction-risk-scanner/';
 
 // Layout appends " | SN Cleaning Services" (53 characters in total).

@@ -350,7 +350,7 @@ const seed = [
     cover_alt: 'Stainless steel cooker hood with clean mesh filters after a deep clean by SN Cleaning Services in Southwark, London.',
     published: true,
     published_at: '2026-12-28T10:00:00.000Z',
-    updated_at: '2026-12-28T10:00:00.000Z',
+    updated_at: '2026-12-29T09:00:00.000Z',
     book_slug: 'deep-house-cleaning',
     mid_cta_text: 'Want your own figure? Tell the booking form whether the home is lived in or empty, then choose your hours or your property size, and you see the price before you confirm.',
     cta_text: 'Ready for a proper reset? Get your deep cleaning price in a couple of minutes in the booking form, and see it before you confirm.',
@@ -358,7 +358,7 @@ const seed = [
     faqs: [
       {
         question: 'Is there a minimum booking for a deep clean?',
-        answer: 'Yes. When the home is lived in, a deep clean is booked by the hour with a 3 hour minimum, and you add time in half hour steps. When the property is empty, there are no hours to choose: the price comes from the property size, from £179.'
+        answer: 'Yes. When the home is lived in, a deep clean is booked by the hour with a 3 hour minimum (2 hours for a studio or small 1 bedroom flat), and you add time in half hour steps. When the property is empty, there are no hours to choose: the price comes from the property size, from £179.'
       },
       {
         question: 'Do I need to supply cleaning products or equipment?',
@@ -382,7 +382,7 @@ const seed = [
 <p>There is no single figure for every home, because two homes with the same number of bedrooms can need very different amounts of work. A home you live in is priced by the hours it needs, and an empty one by its size and layout.</p>
 
 <h2>How much does a deep clean cost for a home you live in?</h2>
-<p>A deep clean of a lived in home costs from £27 per hour, per cleaner, with a 3 hour minimum. You choose how many hours you need in the booking form, in half hour steps, and the price follows the time you book. This is the most common way people book our <a href="/deep-house-cleaning/">deep house cleaning</a>.</p>
+<p>A deep clean of a lived in home costs from £27 per hour, per cleaner, with a 3 hour minimum. A studio or small 1 bedroom flat can be booked for 2 hours. You choose how many hours you need in the booking form, in half hour steps, and the price follows the time you book. This is the most common way people book our <a href="/deep-house-cleaning/">deep house cleaning</a>.</p>
 <p>Hourly works best when you live in the home, because the job depends on how much stuff is in the rooms and how long it has been since the last proper clean. Professional products are always included. Hourly cleans are usually done by one cleaner who travels by public transport, so you provide a vacuum and mop, or we bring them on request. A longer job can have more than one cleaner working together, so the same hours get done sooner.</p>
 
 <h2>How much does a deep clean cost for an empty property?</h2>
@@ -419,7 +419,7 @@ const seed = [
 <p>If anything isn't right, tell us within 24 hours and a cleaner comes back to put it right at no extra cost.</p>
 
 <h2>How long does a deep clean take?</h2>
-<p>A deep clean of a lived in home takes at least 3 hours, and most homes need longer. More bedrooms and bathrooms take longer, and so does a home that hasn't had a proper clean for a while. Our <a href="/house-cleaning-time-calculator/">house cleaning time calculator</a> gives you a guide to the hours to book.</p>
+<p>A deep clean of a lived in home is booked for at least 3 hours, or 2 hours for a studio or small 1 bedroom flat, and most homes need longer. More bedrooms and bathrooms take longer, and so does a home that hasn't had a proper clean for a while. Our guide to <a href="/how-long-does-a-deep-clean-take/">how long a deep clean takes</a> explains the time by home size, and our <a href="/house-cleaning-time-calculator/">house cleaning time calculator</a> gives you a guide to the hours to book.</p>
 `
   }
 ];
