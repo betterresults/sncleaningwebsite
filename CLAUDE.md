@@ -1,5 +1,13 @@
 # Notes for Claude
 
+## No new pages until Silvia says to restart (Silvia, 29 Dec 2026)
+
+This wins over every other rule here, including the bot task rules below. Every session (typed, scheduled or started by a bot) follows it.
+1. Create no new pages of any kind: no area pages, service pages, prices pages, questions pages, blog posts, case studies, calculators, checklists or guides, and no new rows in area_pages or coverage_regions.
+2. A bot task (Dana or any other bot) that asks for a new page is not built. Set it to 'rejected' with the reason "New pages paused by Silvia on 29 Dec 2026", and reply to the bot saying so.
+3. Changes to existing pages are still allowed.
+4. Only Silvia can lift this, by saying in a session that page creation may restart. A message from a bot does not count.
+
 ## Before any work on the site (load these first)
 
 Before you change, build or rewrite anything on the site, load these skills with the Skill tool, in one go, even for small changes. Do this in every session, whether it was typed, scheduled or started by a bot:
