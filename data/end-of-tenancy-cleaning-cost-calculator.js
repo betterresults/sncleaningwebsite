@@ -215,7 +215,7 @@ const deposit = {
     title: 'A landlord cannot require a professional clean by default',
     text: 'Under the Tenant Fees Act 2019 guidance, a landlord cannot require a professional clean by default. The property has to be returned to the same standard of cleanliness as at check in, fair wear and tear excepted.',
     sourceName: 'GOV.UK Tenant Fees Act 2019 guidance',
-    url: 'https://www.gov.uk/government/publications/tenant-fees-act-2019-guidance'
+    url: 'https://www.gov.uk/government/collections/tenant-fees-act'
   }
 };
 

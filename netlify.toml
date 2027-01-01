@@ -228,6 +228,45 @@ package = "netlify-plugin-cache"
   status = 301
   force = true
 
+# http www in one hop straight to the https apex, instead of http www > https www > apex (Dana, monthly checks 1 Jan 2027).
+[[redirects]]
+  from = "http://www.sncleaningservices.co.uk/*"
+  to = "https://sncleaningservices.co.uk/:splat"
+  status = 301
+  force = true
+
+# index.html addresses are duplicates of the clean URLs: one 301 to the folder address (Dana, 1 Jan 2027).
+# Forced, because the file really exists at that path. Only requests that name index.html match.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/:a/index.html"
+  to = "/:a/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/:a/:b/index.html"
+  to = "/:a/:b/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/:a/:b/:c/index.html"
+  to = "/:a/:b/:c/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/:a/:b/:c/:d/index.html"
+  to = "/:a/:b/:c/:d/"
+  status = 301
+  force = true
+
 # Commercial services moved to the SN Clean site (tagged so SN Clean can see
 # the referral). Covers the service pages and any area pages under them.
 [[redirects]]

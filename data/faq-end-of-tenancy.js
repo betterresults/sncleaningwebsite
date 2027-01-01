@@ -118,7 +118,7 @@ module.exports = {
         {
           q: 'Do I legally have to pay for a professional end of tenancy clean?',
           a: "No. Since the Tenant Fees Act 2019, a landlord in England can't make you pay for a professional clean. You do have to hand the property back as clean as it was when you moved in, allowing for fair wear and tear.",
-          source: { name: 'GOV.UK: Tenant Fees Act 2019 guidance', url: 'https://www.gov.uk/government/publications/tenant-fees-act-2019-guidance' }
+          source: { name: 'GOV.UK: Tenant Fees Act 2019 guidance', url: 'https://www.gov.uk/government/collections/tenant-fees-act' }
         },
         {
           q: 'Can my landlord take cleaning costs from my deposit?',
