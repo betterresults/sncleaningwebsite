@@ -74,7 +74,7 @@ const groups = [
     items: [
       item('2-seater', '2 seater sofa', 69),
       item('3-seater', '3 seater sofa', 89),
-      item('corner-sofa', 'Corner sofa', 114),
+      item('corner-sofa', 'Corner sofa', 119),
       item('armchair', 'Armchair', 39),
       item('dining-chair', 'Dining chair', 15),
       item('ottoman', 'Ottoman', 35),
@@ -305,7 +305,7 @@ const EXPECTED_PRICES = {
   'Large rug': 59,
   '2 seater sofa': 69,
   '3 seater sofa': 89,
-  'Corner sofa': 114,
+  'Corner sofa': 119,
   'Armchair': 39,
   'Dining chair': 15,
   'Ottoman': 35,
