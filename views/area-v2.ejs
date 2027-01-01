@@ -84,6 +84,7 @@
       <h2 class="h-title"><%= scopeBlock.heading %></h2>
       <p class="s-intro"><%= scopeBlock.answer %></p>
     </div>
+    <% if (Array.isArray(scopeBlock.points) && scopeBlock.points.length) { %>
     <div class="s-rooms">
       <article class="s-room">
         <div class="s-room-head"><h3><%= scopeBlock.listHeading %></h3></div>
@@ -91,9 +92,10 @@
       </article>
       <article class="s-room">
         <div class="s-room-head"><h3><%= scopeBlock.priceHeading %></h3></div>
-        <% scopeBlock.price.forEach(function (line) { %><p><%= line %></p><% }); %>
+        <% (scopeBlock.price || []).forEach(function (line) { %><p><%= line %></p><% }); %>
       </article>
     </div>
+    <% } %>
   </div>
 </section>
 <% } %>

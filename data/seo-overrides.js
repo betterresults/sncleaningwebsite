@@ -1122,4 +1122,16 @@ Object.assign(pages['deep-house-cleaning/brent'] = pages['deep-house-cleaning/br
   editedOn: '2026-12-28'
 });
 
+// Dana, task 7be1041dfa9e (1 Jan 2027, Islington part only): a direct answer under the hero for
+// "end of tenancy cleaning islington". Heading and paragraph only (no cards). The title is in
+// lib/area-seo-patterns.js PAGE_TITLES, so the pattern meta and the H1 stay as they are.
+// The guarantee wording is the hero's own line, word for word. editedOn: visible date and sitemap lastmod.
+Object.assign(pages['end-of-tenancy-cleaning/islington'] = pages['end-of-tenancy-cleaning/islington'] || {}, {
+  editedOn: '2027-01-01',
+  scopeBlock: {
+    heading: 'End of tenancy cleaning in Islington by our own team',
+    answer: 'SN Cleaning Services sends its own trained, DBS checked cleaners to end of tenancy cleans across Islington, from Angel and Barnsbury to Canonbury and Highbury. They clean the whole empty home, including the kitchen, oven and bathrooms, working against your check in report so it is ready for the inspection. You get a deposit back guarantee, a 7 day re clean and easy online booking.'
+  }
+});
+
 module.exports = { pages, nearbyFirst, contentExtras };
