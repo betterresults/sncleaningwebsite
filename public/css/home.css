@@ -317,6 +317,7 @@
 .h-cov-stats strong { font-family: var(--h-serif); font-size: 2.4rem; font-weight: 500; color: var(--h-ink); line-height: 1; }
 .h-cov-stats span { font-size: .88rem; color: var(--h-muted); margin-top: 4px; }
 .h-cov-hint { color: var(--h-text); margin: 0 0 24px; }
+.h-cov-hint a { color: var(--h-primary-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .h-legend { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 16px; font-size: .85rem; color: var(--h-muted); }
 .h-legend li { display: flex; align-items: center; gap: 8px; }
 .h-swatch { width: 14px; height: 14px; border-radius: 4px; }

@@ -1134,4 +1134,14 @@ Object.assign(pages['end-of-tenancy-cleaning/islington'] = pages['end-of-tenancy
   }
 });
 
+// Dana, KPIs task f922e7f9a0c5 (1 Jan 2027): a direct answer under the hero for "domestic cleaning essex".
+// Heading and paragraph only (no cards). The 24 hour re clean matches the hero line. editedOn: visible date and sitemap lastmod.
+Object.assign(pages['domestic-cleaning/essex'] = pages['domestic-cleaning/essex'] || {}, {
+  editedOn: '2027-01-01',
+  scopeBlock: {
+    heading: 'Regular home cleaning across Essex',
+    answer: 'SN Cleaning Services sends its own trained, insured and DBS checked cleaners to homes across Essex, from Brentwood, Shenfield and Billericay to Chelmsford, Basildon and Southend. Book weekly, fortnightly or a one off visit, and your cleaner works to the same checklist in the kitchen, bathrooms, bedrooms and living areas. Regular cleaning starts from £23 an hour, and if anything is missed, tell us within 24 hours and we come back to put it right.'
+  }
+});
+
 module.exports = { pages, nearbyFirst, contentExtras };
