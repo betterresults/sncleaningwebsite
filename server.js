@@ -1038,7 +1038,7 @@ Object.keys(servicePricesData.PAGES).forEach((slug) => {
       breadcrumbs,
       designV2: true,
       ...aiPageDates(servicePricesData.PUBLISHED),
-      webPageDateModified: servicePricesData.PUBLISHED,
+      webPageDateModified: pageDates.laterDay(servicePricesData.PUBLISHED, pageDates.staticDate(url)),
       structuredData: [
         ...res.locals.structuredData,
         schema.buildBreadcrumbList(breadcrumbs),
@@ -1055,7 +1055,7 @@ app.get('/end-of-tenancy-cleaning/prices', (req, res) => {
   const prices = require('./data/eot-prices');
   const url = '/end-of-tenancy-cleaning/prices';
   // The prices date follows the last real change to this page (lib/content-dates.js).
-  const pricesDay = pageDates.laterDay(prices.PRICES_LAST_UPDATED, contentDates.codeDate(url));
+  const pricesDay = pageDates.laterDay(pageDates.laterDay(prices.PRICES_LAST_UPDATED, contentDates.codeDate(url)), pageDates.staticDate(url));
   const breadcrumbs = [
     ...res.locals.breadcrumbs,
     { name: 'End of Tenancy Cleaning', url: '/end-of-tenancy-cleaning' },

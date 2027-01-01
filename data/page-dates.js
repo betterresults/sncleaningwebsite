@@ -91,13 +91,17 @@ function videoDate(slug, videos) {
   return isoDay(newest);
 }
 
+// Monthly price check (Dana, 1 Jan 2027): the day the prices pages were last
+// confirmed current. Sets their visible date, WebPage dateModified and sitemap lastmod.
+const PRICES_REVIEWED = '2027-01-01';
+
 const DATES = {
   '/': '2026-12-08',
   '/our-services': '2026-12-08',
   '/about': '2026-12-08',
   '/about/silvia-nedeva': '2026-11-27',
   '/end-of-tenancy-cleaning/faq': '2026-12-08',
-  '/end-of-tenancy-cleaning/prices': isoDay(eotPrices.PRICES_LAST_UPDATED),
+  '/end-of-tenancy-cleaning/prices': laterDay(eotPrices.PRICES_LAST_UPDATED, PRICES_REVIEWED),
   '/end-of-tenancy-cleaning-checklist': isoDay(eotChecklist.PUBLISHED),
   '/domestic-cleaning-checklist': isoDay(domesticChecklist.PUBLISHED),
   '/airbnb-turnover-cleaning-checklist': isoDay(airbnbChecklist.PUBLISHED),
@@ -111,7 +115,7 @@ const DATES = {
   '/deposit-deduction-risk-scanner': isoDay(depositScanner.PUBLISHED),
   '/london-essex-moving-partners': isoDay(movingPartners.PUBLISHED),
   '/after-builders-cleaning/prices': isoDay(abPrices.MODIFIED),
-  '/prices': '2026-12-08',
+  '/prices': PRICES_REVIEWED,
   '/areas': '2026-11-28',
   '/reviews': '2026-12-09',
   '/our-work': '2026-12-08',
@@ -129,11 +133,11 @@ const DATES = {
   '/terms-and-conditions': isoDay(legal['terms-and-conditions'].updated),
   '/cookies-policy': isoDay(legal['cookies-policy'].updated),
   '/legal': '2026-12-12',
-  '/domestic-cleaning/prices': '2026-12-12',
-  '/airbnb-cleaning/prices': '2026-12-12',
-  '/carpet-cleaning-services/prices': '2026-12-12',
-  '/upholstery-cleaning/prices': '2026-12-12',
-  '/mattress-cleaning/prices': '2026-12-12',
+  '/domestic-cleaning/prices': PRICES_REVIEWED,
+  '/airbnb-cleaning/prices': PRICES_REVIEWED,
+  '/carpet-cleaning-services/prices': PRICES_REVIEWED,
+  '/upholstery-cleaning/prices': PRICES_REVIEWED,
+  '/mattress-cleaning/prices': PRICES_REVIEWED,
   '/contact': '2026-12-08'
 };
 
@@ -155,6 +159,7 @@ function staticDate(url) {
 
 module.exports = {
   DATES,
+  PRICES_REVIEWED,
   isoDay,
   laterDay,
   staticDate,

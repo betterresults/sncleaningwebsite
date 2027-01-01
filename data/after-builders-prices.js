@@ -70,7 +70,8 @@ const faqs = [
 // Page built 25 Nov 2026 (file header). Used as WebPage datePublished.
 const PUBLISHED = '2026-11-25';
 // Last real content change: direct answer and cost factors section (bot task 93, Dana, 16 Dec 2026).
-const MODIFIED = '2026-12-16';
+// 1 Jan 2027: monthly price check, prices confirmed current (Dana, monthly checks).
+const MODIFIED = '2027-01-01';
 
 module.exports = {
   PUBLISHED,
