@@ -1005,7 +1005,7 @@
 /* Real job photo with its line of text (views/partials/job-photo.ejs) */
 .jp-photo { margin: 28px auto 0; max-width: 46em; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 22px; align-items: center; background: #fff; border: 1px solid var(--h-line); border-radius: 18px; padding: 16px; color: var(--h-text); }
 .ep-white .jp-photo { background: var(--h-sand); }
-.jp-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; }
+.jp-photo img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 12px; } /* keeps each photo's own shape (portrait or landscape) from its width and height */
 .jp-photo figcaption { font-size: 1.02rem; line-height: 1.6; color: var(--h-ink); }
 .jp-photo--section { margin: 0; }
 .pr-review--left + .jp-photo { margin-left: 0; }

@@ -29,5 +29,20 @@ module.exports = [
       '/domestic-cleaning/hornchurch': 'On 29 December 2026, SN Cleaning Services spent three hours cleaning a home in Hornchurch.'
     },
     pages: ['/domestic-cleaning/prices', '/domestic-cleaning/hornchurch']
+  },
+  {
+    file: '/images/job-photos/airbnb-clean-london-rug-after-28-december-2026.webp',
+    width: 480,
+    height: 360,
+    alt: 'Clean rug after an Airbnb clean by SN Cleaning Services in London on 28 December 2026.',
+    date: '2026-12-28',
+    service: 'airbnb-cleaning',
+    town: 'London',
+    booking: 14683, // Dana, KPIs task 9a35eb314985, photo 4 of 4, 1 Jan 2027
+    text: 'The rug after a four hour Airbnb clean in London on 28 December 2026.',
+    pageText: {
+      '/airbnb-cleaning/london': 'On 28 December 2026, SN Cleaning Services spent four hours cleaning an Airbnb in London.'
+    },
+    pages: ['/airbnb-cleaning/prices', '/airbnb-cleaning/london']
   }
 ];
