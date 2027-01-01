@@ -7,7 +7,7 @@
   <p class="ep-answer-sub">Full price lists are published for <a href="/end-of-tenancy-cleaning/prices/">end of tenancy cleaning</a> and <a href="/after-builders-cleaning/prices/">after builders cleaning</a>. For carpets, sofas and mattresses, use the <a href="/carpet-cleaning-cost-calculator/">cost calculator</a>.</p>
 </div></header>
 
-<div class="ep-wrap" style="padding: 28px 0 64px;">
+<div class="ep-wrap" style="padding-top: 28px; padding-bottom: 64px;">
   <% priceGuide.forEach(function (service) { %>
   <section class="ep-block" id="<%= service.slug %>" style="margin: 0 0 28px;">
     <h2><%= service.name %></h2>
@@ -27,7 +27,8 @@
     </p>
   </section>
   <% }); %>
-  <p><strong>Prices in London.</strong> The from prices above are the same in London. For local detail, see our pages on <a href="/after-builders-cleaning/london/">after builders cleaning in London</a>, <a href="/deep-house-cleaning/london/">deep house cleaning in London</a>, <a href="/domestic-cleaning/london/">domestic cleaning in London</a>, <a href="/airbnb-cleaning/london/">Airbnb cleaning in London</a> and <a href="/carpet-cleaning-services/london/">carpet cleaning in London</a>.</p>
+  <%- include('partials/price-review', { prVariant: 'left' }) %>
+  <p style="margin-top:28px"><strong>Prices in London.</strong> The from prices above are the same in London. For local detail, see our pages on <a href="/after-builders-cleaning/london/">after builders cleaning in London</a>, <a href="/deep-house-cleaning/london/">deep house cleaning in London</a>, <a href="/domestic-cleaning/london/">domestic cleaning in London</a>, <a href="/airbnb-cleaning/london/">Airbnb cleaning in London</a> and <a href="/carpet-cleaning-services/london/">carpet cleaning in London</a>.</p>
   <p>Same from prices in London and Essex. SN Cleaning Services is not VAT registered, so no VAT is added. 12 years in business, with our own DBS checked team. Need it urgently? See <a href="/same-day-cleaning/">urgent cleaning</a>.</p>
 </div>
 </div>

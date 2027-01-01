@@ -41,5 +41,25 @@ module.exports = [
     location: 'Google review',
     rating: 5,
     quote: 'Great service, pleasantly surprised. I was so worried but they did a really good job.'
+  },
+  // December 2026 Google reviews (Dana, monthly checks 1 Jan 2027). Shown with no customer name,
+  // only as "Google review" and the date. `pages` lists where each one is placed next to the prices
+  // and the booking button; these two are kept out of the automatic review picks elsewhere.
+  {
+    name: '',
+    location: 'Google review',
+    date: '2026-12-22',
+    rating: 5,
+    pages: ['/end-of-tenancy-cleaning/prices', '/domestic-cleaning/prices', '/prices', '/end-of-tenancy-cleaning', '/domestic-cleaning'],
+    quote:
+      'I’ve recently used SN Cleaning for end of tenancy cleaning, deep cleaning and regular domestic cleaning, and have been extremely happy with every experience. Both Emilia and Aleksandra did an excellent job, with great attention to detail, leaving everything spotless. Their customer service on WhatsApp is also fantastic, always helpful and quick to respond, even late in the evening.\n\nReliable, professional and consistently excellent service. Highly recommended!'
+  },
+  {
+    name: '',
+    location: 'Google review',
+    date: '2026-12-07',
+    rating: 5,
+    pages: ['/after-builders-cleaning/prices', '/airbnb-cleaning/prices', '/carpet-cleaning-services/prices', '/upholstery-cleaning/prices', '/mattress-cleaning/prices'],
+    quote: 'Highly recommend!!! Thank you so much for your hard work and amazing service. 10/10 for everything. Will be a long long client of yours. Thank you again!!'
   }
 ];

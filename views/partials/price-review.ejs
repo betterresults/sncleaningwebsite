@@ -1,0 +1,12 @@
+<%# One real Google review placed next to the prices and the booking button (data/testimonials.js, `pages`).
+    Shown word for word, with no customer name. Styles: .pr-review in public/css/home.css. Review schema: server.js. %>
+<% const prList = (typeof priceReviews !== 'undefined' && priceReviews) ? priceReviews : []; %>
+<% const prMonths = ['January','February','March','April','May','June','July','August','September','October','November','December']; %>
+<% prList.forEach(function (r) { %>
+<% const d = r.date ? r.date.split('-') : null; %>
+<figure class="pr-review<%= (typeof prVariant !== 'undefined' && prVariant) ? ' pr-review--' + prVariant : '' %>">
+  <div class="pr-review-stars" role="img" aria-label="<%= r.rating %> out of 5 stars"><%= '★'.repeat(r.rating) %></div>
+  <blockquote><% r.quote.split(/\n\s*\n/).forEach(function (para) { %><p><%= para %></p><% }); %></blockquote>
+  <figcaption>Google review<% if (d) { %>, <time datetime="<%= r.date %>"><%= Number(d[2]) %> <%= prMonths[Number(d[1]) - 1] %> <%= d[0] %></time><% } %>. <a href="/reviews/">Read more reviews</a></figcaption>
+</figure>
+<% }); %>

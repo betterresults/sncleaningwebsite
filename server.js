@@ -63,7 +63,11 @@ const SITE_DEFAULTS = {
 
 // ---------- Data ----------
 const content = require('./data/content'); // live content from Supabase (services, service pages, blog, site settings)
-const testimonials = require('./data/testimonials');
+const allTestimonials = require('./data/testimonials');
+// Reviews with a `pages` list are placed on those pages only (next to the prices) and on /reviews/;
+// the automatic picks on every other page use the rest, so those pages stay as they were.
+const testimonials = allTestimonials.filter((t) => !t.pages);
+const placedReviewsFor = (url) => allTestimonials.filter((t) => t.pages && t.pages.includes(url));
 const whyUs = require('./data/why-us');
 const sameDay = require('./data/same-day');
 app.locals.sameDayFor = sameDay.forService;
@@ -917,11 +921,12 @@ app.get('/prices', (req, res) => {
     title: 'Cleaning Prices London & Essex | SN Cleaning Services',
     metaDescription: 'Cleaning prices in London and Essex for domestic, end of tenancy, deep, Airbnb, after builders, carpet, sofa and mattress cleaning. Book online.',
     priceGuide: require('./data/price-hub'),
+    priceReviews: placedReviewsFor('/prices'),
     breadcrumbs,
     designV2: true,
     ...aiPageDates(),
     webPageDateModified: pageDates.DATES['/prices'],
-    structuredData: [...res.locals.structuredData, schema.buildBreadcrumbList(breadcrumbs)]
+    structuredData: schema.mergeReviewsIntoBusiness([...res.locals.structuredData, schema.buildBreadcrumbList(breadcrumbs)], placedReviewsFor('/prices'))
   });
 });
 
@@ -972,17 +977,22 @@ app.get('/areas', async (req, res) => {
 app.get('/reviews', (req, res) => {
   const breadcrumbs = [...res.locals.breadcrumbs, { name: 'Reviews', url: '/reviews' }];
   const googleRating = require('./data/business-profile').googleRating;
+  // Dated reviews (newest first) above the older ones.
+  const reviewsPageList = [
+    ...allTestimonials.filter((t) => t.date).sort((a, b) => b.date.localeCompare(a.date)),
+    ...allTestimonials.filter((t) => !t.date)
+  ];
   res.render('reviews', {
     title: 'Google Reviews of Our Cleaning',
     metaDescription: 'Read real Google reviews of SN Cleaning Services, rated 5.0. The words below are copied from the Google profile. Book a clean in London or Essex.',
-    reviews: testimonials,
+    reviews: reviewsPageList,
     ratingValue: googleRating.ratingValue,
     reviewCount: googleRating.reviewCount,
     breadcrumbs,
     designV2: true,
     structuredData: schema.mergeReviewsIntoBusiness(
       [...res.locals.structuredData, schema.buildBreadcrumbList(breadcrumbs)],
-      testimonials
+      reviewsPageList
     )
   });
 });
@@ -1002,11 +1012,12 @@ app.get('/after-builders-cleaning/prices', (req, res) => {
     metaDescription:
       'After builders cleaning prices in London and Essex, by home size, by the hour, or cleaners by the day. Use the calculator and book online.',
     p: prices,
+    priceReviews: placedReviewsFor(url),
     breadcrumbs,
     designV2: true,
     ...aiPageDates(prices.PUBLISHED),
     webPageDateModified: pageDates.isoDay(prices.MODIFIED),
-    structuredData: [
+    structuredData: schema.mergeReviewsIntoBusiness([
       ...res.locals.structuredData,
       schema.buildBreadcrumbList(breadcrumbs),
       schema.buildPriceListService({
@@ -1019,7 +1030,7 @@ app.get('/after-builders-cleaning/prices', (req, res) => {
         ]
       }),
       schema.buildFaqPage(prices.faqs.map((i) => ({ question: i.q, answer: i.a })))
-    ]
+    ], placedReviewsFor(url))
   });
 });
 
@@ -1035,16 +1046,17 @@ Object.keys(servicePricesData.PAGES).forEach((slug) => {
       metaDescription: pg.metaDescription,
       pg,
       serviceSlug: slug,
+      priceReviews: placedReviewsFor(url),
       breadcrumbs,
       designV2: true,
       ...aiPageDates(servicePricesData.PUBLISHED),
       webPageDateModified: pageDates.laterDay(servicePricesData.PUBLISHED, pageDates.staticDate(url)),
-      structuredData: [
+      structuredData: schema.mergeReviewsIntoBusiness([
         ...res.locals.structuredData,
         schema.buildBreadcrumbList(breadcrumbs),
         schema.buildSimplePriceList({ service: pg.name, url, rows: pg.tables.flatMap((t) => t.rows) }),
         schema.buildFaqPage(pg.faqs.map((i) => ({ question: i.q, answer: i.a })))
-      ]
+      ], placedReviewsFor(url))
     });
   });
 });
@@ -1069,14 +1081,15 @@ app.get('/end-of-tenancy-cleaning/prices', (req, res) => {
     breadcrumbs,
     designV2: true,
     hideUpdated: true,
+    priceReviews: placedReviewsFor(url),
     ...aiPageDates(prices.PRICES_LAST_UPDATED),
     webPageDateModified: pricesDay,
-    structuredData: [
+    structuredData: schema.mergeReviewsIntoBusiness([
       ...res.locals.structuredData,
       schema.buildBreadcrumbList(breadcrumbs),
       schema.buildPriceListService({ prices, url }),
       schema.buildFaqPage([...prices.sizeAnswers, ...prices.faqs].map((i) => ({ question: i.q, answer: i.a })))
-    ]
+    ], placedReviewsFor(url))
   });
 });
 
@@ -1892,6 +1905,7 @@ app.get('/:slug', async (req, res, next) => {
 
   const svcJobVideos = jobVideoLib.section(jobVideoLib.forService(await content.getJobVideos(), page.slug), page.slug, service.title);
   const pickedReviews = reviewsForService(testimonials, page.slug);
+  const priceReviews = placedReviewsFor(`/${page.slug}`);
   const caseStudies = editorContent.editorPosts('case').filter((c) => !c.noindex && c.service && service.title && c.service.toLowerCase() === service.title.toLowerCase());
   const share = serviceOg(page.slug, service.title);
   const baGallery = v2 ? baGalleryLib.forService(page.slug) : null;
@@ -1920,6 +1934,7 @@ app.get('/:slug', async (req, res, next) => {
     relatedServices,
     testimonials,
     pickedReviews,
+    priceReviews,
     coverageAreas,
     breadcrumbs,
     ...(share.ogImage
@@ -1934,7 +1949,7 @@ app.get('/:slug', async (req, res, next) => {
       ...(faqPage ? [faqPage] : []),
       ...jobVideoLib.buildVideoSchema(svcJobVideos.videos),
       ...baGalleryLib.buildImageSchema(baGallery)
-    ], pickedReviews)
+    ], [...priceReviews, ...pickedReviews])
   });
 });
 

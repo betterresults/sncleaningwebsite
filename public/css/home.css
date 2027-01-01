@@ -988,3 +988,16 @@
 @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
   .h-mquote, .h-mquote.is-off, body:has(.h-mquote) .snc { transition: none; }
 }
+
+/* One Google review placed next to the prices (views/partials/price-review.ejs). */
+.pr-review { margin: 28px auto 0; max-width: 46em; background: #fff; border: 1px solid var(--h-line); border-left: 4px solid var(--h-primary); border-radius: 18px; padding: 22px 24px 20px; color: var(--h-text); }
+.ep-white .pr-review { background: var(--h-sand); }
+.pr-review-stars { color: #f5b301; letter-spacing: 2px; font-size: 1rem; line-height: 1; margin-bottom: 12px; }
+.pr-review blockquote { margin: 0; font-family: var(--h-serif); font-size: 1.08rem; line-height: 1.6; color: var(--h-ink); }
+.pr-review blockquote p { margin: 0 0 10px; }
+.pr-review blockquote p:last-child { margin-bottom: 0; }
+.pr-review figcaption { margin-top: 14px; font-size: .9rem; color: var(--h-muted); }
+.pr-review figcaption a { color: var(--h-primary-dark); text-decoration: underline; text-underline-offset: .15em; }
+.pr-review figcaption a:focus-visible { outline: 2px solid var(--h-primary); outline-offset: 2px; }
+.pr-review--inline { margin: 20px 0 24px; max-width: 40em; background: #fff; }
+.pr-review--left { margin-left: 0; }

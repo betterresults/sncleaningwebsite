@@ -18,8 +18,8 @@
       <% reviews.forEach(function (t) { %>
         <figure class="h-review">
           <div class="h-stars" role="img" aria-label="<%= t.rating %> out of 5 stars"><%= '★'.repeat(t.rating) %></div>
-          <blockquote>“<%= t.quote %>”</blockquote>
-          <figcaption><strong><%= t.name %></strong> · <%= t.location %></figcaption>
+          <blockquote style="white-space:pre-line">“<%= t.quote %>”</blockquote>
+          <% if (t.name) { %><figcaption><strong><%= t.name %></strong> · <%= t.location %></figcaption><% } else { const dd = t.date ? t.date.split('-') : null; %><figcaption>Google review<% if (dd) { %>, <time datetime="<%= t.date %>"><%= Number(dd[2]) %> <%= ['January','February','March','April','May','June','July','August','September','October','November','December'][Number(dd[1]) - 1] %> <%= dd[0] %></time><% } %></figcaption><% } %>
         </figure>
       <% }); %>
     </div>
