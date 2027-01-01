@@ -115,7 +115,7 @@
         <% (g.p || []).forEach(function (para) { %><p><%- linkifyInternal(para) %></p><% }); %>
         <% if (g.list) { %><ul><% g.list.forEach(function (li) { %><li><%= li %></li><% }); %></ul><% } %>
         <% if (costIndex === -1 && gi === copy.guide.length - 1 && service.slug === 'after-builders-cleaning') { %><h2>How much does an after builders clean cost?</h2><% } %>
-        <% if (gi === costIndex || (costIndex === -1 && gi === copy.guide.length - 1)) { %><%- include('partials/cost-box', { formSlug: formSlug, name: name }) %><%- include('partials/price-review', { prVariant: 'inline' }) %><% } %>
+        <% if (gi === costIndex || (costIndex === -1 && gi === copy.guide.length - 1)) { %><%- include('partials/cost-box', { formSlug: formSlug, name: name }) %><%- include('partials/price-review', { prVariant: 'inline' }) %><%- include('partials/job-photo', { jpVariant: 'inline' }) %><% } %>
       <% }); %>
       <% const sameDayPage = (typeof sameDayFor === 'function') ? sameDayFor(service.slug) : null; %>
       <% if (sameDayPage) { %><p>Need it sooner? We also do <a href="<%= sameDayPage.url %>/">same day <%= sameDayPage.short %></a> when a team is free, and urgent cleans depending on availability.</p><% } %>

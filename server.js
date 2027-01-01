@@ -928,11 +928,16 @@ app.get('/prices', (req, res) => {
     metaDescription: 'Cleaning prices in London and Essex for domestic, end of tenancy, deep, Airbnb, after builders, carpet, sofa and mattress cleaning. Book online.',
     priceGuide: require('./data/price-hub'),
     priceReviews: placedReviewsFor('/prices'),
+    jobPhotos: jobPhotosFor('/prices'),
     breadcrumbs,
     designV2: true,
     ...aiPageDates(),
     webPageDateModified: pageDates.DATES['/prices'],
-    structuredData: schema.mergeReviewsIntoBusiness([...res.locals.structuredData, schema.buildBreadcrumbList(breadcrumbs)], placedReviewsFor('/prices'))
+    structuredData: schema.mergeReviewsIntoBusiness([
+      ...res.locals.structuredData,
+      schema.buildBreadcrumbList(breadcrumbs),
+      ...baGalleryLib.imageObjects(jobPhotosFor('/prices').map((p) => ({ src: p.file, thumb: p.file, width: p.width, height: p.height, alt: p.alt, title: p.alt.replace(/\.$/, ''), caption: p.shownText, location: p.town, date: p.date })))
+    ], placedReviewsFor('/prices'))
   });
 });
 
@@ -1949,6 +1954,8 @@ app.get('/:slug', async (req, res, next) => {
     testimonials,
     pickedReviews,
     priceReviews,
+    // Shown next to the prices only when the before and after gallery is not already showing them.
+    jobPhotos: baGallery ? [] : jobPhotosFor(`/${page.slug}`),
     coverageAreas,
     breadcrumbs,
     ...(share.ogImage
@@ -1962,7 +1969,8 @@ app.get('/:slug', async (req, res, next) => {
       schema.buildService({ service, page, coverageAreas }),
       ...(faqPage ? [faqPage] : []),
       ...jobVideoLib.buildVideoSchema(svcJobVideos.videos),
-      ...baGalleryLib.buildImageSchema(baGallery)
+      ...baGalleryLib.buildImageSchema(baGallery),
+      ...(baGallery ? [] : baGalleryLib.imageObjects(svcJobPhotos))
     ], [...priceReviews, ...pickedReviews])
   });
 });

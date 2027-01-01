@@ -16,6 +16,17 @@ module.exports = [
     pages: ['/end-of-tenancy-cleaning/prices', '/end-of-tenancy-cleaning']
   },
   {
+    file: '/images/job-photos/domestic-clean-kitchen-sink-after-29-december-2026.webp',
+    width: 900,
+    height: 1200,
+    alt: 'Clean kitchen sink after a domestic clean by SN Cleaning Services on 29 December 2026.',
+    date: '2026-12-29',
+    service: 'domestic-cleaning',
+    booking: 14612, // Dana, KPIs task 9a35eb314985, photo 3 of 4, 1 Jan 2027
+    text: 'The kitchen sink after a three hour domestic clean on 29 December 2026.',
+    pages: ['/prices', '/domestic-cleaning']
+  },
+  {
     file: '/images/job-photos/domestic-clean-hornchurch-bath-after-29-december-2026.webp',
     width: 900,
     height: 1200,
