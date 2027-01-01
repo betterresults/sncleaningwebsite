@@ -5,6 +5,17 @@
 // Partial: views/partials/job-photo.ejs. Styles: .jp-photo in public/css/home.css.
 module.exports = [
   {
+    file: '/images/job-photos/end-of-tenancy-clean-bathroom-after-26-december-2026.webp',
+    width: 750,
+    height: 1000,
+    alt: 'Clean bathroom after an end of tenancy clean by SN Cleaning Services on 26 December 2026.',
+    date: '2026-12-26',
+    service: 'end-of-tenancy-cleaning',
+    booking: 15415, // Dana, KPIs task 9a35eb314985 photo 1 of 4, 1 Jan 2027. After only: the before photo shows another room.
+    text: 'The bathroom after an end of tenancy clean on 26 December 2026.',
+    pages: ['/end-of-tenancy-cleaning/prices', '/end-of-tenancy-cleaning']
+  },
+  {
     file: '/images/job-photos/domestic-clean-hornchurch-bath-after-29-december-2026.webp',
     width: 900,
     height: 1200,

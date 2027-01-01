@@ -1089,13 +1089,15 @@ app.get('/end-of-tenancy-cleaning/prices', (req, res) => {
     designV2: true,
     hideUpdated: true,
     priceReviews: placedReviewsFor(url),
+    jobPhotos: jobPhotosFor(url),
     ...aiPageDates(prices.PRICES_LAST_UPDATED),
     webPageDateModified: pricesDay,
     structuredData: schema.mergeReviewsIntoBusiness([
       ...res.locals.structuredData,
       schema.buildBreadcrumbList(breadcrumbs),
       schema.buildPriceListService({ prices, url }),
-      schema.buildFaqPage([...prices.sizeAnswers, ...prices.faqs].map((i) => ({ question: i.q, answer: i.a })))
+      schema.buildFaqPage([...prices.sizeAnswers, ...prices.faqs].map((i) => ({ question: i.q, answer: i.a }))),
+      ...baGalleryLib.imageObjects(jobPhotosFor(url).map((p) => ({ src: p.file, thumb: p.file, width: p.width, height: p.height, alt: p.alt, title: p.alt.replace(/\.$/, ''), caption: p.shownText, location: p.town, date: p.date })))
     ], placedReviewsFor(url))
   });
 });
@@ -1915,7 +1917,12 @@ app.get('/:slug', async (req, res, next) => {
   const priceReviews = placedReviewsFor(`/${page.slug}`);
   const caseStudies = editorContent.editorPosts('case').filter((c) => !c.noindex && c.service && service.title && c.service.toLowerCase() === service.title.toLowerCase());
   const share = serviceOg(page.slug, service.title);
-  const baGallery = v2 ? baGalleryLib.forService(page.slug) : null;
+  // Real job photos (data/job-photos.js) show under the before and after pairs, marked After.
+  const svcJobPhotos = jobPhotosFor(`/${page.slug}`).map((p) => ({
+    src: p.file, thumb: p.file, width: p.width, height: p.height, thumbWidth: p.width, thumbHeight: p.height,
+    alt: p.alt, title: p.alt.replace(/\.$/, ''), caption: p.shownText, location: p.town, date: p.date
+  }));
+  const baGallery = v2 ? baGalleryLib.forService(page.slug, svcJobPhotos) : null;
   res.render(v2 ? 'service-v2' : 'service-detail', {
     jobVideos: svcJobVideos,
     baGallery,
