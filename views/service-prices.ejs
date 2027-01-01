@@ -27,7 +27,8 @@
   </div>
   <% if (pg.calculator) { %><p class="ep-center">Want a total first? Try our <a href="/carpet-cleaning-cost-calculator/">carpet, sofa and mattress calculator</a>.</p><% } %>
   <%- include('partials/price-review') %>
-  <% if (typeof priceReviews !== 'undefined' && priceReviews.length) { %><p class="ep-center" style="margin-top:22px"><a class="h-btn h-btn--primary" href="<%= book %>">Get a Free Quote</a></p><% } %>
+  <%- include('partials/job-photo') %>
+  <% if ((typeof priceReviews !== 'undefined' && priceReviews.length) || (typeof jobPhotos !== 'undefined' && jobPhotos.length)) { %><p class="ep-center" style="margin-top:22px"><a class="h-btn h-btn--primary" href="<%= book %>">Get a Free Quote</a></p><% } %>
 </div></section>
 
 <section class="ep-band ep-white"><div class="ep-wrap">

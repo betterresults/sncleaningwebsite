@@ -1001,3 +1001,14 @@
 .pr-review figcaption a:focus-visible { outline: 2px solid var(--h-primary); outline-offset: 2px; }
 .pr-review--inline { margin: 20px 0 24px; max-width: 40em; background: #fff; }
 .pr-review--left { margin-left: 0; }
+
+/* Real job photo with its line of text (views/partials/job-photo.ejs) */
+.jp-photo { margin: 28px auto 0; max-width: 46em; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 22px; align-items: center; background: #fff; border: 1px solid var(--h-line); border-radius: 18px; padding: 16px; color: var(--h-text); }
+.ep-white .jp-photo { background: var(--h-sand); }
+.jp-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; }
+.jp-photo figcaption { font-size: 1.02rem; line-height: 1.6; color: var(--h-ink); }
+.jp-photo--section { margin-top: 0; }
+@media (max-width: 560px) {
+  .jp-photo { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .jp-photo img { max-width: 320px; margin: 0 auto; }
+}

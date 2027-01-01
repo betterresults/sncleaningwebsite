@@ -68,6 +68,12 @@ const allTestimonials = require('./data/testimonials');
 // the automatic picks on every other page use the rest, so those pages stay as they were.
 const testimonials = allTestimonials.filter((t) => !t.pages);
 const placedReviewsFor = (url) => allTestimonials.filter((t) => t.pages && t.pages.includes(url));
+// Real job photos placed on a page (data/job-photos.js), with the line shown next to each.
+const jobPhotoData = require('./data/job-photos');
+const jobPhotosFor = (url) => {
+  const u = String(url).replace(/\/+$/, '');
+  return jobPhotoData.filter((p) => p.pages.includes(u)).map((p) => ({ ...p, shownText: (p.pageText && p.pageText[u]) || p.text }));
+};
 const whyUs = require('./data/why-us');
 const sameDay = require('./data/same-day');
 app.locals.sameDayFor = sameDay.forService;
@@ -1047,6 +1053,7 @@ Object.keys(servicePricesData.PAGES).forEach((slug) => {
       pg,
       serviceSlug: slug,
       priceReviews: placedReviewsFor(url),
+      jobPhotos: jobPhotosFor(url),
       breadcrumbs,
       designV2: true,
       ...aiPageDates(servicePricesData.PUBLISHED),
@@ -2286,6 +2293,7 @@ const areaJobVideos = jobVideoLib.section(jobVideoLib.forArea(await content.getJ
       jobVideos: areaJobVideos,
       baGallery,
       recentCleans,
+      jobPhotos: jobPhotosFor(`/${service.slug}/${page.slug}`),
       ...areaPageDates(page, ov && ov.editedOn),
       mapLink,
       mapCopy,

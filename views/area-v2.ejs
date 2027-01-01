@@ -183,6 +183,17 @@
 
 <%- include('partials/recent-cleans') %>
 
+<% if (typeof jobPhotos !== 'undefined' && jobPhotos.length) { %>
+<section class="h-section h-sand" id="job-photos">
+  <div class="h-wrap">
+    <div class="h-head">
+      <h2 class="h-title">After a recent clean in <%= place %></h2>
+    </div>
+    <%- include('partials/job-photo', { jpVariant: 'section' }) %>
+  </div>
+</section>
+<% } %>
+
 <!-- ============ HOW IT WORKS ============ -->
 <section class="h-section h-white">
   <div class="h-wrap">

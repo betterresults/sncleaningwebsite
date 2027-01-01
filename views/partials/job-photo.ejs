@@ -1,0 +1,8 @@
+<%# Real job photos for this page (data/job-photos.js), each with its line of text. Lazy loaded, width and height set. %>
+<% const jpList = (typeof jobPhotos !== 'undefined' && jobPhotos) ? jobPhotos : []; %>
+<% jpList.forEach(function (p) { %>
+<figure class="jp-photo<%= (typeof jpVariant !== 'undefined' && jpVariant) ? ' jp-photo--' + jpVariant : '' %>">
+  <img src="<%= p.file %>" alt="<%= p.alt %>" width="<%= p.width %>" height="<%= p.height %>" loading="lazy" decoding="async" />
+  <figcaption><%= p.shownText %></figcaption>
+</figure>
+<% }); %>
