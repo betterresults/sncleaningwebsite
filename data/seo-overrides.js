@@ -1144,4 +1144,14 @@ Object.assign(pages['domestic-cleaning/essex'] = pages['domestic-cleaning/essex'
   }
 });
 
+// Dana, task 7bb9ece36dd4 (2 Jan 2027): a direct answer under the hero for "who offers Airbnb cleaning in Southend on Sea".
+// Heading and paragraph only, no price (the page's price answer stays as it is). editedOn: visible date and sitemap lastmod.
+Object.assign(pages['airbnb-cleaning/southend-on-sea'] = pages['airbnb-cleaning/southend-on-sea'] || {}, {
+  editedOn: '2027-01-02',
+  scopeBlock: {
+    heading: 'Airbnb cleaning in Southend on Sea by our own team',
+    answer: 'SN Cleaning Services sends its own trained, insured and DBS checked cleaners, never subcontractors, to Airbnb homes in Southend on Sea, Westcliff, Clifftown and Thorpe Bay. Between guests we change the linen, make the beds hotel style, reset the bathrooms and kitchen, restock essentials on request and report any damage. We clean at weekends and do urgent cleans when a team is free. If anything is missed, tell us within 24 hours and we come back to put it right.'
+  }
+});
+
 module.exports = { pages, nearbyFirst, contentExtras };

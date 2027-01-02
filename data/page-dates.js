@@ -72,10 +72,17 @@ const AVAILABILITY_SERVICES = new Set([
 // 8 Dec 2026: the eight service pages gained a sentence linking to their same day page.
 const SAME_DAY_LINK_EDITED = '2026-12-08';
 
+// Days a service page's code built text (data/service-seo.js) last changed.
+// 2 Jan 2027: /airbnb-cleaning/ guide links to Airbnb cleaning in Southend on Sea (Dana, task 7bb9ece36dd4).
+const SERVICE_CODE_EDITED = {
+  'airbnb-cleaning': '2027-01-02'
+};
+
 function serviceDate(page) {
   const cms = recordedDate(page && page.updated_at);
   let date = page && AI_SERVICES.has(page.slug) ? laterDay(AI_SERVICE_MODIFIED, cms) : cms;
   if (page && AVAILABILITY_SERVICES.has(page.slug)) date = laterDay(laterDay(date, AVAILABILITY_EDITED), SAME_DAY_LINK_EDITED);
+  if (page && SERVICE_CODE_EDITED[page.slug]) date = laterDay(date, SERVICE_CODE_EDITED[page.slug]);
   return date;
 }
 

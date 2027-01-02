@@ -147,7 +147,7 @@ module.exports = {
         h: 'What is Airbnb cleaning?',
         p: [
           'Airbnb cleaning, also called a turnover or changeover clean, is the clean between one guest checking out and the next checking in. The property is cleaned, the beds are changed and the bathrooms, kitchen and living areas are reset so the listing is ready for the next stay.',
-          `We clean Airbnb and short let properties ${LONDON_ESSEX} for hosts and co hosts, with our own trained, insured and DBS checked team.`
+          `We clean Airbnb and short let properties ${LONDON_ESSEX} for hosts and co hosts, with our own trained, insured and DBS checked team. We also cover [Airbnb cleaning in Southend on Sea](/airbnb-cleaning/southend-on-sea/), including Westcliff and Thorpe Bay.`
         ]
       },
       {
